@@ -10,6 +10,12 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Zoom In works from the keyboard on more layouts.** On Windows and Linux, Ctrl and + now zooms in on a keyboard
+  with its own + key, such as a German or Nordic one, where before only the View menu worked. The keypad's + and -
+  zoom too.
+
 ## [1.4.0] - 2026-11-17
 
 ### Added
