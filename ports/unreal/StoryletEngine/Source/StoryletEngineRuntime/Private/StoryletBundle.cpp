@@ -214,6 +214,18 @@ bool UStoryletBundle::Rebuild()
 	}
 }
 
+void UStoryletBundle::GetAssetRegistryTags(FAssetRegistryTagsContext Context) const
+{
+	Super::GetAssetRegistryTags(Context);
+#if WITH_EDITORONLY_DATA
+	if (AssetImportData)
+	{
+		Context.AddTag(FAssetRegistryTag(SourceFileTagName(), AssetImportData->GetSourceData().ToJson(),
+			FAssetRegistryTag::TT_Hidden));
+	}
+#endif
+}
+
 void UStoryletBundle::PostLoad()
 {
 	Super::PostLoad();
