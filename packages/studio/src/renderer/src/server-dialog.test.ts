@@ -164,7 +164,7 @@ describe("the leaving prompt", () => {
       buttons: ["Close without pushing", "Cancel"],
       defaultId: 0, cancelId: 1,
     });
-    expect([...leaveDialog()!.querySelectorAll("button")].map((b) => b.textContent))
+    expect([...leaveDialog()!.querySelectorAll("button:not(.shell-dialog-close)")].map((b) => b.textContent))
       .toEqual(["Close without pushing", "Cancel"]);
     leaveButton("Close without pushing").click();
     expect(await closing).toBe(0);
@@ -181,7 +181,7 @@ describe("the leaving prompt", () => {
     });
     expect(leaveDialog()!.querySelector(".shell-dialog-body")?.textContent)
       .toBe("pull as designer to change the shape");
-    expect([...leaveDialog()!.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Stay"]);
+    expect([...leaveDialog()!.querySelectorAll("button:not(.shell-dialog-close)")].map((b) => b.textContent)).toEqual(["Stay"]);
     leaveButton("Stay").click();
     expect(await answered).toBe(0);
     settleLeave({ holdMs: 0 });

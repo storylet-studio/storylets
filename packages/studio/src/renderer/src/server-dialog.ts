@@ -292,8 +292,10 @@ export function askLeave(opts: LeavePromptDto): Promise<number> {
       // person who pressed Push to server is owed the sight of it landing, so
       // main answers this dialog rather than the click doing it: it turns into
       // "Pushed as revision N", or it is taken down with nothing to say. The
-      // buttons go at once, because they have been used.
+      // buttons go at once, because they have been used, and the close button in
+      // the corner with them: there is no longer anything to answer.
       actions.remove();
+      frame.dialog.querySelector(".shell-dialog-close")?.remove();
       // ...and if main never speaks again, it goes anyway. A modal nobody can
       // dismiss is worse than a dialog that closed a moment early.
       guard = setTimeout(shut, HOLD_LIMIT);
