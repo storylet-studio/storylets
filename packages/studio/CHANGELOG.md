@@ -10,6 +10,12 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Undo and Redo work from the keyboard on Windows.** Ctrl+Z, Ctrl+Shift+Z, and Ctrl+Y now undo and redo in the
+  editor on Windows and Linux. Before, Windows could hand Ctrl+Z to the text box you were typing in, so Edit > Undo
+  never ran from the keyboard.
+
 ## [1.4.1] - 2026-11-29
 
 ### Fixed

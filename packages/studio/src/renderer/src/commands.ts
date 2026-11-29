@@ -13,7 +13,7 @@ import type { PaneShell } from "@wildwinter/app-shell";
 import { STORYLETTER_WORDMARK } from "./wordmark.js";
 import { ABOUT_LINKS } from "../../shared/repo.js";
 import { flash, flashError, ok } from "./results.js";
-import { trackFieldUndo } from "./field-undo.js";
+import { trackFieldUndo, undoKeyOf } from "./field-undo.js";
 import { remember } from "./session.js";
 import { keyIsTheCards, overlayOpen } from "./browse-keys.js";
 import type { Navigation } from "./navigation.js";
@@ -333,6 +333,16 @@ export function createCommands(ctx: CommandsContext) {
    */
   function onKeyCapture(event: KeyboardEvent): void {
     if (event.key === "Escape") escOverlay = overlayOpen();
+    // Undo and Redo from the keyboard, outside a Mac, as Patterpad: on Windows Chromium hands Ctrl+Z to a field's
+    // own text undo before Electron can match it to Edit > Undo, so the menu's accelerator never ran
+    // (electron/electron#3682). Run here as the menu runs them; a Mac's menu bar sees its keys first.
+    const platform = navigator.platform.toUpperCase();
+    if (platform.startsWith("MAC")) return;
+    const dir = undoKeyOf(event, platform.startsWith("WIN"));
+    if (!dir || event.defaultPrevented) return;
+    event.preventDefault();
+    event.stopPropagation();
+    void undoRedo(dir);
   }
 
   function onKey(event: KeyboardEvent): void {
