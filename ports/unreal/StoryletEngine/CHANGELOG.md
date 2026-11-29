@@ -4,6 +4,8 @@ All notable changes to Storylet Engine for Unreal are documented here. The Story
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-29
+
 ### Fixed
 
 - **Reimport shows on a bundle's menu in the Content Browser.** Right-click a Storylet bundle and the Imported Asset section offers Reimport, Reimport With New File, and Open Source Location, as it does for a mesh or a sound. Before, the editor didn't know a bundle was an imported asset, so the only way to update one was to delete it and import it again. Bundles also show as Storylet Bundle, in the Storylet Engine's amber. A bundle imported with an earlier version needs saving once before its Reimport is enabled.
