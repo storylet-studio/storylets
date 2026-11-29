@@ -137,13 +137,30 @@ changes nothing: the same secrets signed 0.6.0 a week earlier on the older image
 
 ## The four runtimes: `play-<engine>-vX.Y.Z`
 
+The four runtimes share MAJOR.MINOR, and each has its own PATCH (Ian, 2026-11-29, as Patterplay). A
+minor or a major moves all four together, each to X.Y.0; a patch moves only the runtimes it names,
+each to its own next number. So a fix in one engine releases that engine alone, and unless that engine
+is JS, nothing goes to npm. `@storylet-studio/play-helpers` always carries the JS runtime's number.
+
 ```sh
-npm run bump:play -- X.Y.Z      # every manifest, every changelog dated, one commit
-git tag play-js-vX.Y.Z && git push origin play-js-vX.Y.Z
-git tag play-unity-vX.Y.Z && git push origin play-unity-vX.Y.Z
-git tag play-unreal-vX.Y.Z && git push origin play-unreal-vX.Y.Z
-git tag play-godot-vX.Y.Z && git push origin play-godot-vX.Y.Z
+npm run release:play -- patch unreal   # the Unreal runtime alone, to its next patch
+npm run release:play -- minor          # all four, to X.(Y+1).0
+npm run release:status                 # each runtime's version, tag, and changes since its tag
 ```
+
+`release:play` checks the tree (main, clean, level with origin), runs `bump:play` with the same
+arguments (each released runtime's manifest, version constant, and changelog, all-or-nothing),
+commits it as `Storylet Engine Unreal 1.1.2` (or `Storylet Engine 1.2.0` for all four), pushes, and
+tags only the runtimes released, one tag per push. `bump:play` alone takes the same arguments and
+prints the commands instead. A version can still be typed out (`1.2.0-rc.1` for all four, or
+`1.1.4 unity` on the shared minor).
+
+**The corpus guard.** A patch refuses to leave out a runtime whose own source AND a conformance
+corpus have both changed since its last tag, since it probably carries the other half of a shared
+fix: release it in the same patch, or leave it out on purpose with `--hold <runtime>`. CI holds every
+runtime to the corpus at every commit, so a runtime whose source hasn't moved passes the new corpus
+as released. A patch may carry an engine's own convenience (an Inspector component, an editor menu)
+when nothing it adds is shared API or format; anything shared is a minor on all four.
 
 **Push the tags one at a time, exactly as printed.** GitHub raises no push event for a push
 that carries more than three tags, so `git push origin t1 t2 t3 t4` creates all four tags on
@@ -151,9 +168,9 @@ the remote and starts nothing (2026-09-06, 0.5.0: the fix was to delete the remo
 them singly). Each workflow refuses a tag whose version disagrees with its manifest or whose
 changelog has no dated section, which is why `bump:play` is the one route.
 
-The JS runtime and the play helpers also reach npm, but not from these tags: `changeset publish`
-ships any public package whose version is ahead of the registry, so they go out with the next
-Version Packages merge after the bump. Merge that PR after `bump:play`, so the model bump that
+A JS release also reaches npm, but not from its tag: `changeset publish` ships any public package
+whose version is ahead of the registry, so the runtime and the play helpers go out with the next
+Version Packages merge after the bump. A Unity, Unreal, or Godot release touches npm not at all. Merge that PR after `bump:play`, so the model bump that
 the runtime needs and the runtime itself publish in one run.
 
 ### The publish check
@@ -251,7 +268,7 @@ so every public package keeps a copy of the root `LICENSE` (as Patter's do).
 `scripts/package-licences.test.ts` keeps the copies identical; a new public package needs one. The
 runtime's and the helpers' copies reach npm with their next `bump:play` release.
 
-### The lockstep pair and a model bump
+### The runtime pair and a model bump
 
 `@storylet-studio/runtime` and `@storylet-studio/play-helpers` depend on `@storylet-studio/model`
 through the wide range `>=0.1.0 <1.0.0`, not a caret, so a model MINOR does not cascade a patch

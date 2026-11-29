@@ -1,8 +1,9 @@
 # Changelog
 
 All notable changes to Storylet Engine for Godot are documented here. The
-Storylet Engine runtimes (JS, Unity, Unreal, Godot) are versioned in lockstep:
-the same version number always means the same runtime behaviour.
+Storylet Engine runtimes (JS, Unity, Unreal, Godot) share their first two version
+numbers, which name the features, API, and formats they all have. The last number
+is each runtime's own fixes, so this runtime releases only when it has something new.
 
 ## [Unreleased]
 

@@ -1,26 +1,24 @@
-// Verify the four Storylet Engine runtimes share ONE version (the lockstep invariant).
+// Verify the four Storylet Engine runtimes share ONE minor, and each says one version of itself.
 //
-// `bump:play` moves all four together, but a hand edit, a half-run bump or a Changesets cascade on the JS
-// runtime can move one alone, and a game team then finds out on a version mismatch. This guard catches the
-// divergence first. Run in CI (`npm run lockstep`) and by `npm test` (scripts/runtime-lockstep.test.ts).
+// The four share MAJOR.MINOR and each has its own PATCH (Ian 2026-11-29, as Patterplay): Unity 1.1.3 beside Godot
+// 1.1.0 is right, Unity 1.2.0 beside Godot 1.1.0 is not. A minor moves all four together through `bump:play`, so a
+// split minor means something moved one runtime by hand, or a Changesets cascade bumped the JS runtime on its own.
+// Run in CI (`npm run lockstep`) and by `npm test` (scripts/runtime-lockstep.test.ts).
 //
-// It also holds each runtime's version constant (STORYLET_ENGINE_VERSION and its ports' spellings) to the
-// manifests: game code reads that constant to check the Storylet Engine it's running on, so it must never say
-// another version. (Patter's check-runtime-lockstep.mjs, carried across.)
+// It also holds each runtime's version constant (STORYLET_ENGINE_VERSION and its ports' spellings) to that runtime's
+// manifest, since game code reads the constant to check the Storylet Engine it's running on, and play-helpers to the
+// JS runtime's number, since they ship together. (Patter's check-runtime-lockstep.mjs, carried across.)
 
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
-import { lockstepVersions } from "./lib/storylet-engine-version-constants.mjs";
+import { RUNTIMES, lockstepReport } from "./lib/storylet-engine-runtimes.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const versions = lockstepVersions((rel) => readFileSync(resolve(root, rel), "utf8"));
-
-const distinct = [...new Set(Object.values(versions))];
-if (distinct.length !== 1 || !distinct[0]) {
+const { problems, rows, minor } = lockstepReport();
+if (problems.length) {
   console.error("The four Storylet Engine runtimes are OUT OF LOCKSTEP:\n");
-  for (const [file, v] of Object.entries(versions)) console.error(`  ${v ?? "(unreadable)"}\t${file}`);
-  console.error("\nAll four, and their version constants, must carry one version. Realign them with `npm run bump:play -- <version>`.");
+  console.error(rows.join("\n"));
+  console.error("");
+  for (const p of problems) console.error(`  - ${p}`);
+  console.error("\nThe four share MAJOR.MINOR, and each runtime's manifest and constant carry its one version. Realign them with");
+  console.error("`npm run bump:play` (a Changesets cascade may have bumped the JS runtime on its own).");
   process.exit(1);
 }
-console.log(`Storylet Engine runtimes in lockstep at ${distinct[0]}`);
+console.log(`Storylet Engine runtimes in lockstep on ${minor}: ${RUNTIMES.map((r) => `${r.name} ${r.readManifest()}`).join(", ")}`);

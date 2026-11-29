@@ -17,6 +17,7 @@ import { execSync } from "node:child_process";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { RUNTIMES, lastTag, tagOf, changedSince } from "./lib/storylet-engine-runtimes.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = (cmd) => execSync(cmd, { cwd: root, encoding: "utf8" }).trim();
@@ -61,6 +62,16 @@ const app = tagged("studio", (v) => `v${v}`);
 const cli = tagged("cli", (v) => `cli-v${v}`);
 console.log(`\nstoryletter                  ${app.v.padEnd(9)} ${app.state} ${paint("(GitHub Releases, never npm)", DIM)}`);
 console.log(`cli binaries                 ${cli.v.padEnd(9)} ${cli.state} ${paint("(cli-v tag: npm run release:cli)", DIM)}`);
+
+// --- the Storylet Engine runtimes: shared minor, own patches -------------------
+console.log("\nStorylet Engine runtimes");
+for (const r of RUNTIMES) {
+  const version = r.readManifest();
+  const tag = lastTag(r.key);
+  const tagged = tag === tagOf(r.key, version) ? "tagged" : paint(`UNTAGGED (last ${tag ?? "none"})`, YELLOW);
+  const moved = changedSince(tag, r.source) ? paint("  changes since its tag", YELLOW) : "";
+  console.log(`  ${r.name.padEnd(26)} ${version.padEnd(9)} ${tagged}${moved}`);
+}
 
 // --- local state ------------------------------------------------------------
 const branch = out("git rev-parse --abbrev-ref HEAD");

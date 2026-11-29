@@ -65,7 +65,9 @@ The Storylet Engine is at 1.0: its shape has settled. From here every public pac
 app and tool follows semantic versioning, with one meaning of "breaking" for all of them: a
 change that means your game, your project or your build has to change before it works again.
 
-- **A patch (1.0.x)** is fixes. Nothing that plays changes unless it was wrong.
+- **A patch (1.0.x)** is fixes, in one runtime or several. On the runtimes it can also add an
+  engine's own convenience, such as an editor menu, when nothing it adds is shared API or
+  format. Nothing that plays changes unless it was wrong.
 - **A minor (1.x.0)** adds: new API, new format fields with defaults, new features. Everything
   that worked keeps working, unchanged.
 - **A major (2.0.0)** removes something or changes what it means, all gathered into one
@@ -76,7 +78,7 @@ What a minor may not break:
 
 - **Bundles.** A bundle compiled by any 1.x Storyletter or CLI plays on the same or any later
   1.x runtime. The other way round isn't promised: a minor may add to the format, so compile
-  with a Storyletter or CLI no newer than the runtime you ship. The [Download](/download/) page
+  with a Storyletter or CLI no newer than the runtime minor you ship. The [Download](/download/) page
   keeps them together.
 - **Saves.** A save written by any 1.x runtime loads in any later 1.x runtime.
 - **Projects.** A 1.x project opens in any later 1.x Storyletter, upgraded in place where a
@@ -90,9 +92,13 @@ What a minor may not break:
 
 Who shares a number:
 
-- **The four Storylet Engine runtimes share one version** and move together, with
-  `@storylet-studio/play-helpers` beside them. A feature lands in all four in one release, or
-  in none. This is the version your game sees, and the one a tool checks with `versionInRange`.
+- **The four Storylet Engine runtimes share their first two numbers.** Those name the
+  features, API, and formats, and a feature lands in all four in one minor, or in none. The
+  last number is each runtime's own fixes: a runtime releases a patch only when it has one, so
+  Unity 1.1.3 beside Godot 1.1.0 is right, and both are Storylet Engine 1.1. The patch numbers
+  of two runtimes say nothing about each other. `@storylet-studio/play-helpers` carries the
+  JavaScript runtime's number. This is the version your game sees, and the one a tool checks
+  with `versionInRange`.
 - **The libraries** (`@storylet-studio/model`, `dialect` and `with-patter` on npm) have their
   own versions. **Storyletter, the CLI and the Hamlet** have theirs, and release whenever a
   library they carry moves, so a download never holds an older library than npm does.
