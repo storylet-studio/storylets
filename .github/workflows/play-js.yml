@@ -1,7 +1,7 @@
 name: Storylet Engine JS release
 
-# Tagging `play-js-vX.Y.Z` releases the JS member of the runtime set, on the same lockstep
-# version as the Unity / Unreal / Godot ports (bump via `npm run bump:play`). Gated on the
+# Tagging `play-js-vX.Y.Z` releases the JS member of the runtime set, which shares MAJOR.MINOR
+# with the Unity / Unreal / Godot ports and has its own PATCH (bump via `npm run bump:play`). Gated on the
 # full JS suite, which replays the conformance corpus through this runtime - the reference the
 # other three are held against - it attaches one zip carrying exactly what play/javascript.md
 # says it does: the runtime, play-helpers, and a browser drop-in that needs no build step.

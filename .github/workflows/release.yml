@@ -12,9 +12,8 @@ name: Release
 # forever.
 #
 # @storylet-studio/runtime is NOT versioned by Changesets. It is the JS member of the
-# lockstep runtime set, versioned by `npm run bump:play` with the Unity, Unreal and
-# Godot ports, because one version number has to mean one runtime behaviour across all
-# four. It still publishes here, because `changeset publish` ships any public package
+# runtime set, versioned by `npm run bump:play`: the four share MAJOR.MINOR, so one minor
+# means one runtime behaviour across all four, and each has its own PATCH. It still publishes here, because `changeset publish` ships any public package
 # whose version is ahead of the registry. `npm run release:guard` refuses a changeset
 # that names it.
 #

@@ -1,8 +1,9 @@
 # Changelog
 
-The **JS reference runtime**, one of the four Storylet Engine runtimes. All four carry the
-same version and are released together, bumped by `npm run bump:play` and shipped by their
-`play-<engine>-vX.Y.Z` tags. The JS one's release workflow reads the section for the tagged
+The **JS reference runtime**, one of the four Storylet Engine runtimes. The four share their
+first two version numbers, which name the features, API, and formats they all have. The last number
+is each runtime's own fixes, so this runtime releases only when it has something new. Bumped by
+`npm run bump:play` and shipped by its `play-js-vX.Y.Z` tag. The JS one's release workflow reads the section for the tagged
 version out of this file and uses it as the release notes, and refuses a tag with no dated
 section for it.
 
