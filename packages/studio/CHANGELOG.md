@@ -10,6 +10,8 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-11-29
+
 ### Fixed
 
 - **Undo and Redo work from the keyboard on Windows.** Ctrl+Z, Ctrl+Shift+Z, and Ctrl+Y now undo and redo in the
