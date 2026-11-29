@@ -10,7 +10,18 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-11-29
+
 ### Fixed
+
+- **Merging a returned pack counts only what changed.** The message after Merge Returned Storyletpack says how many
+  files the merge changed or added, where before it counted every file in the pack as merged.
+
+- **Excel export handles an outcome with no changes.** An outcome that only names a choice no longer stops the
+  workbook export.
+
+- **Unset World names read their declared defaults in play.** Play and the coverage run use the Storylet Engine
+  1.1.1, where a bound scope's unset name reads its declared default, as Patter does.
 
 - **Every dialog has a close button.** An × in the corner of each dialog closes it, as Cancel or Escape does. Project
   Settings also has its Cancel and Save buttons on the right, where every other dialog has them.
