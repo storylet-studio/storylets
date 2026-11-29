@@ -28,6 +28,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changelogProblems } from "@wildwinter/app-shell/changelog";
+import { SHIPPED_MARKDOWN, unwrapMarkdown } from "./unwrap-markdown.mjs";
 
 const TARGETS = {
   app: {
@@ -110,6 +111,16 @@ edit(`${target.dir}/CHANGELOG.md`, (s, rel) => {
   }
   return s.replace(/^## \[Unreleased\]/m, `## [Unreleased]\n\n## [${version}] - ${today}`);
 });
+
+// The zips (and Storyletter's bundled examples) carry these files, which are read as plain text as often as
+// rendered: each paragraph on one line (scripts/unwrap-markdown.mjs).
+{
+  const wrapped = SHIPPED_MARKDOWN.filter((rel) => unwrapMarkdown(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "..", rel), "utf8")).joined.length);
+  if (wrapped.length) {
+    console.error(`hard-wrapped Markdown in what ships:\n${wrapped.map((r) => `  - ${r}`).join("\n")}\n  Fix: node scripts/unwrap-markdown.mjs`);
+    process.exit(1);
+  }
+}
 
 // --- 3. write + report (all-or-nothing: nothing was written before this point) ---
 

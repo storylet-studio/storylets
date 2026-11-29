@@ -44,6 +44,10 @@ jobs:
           grep -q "^## \[${version}\] - [0-9]" packages/village-client/CHANGELOG.md \
             || { echo "CHANGELOG.md has no dated ${version} section"; exit 1; }
 
+      - name: The shipped Markdown is one line per paragraph
+        working-directory: storylets
+        run: node scripts/unwrap-markdown.mjs --check
+
       - name: Verify it still plays (the gated scripted playthroughs)
         working-directory: storylets
         run: npx vitest run packages/village-client

@@ -1,358 +1,135 @@
 # Changelog
 
-All notable changes to Storylet Engine for Unreal are documented here. The
-Storylet Engine runtimes (JS, Unity, Unreal, Godot) share their first two version
-numbers, which name the features, API, and formats they all have. The last number
-is each runtime's own fixes, so this runtime releases only when it has something new.
+All notable changes to Storylet Engine for Unreal are documented here. The Storylet Engine runtimes (JS, Unity, Unreal, Godot) share their first two version numbers, which name the features, API, and formats they all have. The last number is each runtime's own fixes, so this runtime releases only when it has something new.
 
 ## [Unreleased]
 
 ### Fixed
 
-- **Reimport shows on a bundle's menu in the Content Browser.** Right-click a Storylet bundle and the Imported Asset
-  section offers Reimport, Reimport With New File, and Open Source Location, as it does for a mesh or a sound. Before,
-  the editor didn't know a bundle was an imported asset, so the only way to update one was to delete it and import it
-  again. Bundles also show as Storylet Bundle, in the Storylet Engine's amber. A bundle imported with an earlier
-  version needs saving once before its Reimport is enabled.
+- **Reimport shows on a bundle's menu in the Content Browser.** Right-click a Storylet bundle and the Imported Asset section offers Reimport, Reimport With New File, and Open Source Location, as it does for a mesh or a sound. Before, the editor didn't know a bundle was an imported asset, so the only way to update one was to delete it and import it again. Bundles also show as Storylet Bundle, in the Storylet Engine's amber. A bundle imported with an earlier version needs saving once before its Reimport is enabled.
 
 ## [1.1.1] - 2026-11-21
 
 ### Fixed
 
-- **A bound scope's unset names read their declared defaults.** A name your game hasn't set yet in a scope you bind
-  through `hostScopes` (your `@world`, say) now reads the default the project declares for it, as it would with nothing
-  bound, where it used to read as unset (false in a condition, a failed sum). A name your game has set reads your
-  value, a story's write still lands in your store, and reading a default writes nothing to it. Patterplay reads a
-  bound World the same way from 1.0.5, so when both engines share one `@world` they agree about every name.
+- **A bound scope's unset names read their declared defaults.** A name your game hasn't set yet in a scope you bind through `hostScopes` (your `@world`, say) now reads the default the project declares for it, as it would with nothing bound, where it used to read as unset (false in a condition, a failed sum). A name your game has set reads your value, a story's write still lands in your store, and reading a default writes nothing to it. Patterplay reads a bound World the same way from 1.0.5, so when both engines share one `@world` they agree about every name.
 
 ## [1.1.0] - 2026-11-17
 
 ### Added
 
-- **A hand can set its own slots to unbounded.** A hand made from a template could override the template's slot
-  count with a number only; it now takes `"unbounded"` too, as a template and a hand's own rule already did, so one
-  hand can hold everything its template would cap. Before, a bundle with a hand-level `"unbounded"` dealt that
-  hand nothing in the JS, Godot and Unreal runtimes and was refused by Unity's loader. A bundle that uses it needs
-  1.1.0 or later.
+- **A hand can set its own slots to unbounded.** A hand made from a template could override the template's slot count with a number only; it now takes `"unbounded"` too, as a template and a hand's own rule already did, so one hand can hold everything its template would cap. Before, a bundle with a hand-level `"unbounded"` dealt that hand nothing in the JS, Godot and Unreal runtimes and was refused by Unity's loader. A bundle that uses it needs 1.1.0 or later.
 
 ## [1.0.3] - 2026-11-15
 
 ### Changed
 
-- **Nothing new in this runtime.** 1.0.3 is the Godot runtime's fix (a C# game no longer crashes as it quits),
-  released in lockstep so every runtime keeps one version.
+- **Nothing new in this runtime.** 1.0.3 is the Godot runtime's fix (a C# game no longer crashes as it quits), released in lockstep so every runtime keeps one version.
 
 ## [1.0.2] - 2026-11-12
 
 ### Changed
 
-- **Nothing new in this runtime.** 1.0.2 is the JS play helpers' release (they take app-shell 2.0), released in
-  lockstep so every runtime keeps one version.
+- **Nothing new in this runtime.** 1.0.2 is the JS play helpers' release (they take app-shell 2.0), released in lockstep so every runtime keeps one version.
 
 ## [1.0.1] - 2026-11-10
 
 ### Changed
 
-- **`+` on two strings is now an error at play**, as it already was at compile. Text built from pieces can't be
-  translated, so put the value into the line's own text instead. It comes from expr 1.0.1, on every runtime. The
-  plugin's expr kernel id moves to `ke14a776a`, the same as Patterplay 1.0.1's, so a project with both plugins
-  needs both from this release: with Patterplay 1.0.0 beside it, it won't build.
+- **`+` on two strings is now an error at play**, as it already was at compile. Text built from pieces can't be translated, so put the value into the line's own text instead. It comes from expr 1.0.1, on every runtime. The plugin's expr kernel id moves to `ke14a776a`, the same as Patterplay 1.0.1's, so a project with both plugins needs both from this release: with Patterplay 1.0.0 beside it, it won't build.
 
 ## [1.0.0] - 2026-11-08
 
 ### Changed
 
-- **Every 1.x plays the bundles and loads the saves you have today.** From 1.0.0 a patch fixes, a minor
-  adds, and only a major may change behaviour your game relies on, with its notes saying what and why. Every 1.x
-  reads `storylets/bundle@2`, `@1` and `@0` bundles. See
-  [Versions and compatibility](https://storylets.dev/compatibility/#versions-and-compatibility).
+- **Every 1.x plays the bundles and loads the saves you have today.** From 1.0.0 a patch fixes, a minor adds, and only a major may change behaviour your game relies on, with its notes saying what and why. Every 1.x reads `storylets/bundle@2`, `@1` and `@0` bundles. See [Versions and compatibility](https://storylets.dev/compatibility/#versions-and-compatibility).
 - **The plugin's links point at storylets.dev**: `CreatedByURL` and `DocsURL` were empty.
 
 ### Removed
 
-- **Thirteen old Blueprint and C++ names are gone**, each with a replacement named as Patterplay's is. A game
-  still calling one stops compiling until it moves to the new name. The old names are `UStoryletSave`'s
-  `SaveStateToJson`, `LoadStateFromJson`, `LoadStateFromJsonWithReport` and `PreviewLoadFromJson`;
-  `UStoryletEngine`'s `GetBoundWorld`, `OpenFlowFromJson`, `PreviewFlowRestoreJson`, `LoadDurableFromJson`,
-  `OpenFlowWithDurableJson`, `OpenFlowWithDurableJsonSeeded` and `ApplyLiveBundleWithReport`; and
-  `FStoryletLiveLink::ApplyLiveBundle`'s overload that handed the report back as JSON text. Use `SerializeState`,
-  `DeserializeState`, `DeserializeStateWithReport`, `PreviewLoad`, `GetHostScope("world")`, `OpenFlowRestoring`,
-  `PreviewFlowRestore`, `LoadDurable`, `OpenFlowWithDurable`, `OpenFlowWithDurableSeeded`,
-  `ApplyLiveBundleWithLoadReport` and the `FStoryletLoadReport` overload, which hand the report back as a struct.
+- **Thirteen old Blueprint and C++ names are gone**, each with a replacement named as Patterplay's is. A game still calling one stops compiling until it moves to the new name. The old names are `UStoryletSave`'s `SaveStateToJson`, `LoadStateFromJson`, `LoadStateFromJsonWithReport` and `PreviewLoadFromJson`; `UStoryletEngine`'s `GetBoundWorld`, `OpenFlowFromJson`, `PreviewFlowRestoreJson`, `LoadDurableFromJson`, `OpenFlowWithDurableJson`, `OpenFlowWithDurableJsonSeeded` and `ApplyLiveBundleWithReport`; and `FStoryletLiveLink::ApplyLiveBundle`'s overload that handed the report back as JSON text. Use `SerializeState`, `DeserializeState`, `DeserializeStateWithReport`, `PreviewLoad`, `GetHostScope("world")`, `OpenFlowRestoring`, `PreviewFlowRestore`, `LoadDurable`, `OpenFlowWithDurable`, `OpenFlowWithDurableSeeded`, `ApplyLiveBundleWithLoadReport` and the `FStoryletLoadReport` overload, which hand the report back as a struct.
 
 ## [0.17.0] - 2026-11-06
 
 ### Changed
 
-- **The Live Link reconnects**, by the rule Patterplay's debug link shares. Until the game closes it, a socket that
-  closes or never opens is tried again after 1 s, doubling to at most 10 s, and back to 1 s once a hello goes. Each
-  new socket says hello again with the build as `SetBuild` last left it and the open flows, then every flow's board.
-  `LinkState()` reads `connecting` while it retries (a refused first connect too) and `closed` only after `Close()`,
-  when the editor replaced this game with another (close code 4000, which is not retried), or with no WebSockets at
-  all. It logs one Display line on `LogStoryletEngine` when an open link is lost and one when it is back, nothing per
-  attempt and nothing for a link that has never opened. Frames queue only while the first socket connects; the queue
-  is dropped on every close, so a game whose editor is away does no work per event. The rule lives in the std-only
-  `storylets::LiveLinkClient` (`onClose(code)` returns the wait before the next attempt, `beginAttempt`, `state`,
-  `setLog`), and the TestHost holds it.
+- **The Live Link reconnects**, by the rule Patterplay's debug link shares. Until the game closes it, a socket that closes or never opens is tried again after 1 s, doubling to at most 10 s, and back to 1 s once a hello goes. Each new socket says hello again with the build as `SetBuild` last left it and the open flows, then every flow's board. `LinkState()` reads `connecting` while it retries (a refused first connect too) and `closed` only after `Close()`, when the editor replaced this game with another (close code 4000, which is not retried), or with no WebSockets at all. It logs one Display line on `LogStoryletEngine` when an open link is lost and one when it is back, nothing per attempt and nothing for a link that has never opened. Frames queue only while the first socket connects; the queue is dropped on every close, so a game whose editor is away does no work per event. The rule lives in the std-only `storylets::LiveLinkClient` (`onClose(code)` returns the wait before the next attempt, `beginAttempt`, `state`, `setLog`), and the TestHost holds it.
 
 ## [0.16.0] - 2026-11-05
 
 ### Added
 
-- **The Storylet Engine version, and a check against it.** `storylets::StoryletEngineVersion` (Blueprint:
-  `UStoryletVersion::GetStoryletEngineVersion`) is this runtime's version, as in its `.uplugin`, and
-  `storylets::versionInRange(Version, Min, MaxExclusive)` (Blueprint: `UStoryletVersion::StoryletEngineVersionInRange`)
-  says whether a version is at least `Min` and below `MaxExclusive`, by semantic-version precedence. It's false when
-  any of the three isn't a version. A game, a tool or an extension that ships apart from the engine checks
-  `storylets::versionInRange(storylets::StoryletEngineVersion, "0.15.0", "0.16.0")` at start-up, since a `.uplugin`
-  can't declare the range of Storylet Engine versions it needs. Both are in `Storylets/Version.h`. The conformance
-  corpus is version 26 (the section `versions`).
+- **The Storylet Engine version, and a check against it.** `storylets::StoryletEngineVersion` (Blueprint: `UStoryletVersion::GetStoryletEngineVersion`) is this runtime's version, as in its `.uplugin`, and `storylets::versionInRange(Version, Min, MaxExclusive)` (Blueprint: `UStoryletVersion::StoryletEngineVersionInRange`) says whether a version is at least `Min` and below `MaxExclusive`, by semantic-version precedence. It's false when any of the three isn't a version. A game, a tool or an extension that ships apart from the engine checks `storylets::versionInRange(storylets::StoryletEngineVersion, "0.15.0", "0.16.0")` at start-up, since a `.uplugin` can't declare the range of Storylet Engine versions it needs. Both are in `Storylets/Version.h`. The conformance corpus is version 26 (the section `versions`).
 
 ## [0.15.0] - 2026-10-29
 
 ### Added
 
-- **`OnRefit` on the engine.** A game on its own registry (`CreateWithRegistry`) that loads it with refit has a
-  saved value that no longer fits its declaration (a stage, an enum value or a flag deleted since the save, or a
-  value of another type) put back to its default. `OnRefit` (`FStoryletRefitEvent`: `Scope`, `Name`, `Saved`) fires
-  for each value of this engine's share as its bags claim them: as a flow opens, and as a save loads. With nothing
-  bound, each is logged as a Warning. One the registry held before the engine was made is claimed while
-  `CreateWithRegistry` builds it, before the event can be bound, so it is logged, as Patterplay's is. The core's
-  `EngineOptions::onRefit` (`std::vector<LoadMisfit>`) is the C++ form, a warning on stderr when unset.
-  Patterplay's `OnRefit`, the same shape.
-- **Property paths in Patter's form too.** `GetProperty*` and `SetProperty*`, on the engine and on a flow, and the
-  core's `getProperty` and `setProperty`, take a leading `@`, as Patter's do: `@story.gold` is `story.gold`,
-  `@world.clock` is `world.clock`, and a bare `@gold` is the story's, as it is in an expression. The plain form is
-  unchanged. Corpus 25 pins it in every runtime.
-- **Patterplay's names for save and load.** `UStoryletSave::SerializeState(Engine)` and
-  `DeserializeState(Engine, Json)` are `UPatterSave`'s pair, name and shape, and
-  `DeserializeStateWithReport(Engine, Json, Report)` loads and hands back what the load cost.
-- **`OnTrace` on the engine.** A Blueprint event that fires with each trace event of every flow as
-  it happens, whether or not the log is kept: an `FStoryletLogEntry` naming its `Flow`, with the
-  kind and the fields that kind carries (hand, card, outcome, turn, target, path, the value and the
-  one it replaced, where and message, and the cards a deal or peek considered). Patterplay's
-  `OnTrace`, the same shape. The engine traces only while something is bound or subscribed, so an
-  unwatched run still does no trace work. `SubscribeTrace` stays as the C++ form.
-- **`FStoryletLoadReport`.** The load report as a Blueprint struct, field for field the core's
-  `LoadReport`: `bExact`, `Project`, `Version` and `Hash` (`Saved` and `Bundle`), `Flows`,
-  `Evicted` (`Flow`, `Hand`, `Card`, `Reason`), `DroppedCooldowns`, `DroppedSpent`, and
-  `DroppedProperties`, `DefaultedProperties` and `RetypedProperties` (`Flow`, `Path`). Every call
-  that reported as JSON text has a form that fills one: `UStoryletSave::DeserializeStateWithReport`
-  and `PreviewLoad`, and on the engine `OpenFlowRestoring`, `PreviewFlowRestore`, `LoadDurable`,
-  `OpenFlowWithDurable`, `OpenFlowWithDurableSeeded` and `ApplyLiveBundleWithLoadReport`, with
-  `FStoryletLiveLink::ApplyLiveBundle` taking one in place of the string.
+- **`OnRefit` on the engine.** A game on its own registry (`CreateWithRegistry`) that loads it with refit has a saved value that no longer fits its declaration (a stage, an enum value or a flag deleted since the save, or a value of another type) put back to its default. `OnRefit` (`FStoryletRefitEvent`: `Scope`, `Name`, `Saved`) fires for each value of this engine's share as its bags claim them: as a flow opens, and as a save loads. With nothing bound, each is logged as a Warning. One the registry held before the engine was made is claimed while `CreateWithRegistry` builds it, before the event can be bound, so it is logged, as Patterplay's is. The core's `EngineOptions::onRefit` (`std::vector<LoadMisfit>`) is the C++ form, a warning on stderr when unset. Patterplay's `OnRefit`, the same shape.
+- **Property paths in Patter's form too.** `GetProperty*` and `SetProperty*`, on the engine and on a flow, and the core's `getProperty` and `setProperty`, take a leading `@`, as Patter's do: `@story.gold` is `story.gold`, `@world.clock` is `world.clock`, and a bare `@gold` is the story's, as it is in an expression. The plain form is unchanged. Corpus 25 pins it in every runtime.
+- **Patterplay's names for save and load.** `UStoryletSave::SerializeState(Engine)` and `DeserializeState(Engine, Json)` are `UPatterSave`'s pair, name and shape, and `DeserializeStateWithReport(Engine, Json, Report)` loads and hands back what the load cost.
+- **`OnTrace` on the engine.** A Blueprint event that fires with each trace event of every flow as it happens, whether or not the log is kept: an `FStoryletLogEntry` naming its `Flow`, with the kind and the fields that kind carries (hand, card, outcome, turn, target, path, the value and the one it replaced, where and message, and the cards a deal or peek considered). Patterplay's `OnTrace`, the same shape. The engine traces only while something is bound or subscribed, so an unwatched run still does no trace work. `SubscribeTrace` stays as the C++ form.
+- **`FStoryletLoadReport`.** The load report as a Blueprint struct, field for field the core's `LoadReport`: `bExact`, `Project`, `Version` and `Hash` (`Saved` and `Bundle`), `Flows`, `Evicted` (`Flow`, `Hand`, `Card`, `Reason`), `DroppedCooldowns`, `DroppedSpent`, and `DroppedProperties`, `DefaultedProperties` and `RetypedProperties` (`Flow`, `Path`). Every call that reported as JSON text has a form that fills one: `UStoryletSave::DeserializeStateWithReport` and `PreviewLoad`, and on the engine `OpenFlowRestoring`, `PreviewFlowRestore`, `LoadDurable`, `OpenFlowWithDurable`, `OpenFlowWithDurableSeeded` and `ApplyLiveBundleWithLoadReport`, with `FStoryletLiveLink::ApplyLiveBundle` taking one in place of the string.
 
-- **Any game scope, not only `@world`.** A project can declare its own scopes beside `@world`
-  (`@player`, say), in Patter's shape: a token, a scope-level `writable`, and declarations, or none for
-  an opaque scope that takes any name. The bundle carries them as `scopeRegistry`, and an engine on its
-  own backs each one from its defaults, stores it, saves it and reseeds it on a reset, as it did
-  `@world`. Every `@world` path works for any of them: `GetProperty*` and `SetProperty*` on
-  `player.hp`, `ListProperties` rows, the host-write check, and a story write refused on a read-only
-  name, whether the name or its whole scope says `writable: false`. `DescribeBundle` lists each
-  (`EStoryletScopeKind::Host`, the token as `Owner`, `bOpaque` for a scope that declares no names).
-  The conformance corpus (version 23) checks it in every runtime.
-- **`GetHostScope(Token)`** on `UStoryletEngine`: the container bound at Create under that token, or
-  null when none is. Case-sensitive, as the engine matches a token. Patterplay's `GetHostScope`.
-- **`CreateWithOptions(Bundle, Options, HostScopes)`** and **`FStoryletEngineOptions`** (`Seed`,
-  `bLog`): how an engine plays, as Patterplay's `CreateWithOptions` and `FPatterEngineOptions`.
-- **Set-up reports.** `FStoryletPlayError::Kind` can now be `setup`: a host scope bound under a token
-  the bundle doesn't declare is reported, naming the declared spelling when only the case differs
-  (`hostScopes binds "Player", which this bundle doesn't declare: it declares "player", and a scope's
-  token is case-sensitive`), Patterplay's text word for word. One found while the engine is made comes
-  before `OnError` can be bound, so it's logged as a Warning at once, recorded in the retained log, and
-  delivered to `OnError` on the first `OpenFlow`, as in Patterplay. In the core: `PlayError::kind`
-  `"setup"`, reported through `EngineOptions::onError` as the constructor ends.
+- **Any game scope, not only `@world`.** A project can declare its own scopes beside `@world` (`@player`, say), in Patter's shape: a token, a scope-level `writable`, and declarations, or none for an opaque scope that takes any name. The bundle carries them as `scopeRegistry`, and an engine on its own backs each one from its defaults, stores it, saves it and reseeds it on a reset, as it did `@world`. Every `@world` path works for any of them: `GetProperty*` and `SetProperty*` on `player.hp`, `ListProperties` rows, the host-write check, and a story write refused on a read-only name, whether the name or its whole scope says `writable: false`. `DescribeBundle` lists each (`EStoryletScopeKind::Host`, the token as `Owner`, `bOpaque` for a scope that declares no names). The conformance corpus (version 23) checks it in every runtime.
+- **`GetHostScope(Token)`** on `UStoryletEngine`: the container bound at Create under that token, or null when none is. Case-sensitive, as the engine matches a token. Patterplay's `GetHostScope`.
+- **`CreateWithOptions(Bundle, Options, HostScopes)`** and **`FStoryletEngineOptions`** (`Seed`, `bLog`): how an engine plays, as Patterplay's `CreateWithOptions` and `FPatterEngineOptions`.
+- **Set-up reports.** `FStoryletPlayError::Kind` can now be `setup`: a host scope bound under a token the bundle doesn't declare is reported, naming the declared spelling when only the case differs (`hostScopes binds "Player", which this bundle doesn't declare: it declares "player", and a scope's token is case-sensitive`), Patterplay's text word for word. One found while the engine is made comes before `OnError` can be bound, so it's logged as a Warning at once, recorded in the retained log, and delivered to `OnError` on the first `OpenFlow`, as in Patterplay. In the core: `PlayError::kind` `"setup"`, reported through `EngineOptions::onError` as the constructor ends.
 
-- **`OnError` on the engine.** A condition the engine can't evaluate (a host value of the wrong type,
-  a resolver that throws, a division by zero) still counts as false, and now the game hears of it
-  whether or not anything is tracing: `UStoryletEngine::OnError` fires with an `FStoryletPlayError`
-  (flow, kind, node such as `card broken`, source and message). With nothing bound, each is logged as
-  a Warning. In the engine-free core: `EngineOptions::onError` and `PlayError`, Patterplay's shape;
-  unset, the core writes the warning to `stderr`.
-- **Weights, In one hand and Across hands.** A card's `weight` (default 1) says how often it comes up
-  beside cards of equal rank: priority, then specificity, still decide between ranks, and within a run
-  of equal cards a card of weight 2 is drawn ahead twice as often as one of weight 1. A run whose
-  weights are all equal shuffles exactly as before. `inOneHand` (default 1) is how many slots of one
-  hand a card may fill; `acrossHands` is `"one"` (the default) or `"any"`, whether several hands of a
-  flow may hold it at once. `copies` is still read when `acrossHands` is absent, and a shared card's
-  `sharedCopies` now defaults to the per-flow limit.
-- **Discard.** `Flow::discard(card, from)`, and `Discard` on `UStoryletFlow` (refused the way `Play`
-  is), takes a card out of a hand unplayed: no outcome, no play in the log, no move of the clock. It
-  starts its Redraw from the current turn, as a play would, so the next deal doesn't hand it straight
-  back; a `never` card is gone for good, for everyone when it's shared. It emits a `discard` trace
-  event (`EStoryletLogKind::Discard`), the examiner's log prints `discard <card> from <hand>` under
-  Play, and the Live Link sends a board after it.
-- **Refusals the game can see.** A Blueprint can't catch what the core throws, so the wrapper hands
-  every refusal back, by one convention shared with Patterplay. The setters return it:
-  `SetPropertyNumber`, `SetPropertyBool`, `SetPropertyString` and `SetPropertyFlags`, on the engine
-  and on a flow, and a flow's `AdvanceTurns`, now return an `FString`, empty when the call landed and
-  the refusal otherwise (`"story.gold" takes a number; "5" doesn't fit`), with nothing changed. Every
-  other refusing call, which already returns something, keeps the message for `GetLastError()`, new
-  on `UStoryletEngine` and `UStoryletFlow`: set on a refusal and cleared by the next call that
-  succeeds. On a flow that's `Deal`, `DealMany`, `DealAllHands`, `Peek`, `PeekAll`, `Outcomes`,
-  `Play`, `PlayAdvancing`, `Discard`, `SaveDurableToJson`, `ClearLog` and `Close`; on the engine the
-  opens (`OpenFlow`, `OpenFlowSeeded`, `OpenFlowFromJson`, `OpenFlowWithDurableJson` and its seeded
-  form), `SaveFlowToJson`, `PreviewFlowRestoreJson`, `SaveDurableToJson`, `LoadDurableFromJson`,
-  `CloseFlow`, `Reset`, `ApplyLiveBundle` and `UStoryletSave`'s four, which keep theirs on the engine
-  they were given. `Play`, `Discard` and `ApplyLiveBundle` still fill `OutError` too. Reads
-  (`GetProperty*`, `Board`, `GetTurn`) don't touch it. Every refusal is logged at Error, a `Play` or
-  `Discard` refusal now included, to the plugin's own category, `LogStoryletEngine` (in
-  `StoryletLog.h`), in place of `LogTemp`, so a game can filter or silence it. A game that called
-  a setter or `AdvanceTurns` as a statement needs no change.
-- **The game's clock.** A box's `turn` may now come without `seconds`: the game moves that clock (a
-  calendar, its own beat), so a play there advances nothing, as in a timed box. The bundle reader,
-  `describeBundle` (`gameClock`) and the Blueprint box summary (`bGameClock`) carry it, and the
-  bundle's details panel says `turn = the game's clock`.
+- **`OnError` on the engine.** A condition the engine can't evaluate (a host value of the wrong type, a resolver that throws, a division by zero) still counts as false, and now the game hears of it whether or not anything is tracing: `UStoryletEngine::OnError` fires with an `FStoryletPlayError` (flow, kind, node such as `card broken`, source and message). With nothing bound, each is logged as a Warning. In the engine-free core: `EngineOptions::onError` and `PlayError`, Patterplay's shape; unset, the core writes the warning to `stderr`.
+- **Weights, In one hand and Across hands.** A card's `weight` (default 1) says how often it comes up beside cards of equal rank: priority, then specificity, still decide between ranks, and within a run of equal cards a card of weight 2 is drawn ahead twice as often as one of weight 1. A run whose weights are all equal shuffles exactly as before. `inOneHand` (default 1) is how many slots of one hand a card may fill; `acrossHands` is `"one"` (the default) or `"any"`, whether several hands of a flow may hold it at once. `copies` is still read when `acrossHands` is absent, and a shared card's `sharedCopies` now defaults to the per-flow limit.
+- **Discard.** `Flow::discard(card, from)`, and `Discard` on `UStoryletFlow` (refused the way `Play` is), takes a card out of a hand unplayed: no outcome, no play in the log, no move of the clock. It starts its Redraw from the current turn, as a play would, so the next deal doesn't hand it straight back; a `never` card is gone for good, for everyone when it's shared. It emits a `discard` trace event (`EStoryletLogKind::Discard`), the examiner's log prints `discard <card> from <hand>` under Play, and the Live Link sends a board after it.
+- **Refusals the game can see.** A Blueprint can't catch what the core throws, so the wrapper hands every refusal back, by one convention shared with Patterplay. The setters return it: `SetPropertyNumber`, `SetPropertyBool`, `SetPropertyString` and `SetPropertyFlags`, on the engine and on a flow, and a flow's `AdvanceTurns`, now return an `FString`, empty when the call landed and the refusal otherwise (`"story.gold" takes a number; "5" doesn't fit`), with nothing changed. Every other refusing call, which already returns something, keeps the message for `GetLastError()`, new on `UStoryletEngine` and `UStoryletFlow`: set on a refusal and cleared by the next call that succeeds. On a flow that's `Deal`, `DealMany`, `DealAllHands`, `Peek`, `PeekAll`, `Outcomes`, `Play`, `PlayAdvancing`, `Discard`, `SaveDurableToJson`, `ClearLog` and `Close`; on the engine the opens (`OpenFlow`, `OpenFlowSeeded`, `OpenFlowFromJson`, `OpenFlowWithDurableJson` and its seeded form), `SaveFlowToJson`, `PreviewFlowRestoreJson`, `SaveDurableToJson`, `LoadDurableFromJson`, `CloseFlow`, `Reset`, `ApplyLiveBundle` and `UStoryletSave`'s four, which keep theirs on the engine they were given. `Play`, `Discard` and `ApplyLiveBundle` still fill `OutError` too. Reads (`GetProperty*`, `Board`, `GetTurn`) don't touch it. Every refusal is logged at Error, a `Play` or `Discard` refusal now included, to the plugin's own category, `LogStoryletEngine` (in `StoryletLog.h`), in place of `LogTemp`, so a game can filter or silence it. A game that called a setter or `AdvanceTurns` as a statement needs no change.
+- **The game's clock.** A box's `turn` may now come without `seconds`: the game moves that clock (a calendar, its own beat), so a play there advances nothing, as in a timed box. The bundle reader, `describeBundle` (`gameClock`) and the Blueprint box summary (`bGameClock`) carry it, and the bundle's details panel says `turn = the game's clock`.
 
 ### Changed
 
-- **Nodes that build a list now take an exec wire.** A pure node runs again for every pin wired to it, so a list
-  it builds was built again per pin. These are now callable nodes (`BlueprintCallable`, `BlueprintPure = false`):
-  on `UStoryletFlow`, `Board`, `BoardForBox`, `ListBoxes`, `ListProperties`, `GetPropertyFlags` and `Log`; on
-  `UStoryletEngine`, `Flows`, `ListProperties`, `GetPropertyFlags` and `GetRunLog`; on `UStoryletBundle`,
-  `GetEffectiveCardFields`, `GetEffectiveOutcomeFields`, `GetEffectiveExtensionValues` and `ExtensionsOf`. An
-  existing Blueprint graph that uses one needs an exec wire added through it. Nodes that return one value, and
-  helpers that only search a list they are given (`FindExtensionValue`), stay pure.
+- **Nodes that build a list now take an exec wire.** A pure node runs again for every pin wired to it, so a list it builds was built again per pin. These are now callable nodes (`BlueprintCallable`, `BlueprintPure = false`): on `UStoryletFlow`, `Board`, `BoardForBox`, `ListBoxes`, `ListProperties`, `GetPropertyFlags` and `Log`; on `UStoryletEngine`, `Flows`, `ListProperties`, `GetPropertyFlags` and `GetRunLog`; on `UStoryletBundle`, `GetEffectiveCardFields`, `GetEffectiveOutcomeFields`, `GetEffectiveExtensionValues` and `ExtensionsOf`. An existing Blueprint graph that uses one needs an exec wire added through it. Nodes that return one value, and helpers that only search a list they are given (`FindExtensionValue`), stay pure.
 
-- **Bind your game's scopes through `HostScopes`.** `UStoryletEngine::Create(Bundle, HostScopes)` takes
-  one map of token (without the `@`) to `UStoryletWorld`, `{ { TEXT("world"), World } }` for `@world`,
-  and binds any scope the bundle declares the same way; a scope you leave out is self-backed as
-  before. The signatures are Patterplay's: `Create(Bundle, HostScopes)`, `CreateWithOptions(Bundle,
-  Options, HostScopes)`, and, in C++ only, `CreateWithRegistry(Bundle, Registry, HostScopes = {},
-  Options = {})`. The old `Create(Bundle, Seed, bRetainLog, World)` and `CreateWithRegistry(Bundle,
-  Registry, Seed, bRetainLog, World)` have gone, since a Blueprint node can't keep its name with new
-  pins: `Create(Bundle, {})` is the plain engine, and the seed and log move to
-  `FStoryletEngineOptions`. `GetBoundWorld()` is kept, deprecated, as `GetHostScope("world")`, and
-  `UStoryletWorld::MakeResolver` as `MakeHostScope`. In the core, `EngineOptions::world` is now
-  `EngineOptions::hostScopes`, a `std::map` of token to `HostScope` (`WorldResolver` is kept as its old
-  name).
-- **Bundles are `storylets/bundle@2`.** The game's scopes are `scopeRegistry`, and the `world` block
-  has gone. `@1` and `@0` bundles still load, their `world.properties` read as the scope `world`.
+- **Bind your game's scopes through `HostScopes`.** `UStoryletEngine::Create(Bundle, HostScopes)` takes one map of token (without the `@`) to `UStoryletWorld`, `{ { TEXT("world"), World } }` for `@world`, and binds any scope the bundle declares the same way; a scope you leave out is self-backed as before. The signatures are Patterplay's: `Create(Bundle, HostScopes)`, `CreateWithOptions(Bundle, Options, HostScopes)`, and, in C++ only, `CreateWithRegistry(Bundle, Registry, HostScopes = {}, Options = {})`. The old `Create(Bundle, Seed, bRetainLog, World)` and `CreateWithRegistry(Bundle, Registry, Seed, bRetainLog, World)` have gone, since a Blueprint node can't keep its name with new pins: `Create(Bundle, {})` is the plain engine, and the seed and log move to `FStoryletEngineOptions`. `GetBoundWorld()` is kept, deprecated, as `GetHostScope("world")`, and `UStoryletWorld::MakeResolver` as `MakeHostScope`. In the core, `EngineOptions::world` is now `EngineOptions::hostScopes`, a `std::map` of token to `HostScope` (`WorldResolver` is kept as its old name).
+- **Bundles are `storylets/bundle@2`.** The game's scopes are `scopeRegistry`, and the `world` block has gone. `@1` and `@0` bundles still load, their `world.properties` read as the scope `world`.
 
-- **A deal makes the hand right.** Every hand a deal reaches is re-ranked whole, full or not: the hand
-  becomes the top of the ranking, held cards included, each card up to its `inOneHand`. A held card
-  wins a tie, so an equal never displaces it and keeps its place; a better card takes the place of a
-  worse one, which goes back to the stock with an `evict` trace event, reason `outranked`. A card the
-  game has just made eligible therefore shows up at the next deal rather than waiting for a slot to
-  free. A play takes one copy out of the hand. The conformance corpus (version 21) checks it in every
-  runtime.
+- **A deal makes the hand right.** Every hand a deal reaches is re-ranked whole, full or not: the hand becomes the top of the ranking, held cards included, each card up to its `inOneHand`. A held card wins a tie, so an equal never displaces it and keeps its place; a better card takes the place of a worse one, which goes back to the stock with an `evict` trace event, reason `outranked`. A card the game has just made eligible therefore shows up at the next deal rather than waiting for a slot to free. A play takes one copy out of the hand. The conformance corpus (version 21) checks it in every runtime.
 
-- **What a game is handed is its own, but for extension values.** A dealt card's fields and an
-  outcome's are copies the game may change without touching the bundle; this runtime's views are
-  value structs, so they always were. Extension values are the exception, as in Patter: they're
-  the extension's own data, read-only by contract, which the other runtimes hand out uncopied
-  because they can be large. Here the core's view still carries them by value (a copy C++ makes
-  as it fills the struct) and the Blueprint structs as JSON text, so nothing changes in use; the
-  contract is documented on `DealtCard`, `OutcomeView`, `BoxView` and `ExtensionsOf`. The
-  conformance corpus (version 22) defaces only the fields it was handed.
-- **Saves name cards by Game ID.** A save is now `storylets/save@3`: a flow's turns, cooldowns and
-  board, and the cards a shared `redraw: never` has spent, name boxes, cards and hands by Game ID, as
-  the play log always did. A card deleted and made again under the same Game ID keeps its place, its
-  cooldown and its play count. Old saves still load: `storylets/save@1` and `@2`, and flows parked
-  before, read each key as a Game ID first and an internal id second. A load report names a vanished
-  card or hand by the key the save carries, so by its Game ID from now on.
-- **A load drops a held card that no longer qualifies.** When the save carries the property values (a
-  standalone engine's, or a version 1 save), `loadGame` checks every card it put back on a board as a
-  deal would, once the values are in place, and drops what no longer qualifies: a card whose condition
-  is now false after a content edit, say, or whose deck moved to another box. Each one is in the
-  report's `evicted` with the deal's reason (`hand-condition`, `vanished`, `deck-gate`, `taken`,
-  `cooldown`, `tags` or `condition`), and the report is not `exact`; the Blueprint load report
-  (`LoadStateFromJsonWithReport`, `PreviewLoadFromJson`) carries the same. The check draws nothing, so
-  the next deal is what it would have been, and emits no trace events. `previewLoad` gives the same
-  answer without touching the engine. A game that loads its own registry has no values at the load,
-  so its next deal does the same. The conformance corpus (version 20) checks it in every runtime.
-- **The Hamlet demo reads its hand, and a refused load leaves it as it was.** The hand on screen is
-  read from the board rather than dealt: arriving, finishing a card and waiting already deal, so a
-  redraw changes nothing and a save holds the hand that was showing. A load puts the saved `@world`
-  in first, since the load now checks the hand against it, and puts the old world back if the
-  storylets half is refused.
+- **What a game is handed is its own, but for extension values.** A dealt card's fields and an outcome's are copies the game may change without touching the bundle; this runtime's views are value structs, so they always were. Extension values are the exception, as in Patter: they're the extension's own data, read-only by contract, which the other runtimes hand out uncopied because they can be large. Here the core's view still carries them by value (a copy C++ makes as it fills the struct) and the Blueprint structs as JSON text, so nothing changes in use; the contract is documented on `DealtCard`, `OutcomeView`, `BoxView` and `ExtensionsOf`. The conformance corpus (version 22) defaces only the fields it was handed.
+- **Saves name cards by Game ID.** A save is now `storylets/save@3`: a flow's turns, cooldowns and board, and the cards a shared `redraw: never` has spent, name boxes, cards and hands by Game ID, as the play log always did. A card deleted and made again under the same Game ID keeps its place, its cooldown and its play count. Old saves still load: `storylets/save@1` and `@2`, and flows parked before, read each key as a Game ID first and an internal id second. A load report names a vanished card or hand by the key the save carries, so by its Game ID from now on.
+- **A load drops a held card that no longer qualifies.** When the save carries the property values (a standalone engine's, or a version 1 save), `loadGame` checks every card it put back on a board as a deal would, once the values are in place, and drops what no longer qualifies: a card whose condition is now false after a content edit, say, or whose deck moved to another box. Each one is in the report's `evicted` with the deal's reason (`hand-condition`, `vanished`, `deck-gate`, `taken`, `cooldown`, `tags` or `condition`), and the report is not `exact`; the Blueprint load report (`LoadStateFromJsonWithReport`, `PreviewLoadFromJson`) carries the same. The check draws nothing, so the next deal is what it would have been, and emits no trace events. `previewLoad` gives the same answer without touching the engine. A game that loads its own registry has no values at the load, so its next deal does the same. The conformance corpus (version 20) checks it in every runtime.
+- **The Hamlet demo reads its hand, and a refused load leaves it as it was.** The hand on screen is read from the board rather than dealt: arriving, finishing a card and waiting already deal, so a redraw changes nothing and a save holds the hand that was showing. A load puts the saved `@world` in first, since the load now checks the hand against it, and puts the old world back if the storylets half is refused.
 
 ### Deprecated
 
-- The names before Patterplay's, which still work: `UStoryletSave::SaveStateToJson` (use
-  `SerializeState`) and `LoadStateFromJson` (use `DeserializeState`).
-- Every call that hands a load report back as JSON text, which still works: `LoadStateFromJsonWithReport`
-  (use `DeserializeStateWithReport`), `PreviewLoadFromJson` (`PreviewLoad`), `OpenFlowFromJson`
-  (`OpenFlowRestoring`), `PreviewFlowRestoreJson` (`PreviewFlowRestore`), `LoadDurableFromJson`
-  (`LoadDurable`), `OpenFlowWithDurableJson` and `OpenFlowWithDurableJsonSeeded`
-  (`OpenFlowWithDurable` and `OpenFlowWithDurableSeeded`), `ApplyLiveBundleWithReport`
-  (`ApplyLiveBundleWithLoadReport`), and `FStoryletLiveLink::ApplyLiveBundle` with an `FString`
-  report (pass an `FStoryletLoadReport`). Blueprint marks each one deprecated, naming its
-  replacement; the Live Link overload is deprecated in C++.
+- The names before Patterplay's, which still work: `UStoryletSave::SaveStateToJson` (use `SerializeState`) and `LoadStateFromJson` (use `DeserializeState`).
+- Every call that hands a load report back as JSON text, which still works: `LoadStateFromJsonWithReport` (use `DeserializeStateWithReport`), `PreviewLoadFromJson` (`PreviewLoad`), `OpenFlowFromJson` (`OpenFlowRestoring`), `PreviewFlowRestoreJson` (`PreviewFlowRestore`), `LoadDurableFromJson` (`LoadDurable`), `OpenFlowWithDurableJson` and `OpenFlowWithDurableJsonSeeded` (`OpenFlowWithDurable` and `OpenFlowWithDurableSeeded`), `ApplyLiveBundleWithReport` (`ApplyLiveBundleWithLoadReport`), and `FStoryletLiveLink::ApplyLiveBundle` with an `FString` report (pass an `FStoryletLoadReport`). Blueprint marks each one deprecated, naming its replacement; the Live Link overload is deprecated in C++.
 
 ### Fixed
 
-- **A load checks the hand against the saved world, not the old one.** `UStoryletSave::LoadStateFromJson` put
-  the file's @world values into the bound `UStoryletWorld` after the engine loaded, so the load's check of each
-  held card read the old world and could drop a card the save still held. They go in first now, and a refused
-  load puts back what was there. The core's `loadState` and `deserializeState` take a `beforeLoad` callback for
-  the same.
-- **A refitting load keeps "none chosen".** When a game loads the shared registry itself with refit on
-  (`Registry.load(Blob, false, true)`), as a game that also runs Patterplay may, a saved `""` on an enum whose own
-  default is `""` (none chosen) now comes back as saved, instead of being reported as a misfit that never happened.
-  It's the rule a host write already follows. That covers every Storylet Engine declaration in the registry: `@world`
-  and any other game scope, `@story`, and each box's, deck's, hand's and value's own properties. Any other enum still
-  refits `""`. The engine's own loads don't refit, so a game on the Storylet Engine alone sees no change. The registry
-  corpus checks it in every runtime.
+- **A load checks the hand against the saved world, not the old one.** `UStoryletSave::LoadStateFromJson` put the file's @world values into the bound `UStoryletWorld` after the engine loaded, so the load's check of each held card read the old world and could drop a card the save still held. They go in first now, and a refused load puts back what was there. The core's `loadState` and `deserializeState` take a `beforeLoad` callback for the same.
+- **A refitting load keeps "none chosen".** When a game loads the shared registry itself with refit on (`Registry.load(Blob, false, true)`), as a game that also runs Patterplay may, a saved `""` on an enum whose own default is `""` (none chosen) now comes back as saved, instead of being reported as a misfit that never happened. It's the rule a host write already follows. That covers every Storylet Engine declaration in the registry: `@world` and any other game scope, `@story`, and each box's, deck's, hand's and value's own properties. Any other enum still refits `""`. The engine's own loads don't refit, so a game on the Storylet Engine alone sees no change. The registry corpus checks it in every runtime.
 
-- **A host write that doesn't fit its declaration is refused.** `SetProperty` on an engine or a flow
-  refuses a string for a number, a value an enum or quality doesn't list, a flag a flags property
-  doesn't, or an undeclared `@world` name, saying what the property takes, and leaves the value
-  alone. An enum whose own default is "" takes "" back. Another engine's scope is that engine's to check.
-- **A bundle or a save that isn't one is refused by name.** A bundle that isn't a JSON object, or one
-  missing its content, settings, story or world properties or boxes, is refused naming what's wrong,
-  rather than playing as an empty story. A save envelope that isn't an object, has a schema this
-  runtime doesn't read, or has no content is refused the same way, before anything is read.
+- **A host write that doesn't fit its declaration is refused.** `SetProperty` on an engine or a flow refuses a string for a number, a value an enum or quality doesn't list, a flag a flags property doesn't, or an undeclared `@world` name, saying what the property takes, and leaves the value alone. An enum whose own default is "" takes "" back. Another engine's scope is that engine's to check.
+- **A bundle or a save that isn't one is refused by name.** A bundle that isn't a JSON object, or one missing its content, settings, story or world properties or boxes, is refused naming what's wrong, rather than playing as an empty story. A save envelope that isn't an object, has a schema this runtime doesn't read, or has no content is refused the same way, before anything is read.
 
 ## [0.14.0] - 2026-10-21
 
 ### Removed
 
-- **Storylet extension settings.** `ExtensionSettings`, on the bundle asset and in the core, goes, with the bundle's `extensions[id].settings`: extensions no
-  longer have settings, which only named the host field a claim presented, and claims are gone too. A bundle
-  that still carries settings loads as before and they're ignored. An extension that wants a value on a card or
-  an outcome declares a field of its own.
+- **Storylet extension settings.** `ExtensionSettings`, on the bundle asset and in the core, goes, with the bundle's `extensions[id].settings`: extensions no longer have settings, which only named the host field a claim presented, and claims are gone too. A bundle that still carries settings loads as before and they're ignored. An extension that wants a value on a card or an outcome declares a field of its own.
 
 ## [0.13.0] - 2026-10-18
 
 ### Added
 
-- **Storylet extension values reach the game.** A bundle's `extensions` section and every node's
-  `extensions` are read, raw, and never interpreted. A dealt card, an outcome and a box view carry
-  theirs as `Extensions` (`FStoryletExtensionValues`: the extension id and its values, each an
-  `FStoryletExtensionEntry` of name and JSON text, since a value may be a record, a map or a list).
-  On the bundle asset: `GetEffectiveExtensionValues` fills in the declared defaults,
-  `ExtensionsOf` reads the nodes no view carries (a deck, a hand, a tag) by address,
-  `GetExtensionFieldDecl` reads a declaration for the stage functions, `FindExtensionValue` picks
-  one value out, and `ExtensionValueToScalar` turns a scalar's text into an `FStoryletValue`.
-  `FStoryletFieldDecl` gains `DefaultJson`. In the engine-free core (`Storylets/Bundle.h`):
-  `NodeExtensions`, `ExtensionFieldDecl`, `BundleExtension`, `ExtensionDecls`, `ExtensionsOf`,
-  and `FieldValue` and `EffectiveFields` over extension values; `JsonText` writes a `JsonValue`
-  back as strict JSON. A bundle without extensions behaves exactly as before.
-  `ExtensionSettings` (on the bundle asset, a `TMap<FString, FString>`, and in the core) reads the
-  extension's settings as the project resolved them, empty when it has none.
+- **Storylet extension values reach the game.** A bundle's `extensions` section and every node's `extensions` are read, raw, and never interpreted. A dealt card, an outcome and a box view carry theirs as `Extensions` (`FStoryletExtensionValues`: the extension id and its values, each an `FStoryletExtensionEntry` of name and JSON text, since a value may be a record, a map or a list). On the bundle asset: `GetEffectiveExtensionValues` fills in the declared defaults, `ExtensionsOf` reads the nodes no view carries (a deck, a hand, a tag) by address, `GetExtensionFieldDecl` reads a declaration for the stage functions, `FindExtensionValue` picks one value out, and `ExtensionValueToScalar` turns a scalar's text into an `FStoryletValue`. `FStoryletFieldDecl` gains `DefaultJson`. In the engine-free core (`Storylets/Bundle.h`): `NodeExtensions`, `ExtensionFieldDecl`, `BundleExtension`, `ExtensionDecls`, `ExtensionsOf`, and `FieldValue` and `EffectiveFields` over extension values; `JsonText` writes a `JsonValue` back as strict JSON. A bundle without extensions behaves exactly as before. `ExtensionSettings` (on the bundle asset, a `TMap<FString, FString>`, and in the core) reads the extension's settings as the project resolved them, empty when it has none.
 
 ## [0.12.0] - 2026-10-18
 
 ### Added
 
-- **Field read helpers**, in Blueprint on the bundle asset: `GetEffectiveCardFields` and
-  `GetEffectiveOutcomeFields` fill in every declared default a card or outcome leaves out (a
-  dealt card's `Fields` stay exactly as the bundle wrote them), and `GetFieldDecl` reads a
-  field's declaration (`FStoryletFieldDecl`: type, values, stages and default). In the engine-free core (`Storylets/Bundle.h`): `FieldDecls`,
-  `OutcomeFieldDecls`, `FieldValue` and `EffectiveFields`.
-- **Storylet stage functions in Blueprint** (`UStoryletStages`): `StageIndex`, `CompareStages`
-  and `NextStage` over a field's declaration, as the C#, GDScript and C++ ones take one, the
-  last two returning false with the reason for a value that is not a stage.
-- **`StageIndex`, `CompareStages` and `NextStage`** in the shared kernel (`k1a333a0e`), for a
-  quality's stages outside a condition, also as `storylets::` names in C++. The kernel id changes, so Patterplay must ship the same
-  kernel in the same release round.
-- **A saved stage or flag the build no longer has is put back**, by the shared kernel's value check
-  (`wildwinter::expr::ValueFits`), as an enum value already was: reported as retyped, at its default. The
-  engine's own copy of the check is gone.
-- **A field declaration carries its stages.** A card or outcome field of type `quality` lists
-  its ladder in the bundle, and the box's field declarations now read it, as property
-  declarations always have.
+- **Field read helpers**, in Blueprint on the bundle asset: `GetEffectiveCardFields` and `GetEffectiveOutcomeFields` fill in every declared default a card or outcome leaves out (a dealt card's `Fields` stay exactly as the bundle wrote them), and `GetFieldDecl` reads a field's declaration (`FStoryletFieldDecl`: type, values, stages and default). In the engine-free core (`Storylets/Bundle.h`): `FieldDecls`, `OutcomeFieldDecls`, `FieldValue` and `EffectiveFields`.
+- **Storylet stage functions in Blueprint** (`UStoryletStages`): `StageIndex`, `CompareStages` and `NextStage` over a field's declaration, as the C#, GDScript and C++ ones take one, the last two returning false with the reason for a value that is not a stage.
+- **`StageIndex`, `CompareStages` and `NextStage`** in the shared kernel (`k1a333a0e`), for a quality's stages outside a condition, also as `storylets::` names in C++. The kernel id changes, so Patterplay must ship the same kernel in the same release round.
+- **A saved stage or flag the build no longer has is put back**, by the shared kernel's value check (`wildwinter::expr::ValueFits`), as an enum value already was: reported as retyped, at its default. The engine's own copy of the check is gone.
+- **A field declaration carries its stages.** A card or outcome field of type `quality` lists its ladder in the bundle, and the box's field declarations now read it, as property declarations always have.
 
 ## [0.11.2] - 2026-10-10
 
@@ -423,18 +200,13 @@ is each runtime's own fixes, so this runtime releases only when it has something
 
 ### Changed
 
-- Version bump only, to keep the four Storylet Engine runtimes in lockstep. The change in this release
-  is the JS runtime's: from npm it now shares your game's registry, as a peer dependency, instead of
-  carrying its own copy. Nothing in this runtime changed.
+- Version bump only, to keep the four Storylet Engine runtimes in lockstep. The change in this release is the JS runtime's: from npm it now shares your game's registry, as a peer dependency, instead of carrying its own copy. Nothing in this runtime changed.
 
 ## [0.8.1] - 2026-09-27
 
 ### Changed
 
-- Version bump only, to keep the four Storylet Engine runtimes in lockstep. The change in this release
-  is the JS runtime's: it accepts any `@wildwinter/scoperegistry` from 0.7.0 up to 1.0, so a game
-  running Patter as well no longer ends up with two copies of the registry. Nothing in this runtime
-  changed.
+- Version bump only, to keep the four Storylet Engine runtimes in lockstep. The change in this release is the JS runtime's: it accepts any `@wildwinter/scoperegistry` from 0.7.0 up to 1.0, so a game running Patter as well no longer ends up with two copies of the registry. Nothing in this runtime changed.
 
 ## [0.8.0] - 2026-09-24
 
@@ -518,190 +290,65 @@ is each runtime's own fixes, so this runtime releases only when it has something
 
 - **Read-only `@world` refused at runtime**: an outcome writing a `writable: false` property throws `'@world.x' is read-only`; the loader now reads the flag. Parity with the JS runtime and with Patterplay, corpus-pinned.
 
-- **`EngineOptions::onReplacedFlow`** (`std::function<void(const std::string&, int)>`):
-  fired when `openFlow` replaces a flow that still held dealt cards, naming the
-  flow and the count. Parity with the JS runtime's `onReplacedFlow`, added the
-  same day, and for the same reason: a host calling `openFlow` instead of
-  `getFlow` after `loadGame` silently discards the restored hand. Zero cost when
-  unset.
+- **`EngineOptions::onReplacedFlow`** (`std::function<void(const std::string&, int)>`): fired when `openFlow` replaces a flow that still held dealt cards, naming the flow and the count. Parity with the JS runtime's `onReplacedFlow`, added the same day, and for the same reason: a host calling `openFlow` instead of `getFlow` after `loadGame` silently discards the restored hand. Zero cost when unset.
 
 ## [0.3.0] - 2026-09-02
 
 ### Changed
 
-- **BREAKING: the C++ core's `storylets::PropertyView` is gone; `listProperties()` returns
-  `storylets::PropertyRow`.** It was the shared row plus a `path`, and `path` is on the shared
-  row now. The Blueprint-facing `FStoryletPropertyView` is unchanged.
-- **A property bag composes its rows' addresses.** Each bag is built knowing the path it answers
-  to (`story.`, `box.<id>.`, `deck.<id>.`, `hand.<id>.`, `value.<id>.`, `world.`), so a row
-  arrives addressed instead of having a prefix pasted onto it by each caller. **The addresses are
-  unchanged** - this is where they are composed, not what they are.
+- **BREAKING: the C++ core's `storylets::PropertyView` is gone; `listProperties()` returns `storylets::PropertyRow`.** It was the shared row plus a `path`, and `path` is on the shared row now. The Blueprint-facing `FStoryletPropertyView` is unchanged.
+- **A property bag composes its rows' addresses.** Each bag is built knowing the path it answers to (`story.`, `box.<id>.`, `deck.<id>.`, `hand.<id>.`, `value.<id>.`, `world.`), so a row arrives addressed instead of having a prefix pasted onto it by each caller. **The addresses are unchanged** - this is where they are composed, not what they are.
 
 ### Fixed
 
-- **A quality row carries its ladder.** `stages` was on the examiner row so an editor could
-  offer the stages instead of a free-text box, and the shared code that builds rows never filled
-  it in - on this runtime and two others. Every quality row came out without one.
+- **A quality row carries its ladder.** `stages` was on the examiner row so an editor could offer the stages instead of a free-text box, and the shared code that builds rows never filled it in - on this runtime and two others. Every quality row came out without one.
 
-- **`@world` rows report `writable`.** They are built by hand rather than by a bag (a host
-  resolver backs them) and were pushed through a cast that hid the missing field, which the row
-  type has always required. They now say whether the resolver can be written at all - the shared
-  registry's own rule for a foreign scope.
+- **`@world` rows report `writable`.** They are built by hand rather than by a bag (a host resolver backs them) and were pushed through a cast that hid the missing field, which the row type has always required. They now say whether the resolver can be written at all - the shared registry's own rule for a foreign scope.
 
 ## [0.2.0] - 2026-09-01
 
 ### Changed
 
-- **BREAKING: a bare non-boolean condition now passes when it is non-empty.** A
-  condition that resolves to a string or a flag list previously always FAILED;
-  it now passes when the string is non-empty or the list has members, which is
-  what Patterplay has always done and what JavaScript coerces.
+- **BREAKING: a bare non-boolean condition now passes when it is non-empty.** A condition that resolves to a string or a flag list previously always FAILED; it now passes when the string is non-empty or the list has members, which is what Patterplay has always done and what JavaScript coerces.
 
-  This is a behaviour change to existing content: a card gated on a bare
-  `@story.title` was unreachable and now is not. Booleans and numbers are
-  unaffected.
+  This is a behaviour change to existing content: a card gated on a bare `@story.title` was unreachable and now is not. Booleans and numbers are unaffected.
 
-  The two engines share a property registry, so the same value read from the
-  same registry answered a condition differently depending on which engine
-  asked. That was drift from writing them at different times rather than a
-  decision, and this is the side that was wrong.
+  The two engines share a property registry, so the same value read from the same registry answered a condition differently depending on which engine asked. That was drift from writing them at different times rather than a decision, and this is the side that was wrong.
 
-- **Flags compare as a SET.** `==` and `!=` on a flags value now ignore order.
-  They are compared as multisets, so a duplicated flag still counts. The stored
-  order was an artefact of the order somebody happened to add things in, and
-  `set_flags` sorting its result only held while every producer sorted, which a
-  declared default or a host-supplied list does not. `set_flags` still sorts, now
-  purely so a save is byte-reproducible.
+- **Flags compare as a SET.** `==` and `!=` on a flags value now ignore order. They are compared as multisets, so a duplicated flag still counts. The stored order was an artefact of the order somebody happened to add things in, and `set_flags` sorting its result only held while every producer sorted, which a declared default or a host-supplied list does not. `set_flags` still sorts, now purely so a save is byte-reproducible.
 
 ### Fixed
 
-- **Numbers render the way JavaScript's `String(n)` renders them.** This is
-  described as the cross-runtime number-rendering contract and it did not hold.
-  The C++ runtime was already correct here, and is what the shared
-  implementation now carries for every runtime.
-- **A bundle that did not compile now says so in the Inspector, whatever the
-  reason.** The details view tested `LoadError` alone, so an asset that never
-  parsed and carried an empty one fell through to a default-constructed
-  description and showed BLANK fields rather than a fault. Patterplay's
-  equivalent already distinguished the two.
+- **Numbers render the way JavaScript's `String(n)` renders them.** This is described as the cross-runtime number-rendering contract and it did not hold. The C++ runtime was already correct here, and is what the shared implementation now carries for every runtime.
+- **A bundle that did not compile now says so in the Inspector, whatever the reason.** The details view tested `LoadError` alone, so an asset that never parsed and carried an empty one fell through to a default-constructed description and showed BLANK fields rather than a fault. Patterplay's equivalent already distinguished the two.
 
 ### Changed
 
-- `StoryletValue`, `StoryletKind`, `Mulberry32`, the AST node and the evaluator
-  moved to `Public/Storylets/Expr/`, generated from a single shared source also
-  used by Patterplay. Types, namespace and members are unchanged.
-- `Mulberry32` takes a `double` seed rather than an `int64_t`, matching the JS
-  API, so the coercion happens once rather than at every call site.
+- `StoryletValue`, `StoryletKind`, `Mulberry32`, the AST node and the evaluator moved to `Public/Storylets/Expr/`, generated from a single shared source also used by Patterplay. Types, namespace and members are unchanged.
+- `Mulberry32` takes a `double` seed rather than an `int64_t`, matching the JS API, so the coercion happens once rather than at every call site.
 
 
 ## [0.1.0] - 2026-08-30
 
 ### Added
 
-- Shared scarcity (design/shared-scarcity.md): `shared` on a `Deck` and a
-  `Card` plus `sharedCopies`, so a pile (or one card) is scarce across flows.
-  Claims count every live flow's board; a shared `redraw: never` is spent for
-  everyone on the first play; a finite `redraw` stays personal. Two new trace
-  verdicts, `ClaimedElsewhere` and `Taken`.
-- `UStoryletEngine::GetRunLog()` / `ClearRunLog()` and `storylets::Engine::log()`:
-  the RUN's log, every flow's events in one order, each `FStoryletLogEntry`
-  carrying the `Flow` it happened in. The Runtime State panel draws it under
-  the engine's name, above the per-flow sections.
-- The save's shared half is now `{ props, spent }`, carrying what a shared
-  one-shot took out of the world.
-- Flows (design/flows.md): the plugin is now `UStoryletEngine` (the bundle,
-  the shared state, `@world`, and `OpenFlow` / `GetFlow` / `Flows` /
-  `CloseFlow` / `Reset`) plus `UStoryletFlow` (one playthrough: the play
-  verbs, the merged property view, the log, `Close` / `IsClosed` /
-  `GetFlowId`), both Blueprint-callable and both named after Patterplay's
-  `UPatterEngine` / `UPatterFlow` so a project running both engines reads
-  the same. This REPLACES the `UStoryletSession` of the entries below,
-  which was engine and single flow in one object. Flow wrappers the game
-  holds re-bind by name across a save load or a live bundle push, so a
-  Blueprint variable pointing at a flow survives both.
-- `UStoryletSave` (`SaveStateToJson` / `LoadStateFromJson`, Blueprint
-  function library, the shape of Patterplay's `UPatterSave`): the
-  `.storyletsave` string boundary moved off the session object. The file is
-  `storylets/savefile@1` - the engine's envelope, every live flow inside it,
-  and the current `@world` values beside it.
-- `Storylets/Save.h`: the save/restore code is now pure std C++ in the core,
-  with the UE layer a thin FString shim over it, so the clang TestHost
-  exercises a real round trip (it could not reach the FString version).
-- Live Link went to protocol **v2** (design/live-link.md): a client now
-  attaches to the **ENGINE**, not to one flow. `hello` carries `flows`, new
-  `flowOpen` / `flowClose` frames announce participants joining and leaving,
-  and every `trace` and `board` frame names its `flow`. The client discovers
-  flows itself by diffing the engine's list before each forwarded event, so a
-  multi-participant run needs nothing extra from the host. The editor's Board
-  follows one flow at a time and remembers the last board per flow. Held to
-  the shared fixture in `packages/conformance/live-link/`, which now scripts a
-  second participant opening, playing and closing.
-- Live Link (design/live-link.md): `FStoryletLiveLink` (Create / Attach /
-  Detach / SetBuild / Close, `OnBundle` on the game thread, the static
-  `ApplyLiveBundle(Engine, Data, Error)` helper), the std-only
-  `storylets::LiveLinkClient` and frame builders in `Storylets/LiveLink.h`
-  it rides on, `UStoryletFlow::SubscribeTrace` / `UnsubscribeTrace` (C++
-  only, held at the wrapper so it survives a swap), `UStoryletEngine::
-  ApplyLiveBundle` (in place; Blueprint-callable) and
-  `UStoryletBundle::GetBuildId`. The WebSockets dependency is dropped in
-  Shipping, where the link compiles to no-ops. The TestHost replays the
-  shared fixture `packages/conformance/live-link/` byte for byte.
-- The core's `deal`, `evict`, `play` and `turns` trace events now fire AFTER
-  the state they report has landed (the reference's reorder, pinned by the
-  Live Link fixture: a board read inside a trace handler shows the event's
-  effect).
-- The UE wrapper layer (stage 2): `UStoryletBundle` (UDataAsset holding the
-  raw `.storyletsc` JSON verbatim, compiled behind a Pimpl in PostLoad, with
-  `LoadError` readable on a broken asset and the BP-callable
-  `LoadFromJsonString` side door), the session object since split into
-  `UStoryletEngine` + `UStoryletFlow` above (deal / dealMany /
-  dealAllHands / peek / board / outcomes / play / playAdvancing /
-  advanceTurns / getTurn / listBoxes / listProperties, typed property
-  accessors only across the Blueprint boundary; core exceptions caught here
-  and surfaced as error strings/logs), the BP view structs
-  (`StoryletTypes.h`),
-  `FStoryletDebug` (the live-engine registry, no-ops in Shipping), and the
-  one UE-JSON-meets-the-core bridge (`StoryletJsonBridge`).
-- The `StoryletEngineEditor` module: the `.storyletsc` UFactory +
-  FReimportHandler (a broken bundle still imports, error on the asset), and
-  the "Storylet Engine Runtime State" nomad tab (Window > Tools) - per
-  registered engine: Save State... / Load State... file dialogs and the
-  shared properties, then per open flow the property examiner with
-  type-aware editors (toggle / number / text / enum / flags) behind a search
-  filter, per-row reset disabled at default, and read-only per-box turns
-  (title-or-gameId, from ListBoxes) and board
-  sections; ~4 Hz refresh with a signature rebuild gate and PIE
-  attach/detach.
-- `StoryletEngine.Smoke` (runtime module automation test): the
-  UObject-boundary seams headless - JSON -> bundle -> engine -> flow -> deal ->
-  outcomes -> play -> typed access -> save/load round trip -> foreign-blob
-  rejection.
-- The sample project (`../StoryletEngineDemo`): map-free, finds the plugin
-  as a sibling via AdditionalPluginDirectories, loads the exported village
-  example from `Demos/` and plays a storylet on BeginPlay.
-- `Config/FilterPlugin.ini` (LICENSE / README / CHANGELOG ship in the
-  packaged plugin).
+- Shared scarcity (design/shared-scarcity.md): `shared` on a `Deck` and a `Card` plus `sharedCopies`, so a pile (or one card) is scarce across flows. Claims count every live flow's board; a shared `redraw: never` is spent for everyone on the first play; a finite `redraw` stays personal. Two new trace verdicts, `ClaimedElsewhere` and `Taken`.
+- `UStoryletEngine::GetRunLog()` / `ClearRunLog()` and `storylets::Engine::log()`: the RUN's log, every flow's events in one order, each `FStoryletLogEntry` carrying the `Flow` it happened in. The Runtime State panel draws it under the engine's name, above the per-flow sections.
+- The save's shared half is now `{ props, spent }`, carrying what a shared one-shot took out of the world.
+- Flows (design/flows.md): the plugin is now `UStoryletEngine` (the bundle, the shared state, `@world`, and `OpenFlow` / `GetFlow` / `Flows` / `CloseFlow` / `Reset`) plus `UStoryletFlow` (one playthrough: the play verbs, the merged property view, the log, `Close` / `IsClosed` / `GetFlowId`), both Blueprint-callable and both named after Patterplay's `UPatterEngine` / `UPatterFlow` so a project running both engines reads the same. This REPLACES the `UStoryletSession` of the entries below, which was engine and single flow in one object. Flow wrappers the game holds re-bind by name across a save load or a live bundle push, so a Blueprint variable pointing at a flow survives both.
+- `UStoryletSave` (`SaveStateToJson` / `LoadStateFromJson`, Blueprint function library, the shape of Patterplay's `UPatterSave`): the `.storyletsave` string boundary moved off the session object. The file is `storylets/savefile@1` - the engine's envelope, every live flow inside it, and the current `@world` values beside it.
+- `Storylets/Save.h`: the save/restore code is now pure std C++ in the core, with the UE layer a thin FString shim over it, so the clang TestHost exercises a real round trip (it could not reach the FString version).
+- Live Link went to protocol **v2** (design/live-link.md): a client now attaches to the **ENGINE**, not to one flow. `hello` carries `flows`, new `flowOpen` / `flowClose` frames announce participants joining and leaving, and every `trace` and `board` frame names its `flow`. The client discovers flows itself by diffing the engine's list before each forwarded event, so a multi-participant run needs nothing extra from the host. The editor's Board follows one flow at a time and remembers the last board per flow. Held to the shared fixture in `packages/conformance/live-link/`, which now scripts a second participant opening, playing and closing.
+- Live Link (design/live-link.md): `FStoryletLiveLink` (Create / Attach / Detach / SetBuild / Close, `OnBundle` on the game thread, the static `ApplyLiveBundle(Engine, Data, Error)` helper), the std-only `storylets::LiveLinkClient` and frame builders in `Storylets/LiveLink.h` it rides on, `UStoryletFlow::SubscribeTrace` / `UnsubscribeTrace` (C++ only, held at the wrapper so it survives a swap), `UStoryletEngine:: ApplyLiveBundle` (in place; Blueprint-callable) and `UStoryletBundle::GetBuildId`. The WebSockets dependency is dropped in Shipping, where the link compiles to no-ops. The TestHost replays the shared fixture `packages/conformance/live-link/` byte for byte.
+- The core's `deal`, `evict`, `play` and `turns` trace events now fire AFTER the state they report has landed (the reference's reorder, pinned by the Live Link fixture: a board read inside a trace handler shows the event's effect).
+- The UE wrapper layer (stage 2): `UStoryletBundle` (UDataAsset holding the raw `.storyletsc` JSON verbatim, compiled behind a Pimpl in PostLoad, with `LoadError` readable on a broken asset and the BP-callable `LoadFromJsonString` side door), the session object since split into `UStoryletEngine` + `UStoryletFlow` above (deal / dealMany / dealAllHands / peek / board / outcomes / play / playAdvancing / advanceTurns / getTurn / listBoxes / listProperties, typed property accessors only across the Blueprint boundary; core exceptions caught here and surfaced as error strings/logs), the BP view structs (`StoryletTypes.h`), `FStoryletDebug` (the live-engine registry, no-ops in Shipping), and the one UE-JSON-meets-the-core bridge (`StoryletJsonBridge`).
+- The `StoryletEngineEditor` module: the `.storyletsc` UFactory + FReimportHandler (a broken bundle still imports, error on the asset), and the "Storylet Engine Runtime State" nomad tab (Window > Tools) - per registered engine: Save State... / Load State... file dialogs and the shared properties, then per open flow the property examiner with type-aware editors (toggle / number / text / enum / flags) behind a search filter, per-row reset disabled at default, and read-only per-box turns (title-or-gameId, from ListBoxes) and board sections; ~4 Hz refresh with a signature rebuild gate and PIE attach/detach.
+- `StoryletEngine.Smoke` (runtime module automation test): the UObject-boundary seams headless - JSON -> bundle -> engine -> flow -> deal -> outcomes -> play -> typed access -> save/load round trip -> foreign-blob rejection.
+- The sample project (`../StoryletEngineDemo`): map-free, finds the plugin as a sibling via AdditionalPluginDirectories, loads the exported village example from `Demos/` and plays a storylet on BeginPlay.
+- `Config/FilterPlugin.ini` (LICENSE / README / CHANGELOG ship in the packaged plugin).
 
 ### Added (stage 1)
 
-- The pure C++ runtime core (`Source/StoryletEngineRuntime/Public/Storylets/`,
-  std-only header-implemented C++17, no Unreal types), transliterated from the
-  TS reference runtime: `StoryletValue` (+ the port's error types),
-  `Mulberry32` (+ the contractual shuffle), the insertion-ordered map (JS Map
-  semantics), the state kernel (`PropertyBag`, `ScopeRegistry`), the neutral
-  `JsonValue` tree, expression AST + evaluator + storylets dialect +
-  matched-constraint specificity, the compiled bundle model + loader + save
-  envelope, and the full `Session` (deal / dealMany with the dealt slice,
-  peek, play, outcomes, board, listBoxes, per-box turns, cooldowns, claims and
-  copies, the home group, hand templates with holes and the composed @hand
-  environment with write-back routing, ranking with stable sorts and seeded
-  tie shuffles, save/load with the drifted-content contract, retained log +
-  trace events, property rows and path-addressed get/set).
-- The plugin scaffold: `StoryletEngine.uplugin` (Runtime module only for now;
-  the Editor module joins in stage 2 with the Slate examiner and the
-  `.storyletsc` factory), `StoryletEngineRuntime.Build.cs` and the minimal
-  module pair.
-- The clang TestHost (repo-side, `ports/unreal/TestHost/`, never ships):
-  replays the whole conformance corpus (expressions, specificity, peek,
-  scripted) through the C++ core with its own tiny JSON parser feeding the
-  core's neutral `JsonValue`.
+- The pure C++ runtime core (`Source/StoryletEngineRuntime/Public/Storylets/`, std-only header-implemented C++17, no Unreal types), transliterated from the TS reference runtime: `StoryletValue` (+ the port's error types), `Mulberry32` (+ the contractual shuffle), the insertion-ordered map (JS Map semantics), the state kernel (`PropertyBag`, `ScopeRegistry`), the neutral `JsonValue` tree, expression AST + evaluator + storylets dialect + matched-constraint specificity, the compiled bundle model + loader + save envelope, and the full `Session` (deal / dealMany with the dealt slice, peek, play, outcomes, board, listBoxes, per-box turns, cooldowns, claims and copies, the home group, hand templates with holes and the composed @hand environment with write-back routing, ranking with stable sorts and seeded tie shuffles, save/load with the drifted-content contract, retained log + trace events, property rows and path-addressed get/set).
+- The plugin scaffold: `StoryletEngine.uplugin` (Runtime module only for now; the Editor module joins in stage 2 with the Slate examiner and the `.storyletsc` factory), `StoryletEngineRuntime.Build.cs` and the minimal module pair.
+- The clang TestHost (repo-side, `ports/unreal/TestHost/`, never ships): replays the whole conformance corpus (expressions, specificity, peek, scripted) through the C++ core with its own tiny JSON parser feeding the core's neutral `JsonValue`.
