@@ -207,3 +207,18 @@ describe("View > Show Navigator (app-shell 0.71.0's focusOrToggle)", () => {
     expect(menuItem.checked).toBe(true);
   });
 });
+
+describe("the View menu's zoom keys (patterkit/patter#162)", () => {
+  const hidden = (items: MenuItemConstructorOptions[]): string[] =>
+    items.filter((i) => i.visible === false && i.role !== undefined).map((i) => `${i.role} ${i.accelerator}`);
+
+  it("takes a keyboard's own + key and the keypad's + and - on Windows and Linux, out of sight", async () => {
+    const expected = ["zoomIn CommandOrControl+=", "zoomIn CommandOrControl+numadd", "zoomOut CommandOrControl+numsub"];
+    expect(hidden(submenu(await menuOn("win32"), "View"))).toEqual(expected);
+    expect(hidden(submenu(await menuOn("linux"), "View"))).toEqual(expected);
+  });
+
+  it("adds nothing on macOS, which matches the typed character", async () => {
+    expect(hidden(submenu(await menuOn("darwin"), "View"))).toEqual([]);
+  });
+});
