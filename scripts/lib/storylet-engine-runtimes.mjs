@@ -137,7 +137,7 @@ export function lastTag(key) {
 
 /** Whether any of these paths changed between a tag and HEAD (undefined when the tag can't be read). Markdown
  *  doesn't count: a CHANGELOG or README edit isn't a runtime change waiting to ship, and counting one would make the
- *  corpus guard refuse a patch over a wording change. (Patter's counts it.) */
+ *  corpus guard refuse a patch over a wording change. (Patter's does the same.) */
 export function changedSince(tag, paths) {
   if (!tag) return undefined;
   try {
