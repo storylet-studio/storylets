@@ -93,6 +93,17 @@ func _run() -> void:
 		mapped_text.contains("geometry carried (the engine ignores it): zones 1, pictures 1, hands %s 2" % box_name))
 
 
+	# A Reimport sets the new text on the OPEN resource (Godot refreshes it in
+	# place) and the Inspector keeps the view it built: the view has to redraw
+	# by itself. Until 2026-11-29 it kept the old bundle until the editor restarted.
+	var live := StoryletBundleResource.from_json_text(JSON.stringify(stripped))
+	view.set_bundle_resource(live)
+	var reimported: Dictionary = JSON.parse_string(JSON.stringify(stripped))
+	reimported["content"]["hash"] = "lcreimport"
+	live.json_text = JSON.stringify(reimported)
+	var live_text := _text_of(view)
+	_check("a Reimport's new text redraws the open view", live_text.contains("lcreimport"), live_text.substr(0, 120))
+
 	# The two states the SHARED frame owns (expr/bundle_view.gd), rather than
 	# the render. Neither was covered until 2026-09-01, and they are exactly
 	# where the Unreal equivalents of this view drifted: one family taught its
