@@ -568,6 +568,10 @@ describe("pack / unpack: the send envelope", () => {
     const r = (await call("unpack", returned, "-o", project, "--merge", "--base", packFile));
     expect(r.code).toBe(0);
     expect(r.out.join("\n")).toMatch(/merged: encounters\/decks\/docks\.storyletdeck/);
+    // Only the shard that changed is listed, and the summary says one of how many,
+    // as Patter's CLI does: a line for every shard read as every file changed.
+    expect(r.out.filter((line) => line.startsWith("merged: "))).toHaveLength(1);
+    expect(r.out.join("\n")).toMatch(/\n1 of \d+ shard\(s\) changed in /);
     expect(r.out.join("\n")).toContain("0 conflict(s)");
     expect(readFileSync(join(project, "encounters", "decks", "docks.storyletdeck"), "utf8")).toContain("dock-work");
     expect((await call("validate", project)).code).toBe(0);

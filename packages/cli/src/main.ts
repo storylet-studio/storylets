@@ -759,7 +759,7 @@ export async function run(
           // Sidecars first: if one fails, the shard it flags must not be left
           // holding provisional content with nothing saying so.
           if (!commitWrites([...result.sidecars, ...result.writes], io)) return 1;
-          for (const shard of result.shards) {
+          for (const shard of result.shards.filter((sh) => sh.changed)) {
             const n = shard.result ? shard.result.conflicts.length : 0;
             io.log(`${shard.added ? "added" : "merged"}: ${shard.path}${n > 0 ? ` (${n} conflict(s))` : ""}`);
           }
@@ -781,7 +781,8 @@ export async function run(
               io.log(`updated the game's World properties: ${result.gameWorld.path}`);
             }
           }
-          io.log(`${result.shards.length} shard(s) -> ${target}; ${result.conflicts} conflict(s), ${result.warnings} warning(s)`);
+          const changed = result.shards.filter((sh) => sh.changed).length;
+          io.log(`${changed} of ${result.shards.length} shard(s) changed in ${target}; ${result.conflicts} conflict(s), ${result.warnings} warning(s)`);
           return result.conflicts > 0 ? 1 : 0;
         }
 
