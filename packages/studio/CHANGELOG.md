@@ -10,6 +10,11 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+### Fixed
+
+- **New Project's details scroll on a short window.** On a smaller screen, the bottom of the column on the right was
+  cut off with no way to scroll to it. It now scrolls.
+
 ## [1.4.2] - 2026-11-29
 
 ### Fixed
