@@ -791,7 +791,7 @@ export function createExchange(deps: ExchangeDeps): Exchange {
           if ("error" in merged) { pendingMerge = undefined; return merged; }
           pendingMerge = merged;
           const summary: PackMergeSummary = {
-            shards: merged.shards.map((s) => ({ path: s.path, added: s.added, conflicts: s.result?.conflicts.length ?? 0 })),
+            shards: merged.shards.map((s) => ({ path: s.path, added: s.added, changed: s.changed, conflicts: s.result?.conflicts.length ?? 0 })),
             conflicts: merged.conflicts,
             warnings: merged.warnings,
             assets: merged.assets.length,

@@ -272,14 +272,16 @@ export function createExchange(ctx: ExchangeContext) {
     if (!ok(planned)) return;
     const { shards, conflicts, assets, keptAssets, provenance, gameWorld, gameWorldError } = planned.summary;
     const added = shards.filter((s) => s.added).length;
-    const merged = shards.length - added;
+    // Only the shards the merge changes count as merged: "9 merged" for one edited
+    // card read as nine files changed (the lifecycle run, 2026-11-29).
+    const merged = shards.filter((s) => s.changed && !s.added).length;
 
     const counts = [
-      `${merged} merged`,
+      ...(merged > 0 ? [`${merged} merged`] : []),
       ...(added > 0 ? [`${added} added`] : []),
       ...(assets > 0 ? [`${plural(assets, "picture")} added`] : []),
       ...(keptAssets > 0 ? [`${keptAssets} of yours kept`] : []),
-    ].join(", ");
+    ].join(", ") || "no changes";
     const conflictLine = conflicts > 0
       ? ` ${plural(conflicts, "conflict")} will keep your version, with a .storyletconflict file beside each.`
       : "";

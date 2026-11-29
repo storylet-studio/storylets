@@ -1616,8 +1616,9 @@ export interface LinksView {
 
 /** What a merge-back reports: enough for a toast and a problems-style list. */
 export interface PackMergeSummary {
-  /** One line per shard, already display-ready. */
-  shards: { path: string; added: boolean; conflicts: number }[];
+  /** One line per shard, already display-ready. `changed` is false for a shard
+   *  the merge leaves as it was (neither side touched it, or theirs matched ours). */
+  shards: { path: string; added: boolean; changed: boolean; conflicts: number }[];
   conflicts: number;
   warnings: number;
   /** Pictures the pack brought that we do not have, and ones we kept our own of. */
