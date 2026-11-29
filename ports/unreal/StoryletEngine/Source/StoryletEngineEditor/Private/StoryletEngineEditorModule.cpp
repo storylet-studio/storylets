@@ -19,8 +19,9 @@ static const FName StoryletBundleClassName(TEXT("StoryletBundle"));
 // Tools) hosting the Runtime State examiner for live Storylet Engine sessions,
 // and the details customisation that turns a selected .storyletsc asset into
 // the read-only bundle inspector (design 2, piece 6). The .storyletsc import
-// factory is a self-registering UCLASS, so it needs nothing here beyond the
-// module existing.
+// factory and the bundle's asset definition (UAssetDefinition_StoryletBundle)
+// are self-registering UCLASSes, so they need nothing here beyond the module
+// existing.
 class FStoryletEngineEditorModule : public IModuleInterface
 {
 public:

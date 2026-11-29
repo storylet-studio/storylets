@@ -29,6 +29,8 @@ public class StoryletEngineEditor : ModuleRules
 			"PropertyEditor",    // the bundle inspector's details customisation
 			"DesktopPlatform",   // native Save/Load file dialogs on the state panel
 			"ApplicationCore",   // clipboard for the log panel's Copy button
+			"AssetDefinition",   // the bundle's Content Browser type: name, colour, and the Reimport commands
+			"AssetTools",        // the import test checks the type the Content Browser's menu sees
 		});
 	}
 }
