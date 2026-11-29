@@ -1,9 +1,6 @@
 # Changelog
 
-The Hamlet client is released by tagging `hamlet-vX.Y.Z`, which builds it and
-attaches one zip to the matching GitHub Release, with `make_latest: false` so
-it never takes Storyletter's Latest badge from electron-updater. The release
-job reads the section for the tagged version out of this file.
+The Hamlet client is released by tagging `hamlet-vX.Y.Z`, which builds it and attaches one zip to the matching GitHub Release, with `make_latest: false` so it never takes Storyletter's Latest badge from electron-updater. The release job reads the section for the tagged version out of this file.
 
 ## [Unreleased]
 
@@ -11,37 +8,31 @@ job reads the section for the tagged version out of this file.
 
 ### Changed
 
-- **The Godot, Unity and Unreal projects on Patterplay 1.0.5**, in place of 1.0.3 (Godot) and 1.0.1 (Unity and
-  Unreal), so a C# Godot game built from the demo no longer crashes as it quits. Nothing changes how the Hamlet plays.
+- **The Godot, Unity and Unreal projects on Patterplay 1.0.5**, in place of 1.0.3 (Godot) and 1.0.1 (Unity and Unreal), so a C# Godot game built from the demo no longer crashes as it quits. Nothing changes how the Hamlet plays.
 
 ## [1.0.1] - 2026-11-10
 
 ### Changed
 
-- **The Hamlet on the Storylet Engine 1.0.1 and Patterplay 1.0.1 everywhere**, in place of 1.0.0, so the
-  Unreal project builds with both plugins on one expr kernel. Nothing changes how the Hamlet plays.
+- **The Hamlet on the Storylet Engine 1.0.1 and Patterplay 1.0.1 everywhere**, in place of 1.0.0, so the Unreal project builds with both plugins on one expr kernel. Nothing changes how the Hamlet plays.
 
 ## [1.0.0] - 2026-11-08
 
 ### Changed
 
-- **The Hamlet 1.0, on the Storylet Engine 1.0.0 and Patter 1.0.0 on every host**, in place of 0.17.0 and 0.46.0, and
-  the cross-host saves, regenerated on them, come out unchanged. Nothing changes how the Hamlet plays.
+- **The Hamlet 1.0, on the Storylet Engine 1.0.0 and Patter 1.0.0 on every host**, in place of 0.17.0 and 0.46.0, and the cross-host saves, regenerated on them, come out unchanged. Nothing changes how the Hamlet plays.
 
 ## [0.11.0] - 2026-11-06
 
 ### Changed
 
-- **Live Link reconnects on every host.** The Storylet Engine 0.17.0 and Patterplay 0.46.0 both try the editor again
-  when it restarts or turns its link on after the game started, by one rule, so the Hamlet's two links come back
-  together. Nothing changes how the Hamlet plays.
+- **Live Link reconnects on every host.** The Storylet Engine 0.17.0 and Patterplay 0.46.0 both try the editor again when it restarts or turns its link on after the game started, by one rule, so the Hamlet's two links come back together. Nothing changes how the Hamlet plays.
 
 ## [0.10.4] - 2026-11-05
 
 ### Changed
 
-- **Every host runs Patter 0.45.0**, in place of 0.38.0, and the cross-host saves are regenerated on it (Patter's save
-  format 4). Nothing changes how the Hamlet plays: every host shows a scene as a transcript with a Continue button.
+- **Every host runs Patter 0.45.0**, in place of 0.38.0, and the cross-host saves are regenerated on it (Patter's save format 4). Nothing changes how the Hamlet plays: every host shows a scene as a transcript with a Continue button.
 
 ## [0.10.3] - 2026-10-30
 
@@ -66,53 +57,34 @@ job reads the section for the tagged version out of this file.
 
 ### Changed
 
-- **Every host runs the Storylet Engine 0.15.0 and Patter 0.35.0.** The Unreal Hamlet builds again: it binds the
-  world through Patterplay's `Create(Bundle, HostScopes)` and saves with `SerializeState` and `DeserializeState`.
-- **The Patter project names its start scene**, the gate, where the Hamlet already opens; the bundle is
-  re-exported with Patter's CLI 0.14.0.
-- **Both engines bind the shared world through `hostScopes`** (`{ world: world.resolver }`), the one option each
-  runtime now takes for a game's own scopes, in place of the retired `world` option. The bundles are re-exported
-  as `storylets/bundle@2`.
+- **Every host runs the Storylet Engine 0.15.0 and Patter 0.35.0.** The Unreal Hamlet builds again: it binds the world through Patterplay's `Create(Bundle, HostScopes)` and saves with `SerializeState` and `DeserializeState`.
+- **The Patter project names its start scene**, the gate, where the Hamlet already opens; the bundle is re-exported with Patter's CLI 0.14.0.
+- **Both engines bind the shared world through `hostScopes`** (`{ world: world.resolver }`), the one option each runtime now takes for a game's own scopes, in place of the retired `world` option. The bundles are re-exported as `storylets/bundle@2`.
 
 ### Fixed
 
-- **The save carries @world in the Storylet half's file, and the helper puts it back.** The Hamlet saved @world
-  beside both engines' halves and restored it by hand; it now rides in the `.storyletsave` text and the load hands
-  the helper its world, so the example shows the call a game should make. The same on all four hosts, and the
-  cross-host saves were regenerated. A save from an earlier version loads without its @world.
-- **A save holds the hand on screen.** Every host dealt the place's hand each time it drew the screen, after the
-  game had saved, so a save never held the hand the player was looking at and a load dealt a different one. The
-  hand is now read from the board, and only the game's actions deal (arriving, a card played, time passing), in all
-  four hosts.
-- **A refused load leaves the game as it was.** A save the engine refused still replaced the world first; the old
-  world now goes back.
+- **The save carries @world in the Storylet half's file, and the helper puts it back.** The Hamlet saved @world beside both engines' halves and restored it by hand; it now rides in the `.storyletsave` text and the load hands the helper its world, so the example shows the call a game should make. The same on all four hosts, and the cross-host saves were regenerated. A save from an earlier version loads without its @world.
+- **A save holds the hand on screen.** Every host dealt the place's hand each time it drew the screen, after the game had saved, so a save never held the hand the player was looking at and a load dealt a different one. The hand is now read from the board, and only the game's actions deal (arriving, a card played, time passing), in all four hosts.
+- **A refused load leaves the game as it was.** A save the engine refused still replaced the world first; the old world now goes back.
 
 ## [0.9.1] - 2026-10-27
 
 ### Fixed
 
-- **The projects in the zips validate clean.** The Hamlet's Storylet projects carried a canvas position for a card
-  that had left its deck, so Storyletter warned about it on open; it is gone. The Patter project's compiled bundle
-  predated Patter 0.13's compiler, so `patter validate` and Patterpad called it stale; it is re-exported with the
-  current Patter. Neither changed how the Hamlet plays.
+- **The projects in the zips validate clean.** The Hamlet's Storylet projects carried a canvas position for a card that had left its deck, so Storyletter warned about it on open; it is gone. The Patter project's compiled bundle predated Patter 0.13's compiler, so `patter validate` and Patterpad called it stale; it is re-exported with the current Patter. Neither changed how the Hamlet plays.
 
 ## [0.9.0] - 2026-10-22
 
 ### Changed
 
-- **Patterplay 0.34.0 in every host.** The web client, and the Godot, Unity and Unreal zips, which were on 0.32.0:
-  one Patter version everywhere again. None of Patter's changes since changes how the Hamlet plays.
-- **The Storylet Engine 0.14.0 in all four hosts**, which no longer carries extension settings. The Hamlet takes
-  none, so it plays as it did.
+- **Patterplay 0.34.0 in every host.** The web client, and the Godot, Unity and Unreal zips, which were on 0.32.0: one Patter version everywhere again. None of Patter's changes since changes how the Hamlet plays.
+- **The Storylet Engine 0.14.0 in all four hosts**, which no longer carries extension settings. The Hamlet takes none, so it plays as it did.
 
 ## [0.8.0] - 2026-10-19
 
 ### Changed
 
-- **Patterplay 0.32.0 in every host.** The web client, and the Godot, Unity and Unreal zips, which were on 0.30.0:
-  one Patter version everywhere again. A card finds its Patter scene by Patter's own rule (the scene's address first,
-  then its internal id), and in the web client an off-screen or voice-over speaker reads as Patter names it, "Tam
-  (O.S.)".
+- **Patterplay 0.32.0 in every host.** The web client, and the Godot, Unity and Unreal zips, which were on 0.30.0: one Patter version everywhere again. A card finds its Patter scene by Patter's own rule (the scene's address first, then its internal id), and in the web client an off-screen or voice-over speaker reads as Patter names it, "Tam (O.S.)".
 
 ## [0.7.0] - 2026-10-18
 
@@ -128,8 +100,7 @@ job reads the section for the tagged version out of this file.
 
 - **Patterplay 0.28.0 in all four hosts.** The web client, and the Godot, Unity and Unreal projects, pin Patter's released 0.28.0 in place of 0.23.0, on the shared expression kernel `k1a333a0e`, the one the Storylet Engine now ships. Patter's additions since come with it, among them saves that are put back to a default where a stage or value has gone; none changes how the Hamlet plays.
 - **The Storylet Engine 0.12.0 in all four hosts**, on the same kernel as Patterplay 0.28.0.
-- **The cross-host saves are current.** The two saves the web client writes for the other hosts' tests were
-  regenerated on these versions, and every host loads both.
+- **The cross-host saves are current.** The two saves the web client writes for the other hosts' tests were regenerated on these versions, and every host loads both.
 
 ## [0.5.1] - 2026-10-10
 
@@ -166,12 +137,7 @@ job reads the section for the tagged version out of this file.
 
 ### Changed
 
-- **The handoff is `@storylet-studio/with-patter` now.** `performance.js` is gone: the page loads
-  the helper's browser drop-in (`with-patter.min.js`) and plays each card through its `Performer`,
-  the same code as Storyletter's Board and playable page. The build checks the two bundles with
-  the helper's `checkPairing`; the `@world` check stays in `scripts/pairing.mjs`. Nothing a player
-  sees changes, and a save is the same shape on all four hosts, so one made here still resumes in
-  Godot, Unity and Unreal, and theirs here.
+- **The handoff is `@storylet-studio/with-patter` now.** `performance.js` is gone: the page loads the helper's browser drop-in (`with-patter.min.js`) and plays each card through its `Performer`, the same code as Storyletter's Board and playable page. The build checks the two bundles with the helper's `checkPairing`; the `@world` check stays in `scripts/pairing.mjs`. Nothing a player sees changes, and a save is the same shape on all four hosts, so one made here still resumes in Godot, Unity and Unreal, and theirs here.
 
 ## [0.3.0] - 2026-09-24
 
@@ -211,7 +177,4 @@ job reads the section for the tagged version out of this file.
 
 ### Added
 
-- **The joint demo.** The Storylet Engine choosing the beat, Patter performing
-  it, one host, one `@world` resolver handed to both, one save that restores
-  both engines and a scene paused mid-choice. The handoff is by name and
-  validated in the build. Seventeen cards, seventeen stub scenes.
+- **The joint demo.** The Storylet Engine choosing the beat, Patter performing it, one host, one `@world` resolver handed to both, one save that restores both engines and a scene paused mid-choice. The handoff is by name and validated in the build. Seventeen cards, seventeen stub scenes.

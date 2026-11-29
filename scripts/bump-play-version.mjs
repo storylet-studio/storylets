@@ -40,6 +40,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { VERSION_CONSTANTS, writeVersionConstant } from "./lib/storylet-engine-version-constants.mjs";
 import { changelogProblems } from "@wildwinter/app-shell/changelog";
+import { SHIPPED_MARKDOWN, unwrapMarkdown } from "./unwrap-markdown.mjs";
 import { RUNTIMES, KEYS, planRelease, describePlan, tagOf, leftBehind, unreleasedElsewhere } from "./lib/storylet-engine-runtimes.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -88,6 +89,17 @@ function edit(rel, fn) {
 }
 
 // --- 0. the notes read as written for a game developer ------------------------
+
+// The zips (and Storyletter's bundled examples) carry these files, which are read as plain text as often as
+// rendered: each paragraph on one line (scripts/unwrap-markdown.mjs).
+{
+  const wrapped = SHIPPED_MARKDOWN.filter((rel) => unwrapMarkdown(readFileSync(resolve(ROOT, rel), "utf8")).joined.length);
+  if (wrapped.length) {
+    console.error(`hard-wrapped Markdown in what ships:\n${wrapped.map((r) => `  - ${r}`).join("\n")}\n  Fix: node scripts/unwrap-markdown.mjs`);
+    process.exit(1);
+  }
+}
+
 
 // The site's What's new page shows each entry's bold lede and the start of its first paragraph, so the section
 // being released needs a short lede and a sentence saying what it means.
