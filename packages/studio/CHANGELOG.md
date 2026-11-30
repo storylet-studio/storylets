@@ -10,6 +10,13 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+### Changed
+
+- **On a Mac, the next update needs downloading by hand, just this once.** Storyletter's Apple Developer ID is changing,
+  and macOS won't let a copy signed with the old one install a release signed with the new one. From this version, a
+  Mac copy that finds a newer release tells you so and opens the download page, rather than failing quietly. Once
+  you've replaced your copy, updates install themselves again. Windows and Linux are unaffected.
+
 ### Fixed
 
 - **New Project's details scroll on a short window.** On a smaller screen, the bottom of the column on the right was

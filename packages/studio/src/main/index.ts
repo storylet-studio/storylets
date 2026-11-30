@@ -357,6 +357,9 @@ void app.whenReady().then(() => {
   configureUpdater({
     appName: "Storyletter",
     activeWindow: () => (window && !window.isDestroyed() ? window : null) ?? BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0] ?? null,
+    // macOS installs an update only if the same Apple team signed it. Copies signed by the team
+    // Storyletter used until the end of 2026 can't install a later release, so they open the download page.
+    manualUpdate: { retiredMacTeams: ["A7HXMLK272"], downloadUrl: "https://storylets.dev/download/" },
   });
   // Let the window settle before the first check, then every six hours. The delay
   // is not cosmetic: the renderer registers its four updater handlers at boot, and
