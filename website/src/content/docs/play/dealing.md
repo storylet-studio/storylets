@@ -286,6 +286,6 @@ Every deal and peek emits a trace event listing each card the engine considered 
 reason it was kept or dropped: `dealt`, `capped` (ranked but outside the hand's slots),
 `cooldown`, `deck-gate`, `tags`, `condition`, `priority`, `claimed`,
 `claimed-elsewhere` (another playthrough holds the world's copies) and `taken` (a shared
-one-shot spent, by anyone, for everyone). You can see it in the Board's **Not listed, and
-why** fold. In your game, `subscribeTrace` streams it and a retained log keeps it, as
+one-shot spent, by anyone, for everyone). You can see it in the Board's
+**Why not?** tab. In your game, `subscribeTrace` streams it and a retained log keeps it, as
 [Dev tools](/play/dev-tools/) describes.
