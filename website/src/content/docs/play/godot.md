@@ -76,8 +76,8 @@ parallel playthroughs over the same shared state ([the sharing rules](/play/worl
 
 The same seed always deals the same cards. `"log": true` keeps the event logs. `flow.log()`
 is that flow's own, and `engine.log()` is the run's, every flow's events in one order with
-each entry naming its `flow`. That last one is the only place a story action in another flow
-moving shared state is visible, and the state panel shows both (capped at 1000;
+each entry naming its `flow`. The run log is the only place you can see a story action in
+another flow change shared state, and the state panel shows both logs (capped at 1000;
 `"log": {"cap": n}` sets your own).
 
 `@world` is your game's, and so is any other scope the project declares, such as `@player`. Bind
@@ -102,16 +102,17 @@ resolver can serve both engines.
 
 A token is case-sensitive. Bind one the bundle doesn't declare (`"World"` for `world`, say) and
 `"on_error"` hears about it as the engine is built, as `{"kind": "setup", "node", "message"}`,
-naming the declared spelling when only the case differs. So does a key the options Dictionary
-doesn't take, a typo or the old `"world"` option, which is ignored rather than refused.
+naming the declared spelling when only the case differs. It also hears about a key the options
+Dictionary doesn't take, such as a typo or the old `"world"` option, which is ignored rather
+than refused.
 `"on_error"` also hears every condition the engine couldn't evaluate and counted as false.
 Without one, each goes to `push_warning`.
 
-`"on_refit"` hears what a refitting load put back. A game that loads its own registry with
-`registry.load(saved, {"refit": true})` has a saved value that no longer fits its declaration (an
-enum value, a stage or a flag deleted since the save) go back to its default, and the engine
-passes on its share as an Array of `{"scope", "name", "value"}`, with what the save held, as it
-claims them: as it's built, as a flow opens, and after `load_game`. Without one, each goes to
+`"on_refit"` hears what a refitting load put back. When a game loads its own registry with
+`registry.load(saved, {"refit": true})`, any saved value that no longer fits its declaration
+(an enum value, a stage or a flag deleted since the save) goes back to its default. The engine
+passes on its own share as an Array of `{"scope", "name", "value"}`, with what the save held,
+at the moment it claims them, which is as it's built, as a flow opens, and after `load_game`. Without one, each goes to
 `push_warning`.
 
 ## Deal, peek, outcomes, play
@@ -166,7 +167,7 @@ flow = engine.get_flow("main")               # ...so re-take your handles
 ```
 
 An engine built on its own carries every property value in its envelope, its self-backed host
-scopes included, so those two calls are the whole run. The envelope is `storylets/save@3`,
+scopes included, so those two calls save and restore the whole run. The envelope is `storylets/save@3`,
 written in the same order every time, so the same run always saves the same bytes, and an
 older `storylets/save@2` or `@1` envelope or file still loads. A game that
 hands the engine its own registry saves that registry once, beside the envelope
@@ -174,8 +175,8 @@ hands the engine its own registry saves that registry once, beside the envelope
 
 A load is forgiving. A card your edit deleted drops off the board, a property you added takes
 its default, and a save from an older build goes in without a word. `preview_load(envelope)`
-says what that would cost before you spend it and changes nothing. `load_game` returns the
-same report Dictionary once it has, with `"exact"` true when the save goes back exactly as it
+tells you what a load would lose before you commit to it, and changes nothing. `load_game`
+returns the same report Dictionary after loading, with `"exact"` true when the save goes back exactly as it
 was and `"evicted"`, `"droppedProperties"`, `"defaultedProperties"`, `"retypedProperties"`, and
 the `"version"` / `"hash"` pairs naming what moved. A save for another project, or in a save
 schema this runtime doesn't read, is refused, with an empty Dictionary and a `push_error`.
@@ -186,8 +187,8 @@ the cards it was holding. On the way back, a shared card another flow now holds 
 reported (`preview_flow_restore(id, saved)` asks in advance, and
 `{"on_restore_report": Callable}` hands you what the restore actually did).
 
-What outlives a run, a [`durable`](/play/world-state/#durable-state-that-outlives-a-run)
-value or a durable card's spend, has a call of its own on each half. Take both as the run ends,
+Anything that outlives a run (a [`durable`](/play/world-state/#durable-state-that-outlives-a-run)
+value, or a durable card's spend) has its own call on each half. Take both as the run ends,
 and put them into the next run's fresh engine:
 
 ```gdscript
@@ -207,8 +208,8 @@ writes, and `JSON.parse_string` reads it back.
 
 `StoryletSave.serialize_state(engine, world_values)` and
 `StoryletSave.deserialize_state(engine, text, {"world": world})` are the `.storyletsave`
-string boundary. They matter when your game binds `@world` through `"host_scopes"`: those
-values are your game's, and the engine never saves them
+string boundary. They matter when your game binds `@world` through `"host_scopes"`, because
+those values are your game's, and the engine never saves them
 ([why](/play/world-state/#saving-it)). Pass your world (a Dictionary, which is updated in
 place, or an object with `values()` and `load(values)`) and the saved values go into it before
 the engine loads, because the load checks every card it puts back in a hand against the world as
@@ -250,9 +251,9 @@ engine.load_game(save["storylets"])
 `define_owned` keeps one in the registry, saved with the rest;
 `define_foreign("world", {"get": getter, "set": setter}, StoryletBundle.host_scope_decls(bundle, "world"))` leaves it in your
 game's own state, and nothing saves it but you. Pass the engine `"host_scopes"` instead and it registers each
-foreign scope for you. A token is taken once: a second
-engine that wants a token another already holds is refused, `create` returns null, the error
-names the holder, and the registry is left as it was.
+foreign scope for you. Each token can be held only once.
+If a second engine asks for a token another engine already holds, it's refused, `create`
+returns null, the error names the holder, and the registry is left as it was.
 
 A card can name Patter's game-wide scope directly, with no setting in either project: gate on
 `@patter.visits`, or change `@patter.gold` in an outcome, which writes it through the registry
@@ -308,8 +309,7 @@ and to which build.
 
 To watch the game from Storyletter instead, and to have saves reach the run without a
 restart, add a `StoryletLiveLink` node and attach your engine (the link finds your flows
-itself). It opens only in a debug
-build. A pushed bundle goes in through `StoryletLiveLink.apply_live_bundle(engine, data)`,
+itself). It opens only in a debug build. A pushed bundle goes in through `StoryletLiveLink.apply_live_bundle(engine, data)`,
 which does what `hot_swap` does but hands a refusal back instead of raising a `push_error`, so
 a refresh works whether the engine made its own registry or shares yours with Patterplay. [Live Link](/play/live-link/) has the wiring and the protocol.
 
@@ -317,7 +317,7 @@ a refresh works whether the engine made its own registry or shares yours with Pa
 
 Select an imported bundle in the FileSystem dock and the Inspector shows what the bundle offers
 your code: hands, boxes, tags, declared properties, and the project map when there is one.
-Nothing running needed. See
+You don't need anything running. See
 [the bundle inspector](/play/dev-tools/#the-bundle-inspector).
 
 ## Exporting your game
@@ -326,7 +326,7 @@ With the plugin enabled there's nothing to configure, because the addon's export
 `.storyletsc` into the exported build at its original path, so
 `FileAccess.get_file_as_string("res://story.storyletsc")` reads the same bytes in the editor
 and in the export, on every platform. `load("res://story.storyletsc")` works in the export too, and
-so does a scene that holds the bundle as a resource: the bundle still ships only once.
+so does a scene that holds the bundle as a resource, and the bundle still ships only once.
 
 If you run with the plugin disabled, Godot treats a `.storyletsc` as a non-resource file and
 leaves it out of the export. In that case add `*.storyletsc` to your export preset's
@@ -338,8 +338,8 @@ A game written in C# with Godot's .NET build uses this same addon. Godot runs GD
 side, so your C# scripts call the Storylet Engine directly. There's nothing extra to install, and the
 editor half (the importer, the bundle inspector, and the export hook) works as it does for a GDScript game.
 
-C# can't name a GDScript `class_name`, so load each class you need by its script path. The calls are
-the GDScript ones by name, and what comes back are Godot types: a board is a `Godot.Collections.Dictionary`
+C# can't name a GDScript `class_name`, so load each class you need by its script path. The calls have
+the same names as in GDScript, and they return Godot types, so a board is a `Godot.Collections.Dictionary`
 of hands, each an array of card Dictionaries.
 
 ```csharp
@@ -419,17 +419,16 @@ Godot's C# builds don't export to the web yet, so a game that has to run in a br
 
 **`StoryletEngineVersion.CURRENT`** is this runtime's version, as in its `plugin.cfg` (`"1.0.0"`). A game, a tool
 or an extension that ships apart from the engine checks it at start-up with
-**`StoryletEngineVersion.in_range(StoryletEngineVersion.CURRENT, "1.0.0", "2.0.0")`**: at least the first
-version and below the second, by semantic-version order. Every runtime has the same pair.
+**`StoryletEngineVersion.in_range(StoryletEngineVersion.CURRENT, "1.0.0", "2.0.0")`**, which passes for
+at least the first version and below the second, by semantic-version order. Every runtime has the same pair.
 
 ## The demo
 
 `addons/storyletengine/demo/board_demo.tscn` is the **Board demo**, the Hamlet bundle dealt
 onto a board you can play, with the same hands, control labels, and transcript as the other
-three runtimes. Open the scene and press **Run Current Scene** (F6). The smallest part to read first in
-`board_demo.gd` is building the engine, opening a flow, dealing, and reading `board()`. The
-rest is UI. Delete
-the folder freely, since nothing depends on it.
+three runtimes. Open the scene and press **Run Current Scene** (F6). In `board_demo.gd`,
+start with the small part that builds the engine, opens a flow, deals, and reads `board()`. The
+rest is UI. You can delete the folder freely, since nothing depends on it.
 
 **The Hamlet on Godot** is the second demo, the same project with [Patter](https://patterkit.dev)
 performing each card's dialogue, two engines in one game. It ships as a project zip on the

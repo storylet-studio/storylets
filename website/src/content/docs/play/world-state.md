@@ -54,8 +54,8 @@ about it is checked. Use one for state you'd rather not list, and declare the re
 
 ### Read-only
 
-Four things, and they are the same four in Patter, in the same order, so a game running both
-engines sees one rule:
+Read-only comes down to four rules, the same four as in Patter and in the same order, so a
+game running both engines sees one set of rules:
 
 1. **Read-only is the story's promise, declared on the property** (`writable: false` in the
    shard, the Read-only switch in Storyletter), or on the whole scope (`writable: false` beside
@@ -101,8 +101,8 @@ A declared name your resolver hasn't set yet (it gives `undefined` or `null`) re
 the project declares for it, as it would with nothing bound, and reading it writes nothing to
 your state. Patter reads a bound World the same way, so two engines sharing one `@world` agree.
 
-Bind any of them, or none. A declared scope you leave out, the engine backs itself from the
-declared defaults, as a property it saves, which is fine for most games. A game running more
+Bind any of them, or none. If you leave a declared scope out, the engine backs it itself with
+the declared defaults and saves it like any other property, which is fine for most games. A game running more
 than one engine registers its scopes once in its registry instead, and hands the registry to
 each engine ([Running it with Patter](/play/with-patter/#one-registry)).
 
@@ -137,7 +137,7 @@ expression language a designer writes in; the API takes a plain path. The paths 
 | `hand.<hand>.<name>` | a hand's properties |
 | `value.<tag>.<name>` | a tag's own properties, or a zone's on the project map (see below when two boxes share a tag name) |
 
-The owner is named by the name you gave it. A box, deck, hand, or tag is addressed by the same
+You name the owner by the name you gave it. A box, deck, hand, or tag is addressed by the same
 gameId you write in a shard and read on a card. So the Elder's zone is
 `hand.the-elder.zone`, and the docks' danger is `value.docks.danger`.
 
@@ -172,7 +172,7 @@ game once with the trace on and fix what it names.
 against the state as it stands then. Set `@world.is_night` after dealing and the hand you
 already have won't change; the next deal will.
 
-For the same reason, a dealt card doesn't carry its outcomes' availability. Ask
+For the same reason, a dealt card doesn't remember which of its outcomes are available. Ask
 `outcomes(card, hand)` when you're about to show them and you get the current answer. A card
 can sit in a hand for many turns while your game moves underneath it.
 
@@ -223,8 +223,8 @@ on the same declarations, and the two are independent:
 `durable` is a compile error on `@world`, and on any host scope, for the reason `shared` is.
 A host scope is the game's own state, and how long the game keeps it is the game's business.
 
-**A card can be durable too**, on the deck or on the card, and it means one thing. Its
-`redraw: never` spend survives the run. Only `never` can (a finite cooldown is an absolute
+**A card can be durable too**, on the deck or on the card, and it means only one thing, that
+a `redraw: never` card stays spent after the run ends. Only `never` can (a finite cooldown is an absolute
 turn of a box's clock, and the clock resets with the run), so `durable` on any other redraw is
 a compile warning.
 
@@ -297,21 +297,22 @@ did. `loadGame` returns a report of everything it dropped, defaulted, or reset, 
 `openFlow(id, { restore })` do the same for one flow, for a playthrough that steps away and
 comes back.
 
-A game that loads its own registry can ask it to refit: a saved value that no longer fits its
-declaration, an enum value or a stage you've since deleted, goes back to its default rather than
-reaching a condition that can't hold it. Each engine tells you its share through its `onRefit`
-hook (`OnRefit`, `"on_refit"`), with what the save held; without one, it's a warning.
+A game that loads its own registry can ask it to refit. Then a saved value that no longer fits
+its declaration (an enum value or a stage you've since deleted) goes back to its default rather
+than reaching a condition that can't hold it. Each engine reports its own share of the refits
+through its `onRefit` hook (`OnRefit`, `"on_refit"`), with what the save held, and without a
+hook it's a warning.
 
 **A host scope your game binds is deliberately not in the envelope.** It's your game's state
-(the engine only borrows it), so your game saves it, next to the envelope. A self-backed one is
-different: nobody else holds those values, so the engine's own registry stores them and they ride
-in the save. A game running Patter and the Storylet Engine side by side keeps every property,
+(the engine only borrows it), so your game saves it, next to the envelope. A scope the engine
+backs itself is different. Nobody else holds those values, so the engine's own registry stores
+them and they go into the save. A game running Patter and the Storylet Engine side by side keeps every property,
 its host scopes included, in one registry and saves it once, so nothing is written twice. The
 `.storyletsave` file format carries a bound world's values beside the envelope, and `play-helpers`
 ships a ready-made container for games with no world state of their own (see
 [JavaScript, Save and load](/play/javascript/#save-and-load)). Put the saved world back before
-the engine loads, not after: the load checks every card it puts back in a hand against the
-world, and drops one whose condition no longer holds. Each runtime's load helper does this for
+the engine loads, not after, because the load checks every card it puts back in a hand against
+the world and drops any whose condition no longer holds. Each runtime's load helper does this for
 you when you hand it your world.
 
 ## Next
@@ -320,4 +321,4 @@ you when you hand it your world.
 - Your engine's page is [JavaScript](/play/javascript/), [Unity](/play/unity/),
   [Unreal](/play/unreal/), or [Godot](/play/godot/).
 - [Dev tools](/play/dev-tools/): the examiner that shows you these properties live while the
-  the game runs.
+  game runs.

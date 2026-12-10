@@ -19,7 +19,7 @@ The map is made of three things.
 - **Zones** are the regions you draw: the village, the forest, the docks. They belong to the
   project, so every box on the map sees the same ones.
 - **Hands** stand on the map as pins. Each box lays out its own, so a box of conversations
-  can stand its hands in one part of town while a box of news screens stands its hands in
+  can put its hands in one part of town while a box of news screens puts its hands in
   another.
 - **Pictures and frames** sit behind the zones, for you to trace over and to label parts of
   the map.
@@ -45,18 +45,19 @@ A project has one map, so these are offered only while it has none.
 ## Putting a box on the map
 
 A box joins the map from its own page. Click **Use the project map**, the line under the
-box's purpose. The box gains a **Map** tab, first among its tabs, and opens on it unless you last chose
-another tab on a box's page. The tab lists where
-this box's hands stand, and **Open map** takes you to the map itself.
+box's purpose. The box gains a **Map** tab, first among its tabs, and opens on it unless you
+last chose another tab on a box's page. The tab lists where this box's hands stand, and **Open
+map** takes you to the map itself.
 
-A box on the map wears a small map mark in its colour in the navigator, so you can see which
+A box on the map has a small map mark in its colour in the navigator, so you can see which
 boxes are on it without opening anything.
 
 To take a box off, use **Leave the project map** in the box's heading menu. Storyletter
 won't do it while anything in the box still uses a zone: a hand standing in one, a hand
 template that binds or chooses one, a card filed to one, or a condition or change that reads
-a zone's property or play history. It says what is in the way and offers to open it. Once
-nothing is, it takes the box off, its pins with it, and says how many went, with **Undo**.
+a zone's property or play history. It tells you what's in the way and offers to open it. Once
+nothing's in the way, it takes the box off along with its pins, tells you how many went, and
+offers **Undo**.
 
 ## Reading the map
 
@@ -72,7 +73,7 @@ village".
 **Click a zone** and the side panel shows:
 
 - **Used by**, the boxes that have something in the zone.
-- **Properties**, what every zone on the map carries, with this zone's starting value and
+- **Properties**, the properties every zone on the map has, with this zone's starting value and
   who shares the value (see [Zone properties](#zone-properties)). **Edit** opens the zone
   group's page.
 - **Hands in** the zone, box by box, each with how many cards come up only there.
@@ -107,7 +108,7 @@ layer of its own hands, and **Zones** and **Pictures** are layers too.
   box. Click a layer to make it active. Selecting a hand on the map makes its box active
   too.
 - **Drag a layer** up or down to change the order. The top layer's pins draw over the rest.
-- **The swatch** is the box's colour, which its pins wear on the map, on the Board and in
+- **The swatch** is the box's colour, which its pins use on the map, on the Board and in
   the navigator. A box takes the first colour no other box on the map is using when it
   joins. Click the swatch to choose another.
 
@@ -118,7 +119,7 @@ colours are stored in the project, so everyone sees the same ones.
 ## Editing the layout
 
 **Edit layout** in the strip under the canvas opens the drawing tools, and **Done** goes back
-to reading. In Edit layout the strip carries:
+to reading. In Edit layout the strip has:
 
 - **Zone** traces a new zone. Click to place each corner, then click the first corner again
   or press `Enter` to close it, and name it. `Esc` abandons the shape. Drag a corner to
@@ -147,9 +148,9 @@ chooses, or the zone its template fixes for every hand it makes. Its pin shows w
 put it.
 
 **Drag a hand's pin into another zone and the hand moves there.** That's a real change to
-the hand, and one undo step. In **Edit layout**, select a pin and the strip says what dragging it will do. A
-hand whose template fixes its zone can't be moved this way, and a hand that doesn't use the
-map's zones only marks a spot.
+the hand, and one undo step. In **Edit layout**, select a pin and the strip tells you what
+dragging it will do. A hand whose template fixes its zone can't be moved this way, and a hand
+that doesn't use the map's zones only marks a spot.
 
 Zones can overlap. A market square inside a district is a normal thing to draw, so "which
 zone is this hand in?" needs an answer, and the rule is that **a pin belongs to the
@@ -171,7 +172,7 @@ reached its hand. See [Coverage testing](/production/coverage-testing/#on-the-ca
 
 ## Zone properties
 
-The map's zones are a tag group, and its properties are declared once, on the zone group's
+The map's zones are a tag group, and you declare the zone properties once, on the zone group's
 page, for every zone. Each zone has a **Starts at** row for its own starting value. A
 property like `haunting` or `danger` is then read on a card as `@hand.haunting`, the value
 of whichever zone the hand is in, and an outcome that changes `@hand.haunting` changes that
@@ -181,8 +182,8 @@ zone's value and no other.
 docks in one box and a news screen at the docks in another read and write the same
 `danger`.
 
-Whether that one value is also shared between players is the property's own **Shared**
-tick-box, and each property row says which:
+Whether that value is also shared between players depends on the property's own **Shared**
+tick-box, and each property row tells you whether it is shared:
 
 | Shared | Each row reads |
 |---|---|
@@ -190,8 +191,8 @@ tick-box, and each property row says which:
 | on | One value for every box and every guest. |
 
 On a Solo project there's one player, so the row reads "One value for every box", and the
-zone's panel points to **Project settings ▸ General**, where **Play** set to **Shared world**
-brings the Shared tick-box in. See
+zone's panel points you to **Project settings ▸ General**, where setting **Play** to **Shared
+world** brings in the Shared tick-box. See
 [Play: how much of the app you see](/storyletter/workspace/#play-how-much-of-the-app-you-see).
 
 **Play history stays with each box.** `count_played_in("zone", "docks")` in one box counts
@@ -230,16 +231,16 @@ When you open a project like that, Storyletter offers to upgrade it.
 </figure>
 
 The prompt lists what the upgrade will do: which map becomes the project map, which boxes'
-copies are folded into it, and the boxes put on the map. Frames and comments move to the project;
-pictures are copied to the project's `assets/` folder, and each box's old copies are tidied away
-when you close the project. **Upgrade** makes the change as one step you can undo. **Not now** leaves the project
-as it is, and **Upgrade the project** on the problems bar upgrades it when you're ready, with **Undo** in the
-message it shows. Until you
-upgrade, the map isn't drawn and the project won't publish or play.
+copies are folded into it, and which boxes are put on the map. Frames and comments move to the
+project, pictures are copied to the project's `assets/` folder, and each box's old copies are
+tidied away when you close the project. **Upgrade** makes the change as one step you can undo.
+**Not now** leaves the project as it is, and when you're ready, **Upgrade the project** on the
+problems bar upgrades it, with **Undo** in the message it shows. Until you upgrade, the map isn't
+drawn and the project won't publish or play.
 
 The first box's map, in folder order, becomes the project map. Every other box's copy has to
 agree with it. If a copy has a zone the first doesn't, draws a zone differently, declares
-the zone properties differently, or starts a zone at a different value, the prompt says so,
+the zone properties differently, or starts a zone at a different value, the prompt tells you,
 one sentence per difference, and offers nothing but OK until you make them agree. A project
 with two different maps is refused the same way, because a project has one map. So is a
 group or tag in another box that has the map's or a zone's name, since those names now mean

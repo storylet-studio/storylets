@@ -14,8 +14,8 @@ A box has six tabs, plus **Map** when the box uses the [project map](/storylette
 
 - **Map** comes first on a box that uses the project map, and the box opens on it unless you
   last chose another tab on a box's page. It lists
-  where this box's hands stand on the map, and **Open map** goes to the map itself. A box
-  that isn't on the map has no Map tab, only a quiet line under its purpose: **Use the
+  where this box's hands are placed on the map, and **Open map** goes to the map itself. A box
+  that isn't on the map has no Map tab, just a small line under its purpose: **Use the
   project map** when the project has one, **Make a map** when it hasn't.
 - **Contents** lists the box's Decks and Hands, each with a count and a one-line
   description, then every card in the box, which you can sort into headings with
@@ -38,17 +38,17 @@ A box has six tabs, plus **Map** when the box uses the [project map](/storylette
   of a List or Flags field or the stages of a Quality field. Older files spell text
   `string`, which still reads, and Storyletter writes `text` the next time it saves the box.
   Change a field's name or type and you reshape every card in the box, so in a team this
-  is usually lead-owned.
-  The same tab declares the box's **Outcome fields** below its card fields, which is what
-  an outcome in this box may carry, shaped exactly the same way and filled in each
-  outcome's own editor. The tab's count is both lists together. Under them, **Dealing** is
-  what a card in this box deals with until it sets its own: Redraw, Weight, In one hand and
+  is usually something a lead looks after.
+  Below the card fields, the same tab declares the box's **Outcome fields**, the data an
+  outcome in this box can hold. They work exactly the same way, and you fill them in on each
+  outcome's own editor. The tab's count is both lists together. Under them, **Dealing** holds
+  the settings a card in this box uses until it sets its own: Redraw, Weight, In one hand and
   Across hands. A new card starts on these, and a card that hasn't set its own goes on
   following them, so changing one here changes every such card.
 - **Hand templates** lists the kinds of hand the box declares, each row showing its
   bindings, its slot count and how many hands use it. Click one to open it.
 - **Tags** lists the tag groups, each row showing its name and its tags as colour chips.
-  Click one to open it. A group can declare properties every one of its tags carries. In a
+  Click one to open it. A group can declare properties that every one of its tags has. In a
   box on the map, the map's zone group is listed here too, marked **map**.
 - **Properties** declares the box's own `@box` state.
 
@@ -63,7 +63,7 @@ hand made from it, and offered when you add a hand on the map. Its document has 
   covers every hand it governs.
 - **Bindings** sets each tag group to one fixed tag for every hand of this kind, leaves it
   for each hand to choose, or ignores it.
-- **Properties** declares the `@hand` state every hand made from this template carries.
+- **Properties** declares the `@hand` state that every hand made from this template has.
 
 Edit a template's condition and every hand that uses it follows straight away. A hand can
 override only its slot count. Everything else comes from the template.
@@ -95,7 +95,7 @@ A hand's document has four tabs, and opens on **Cards**.
 
 You create each hand yourself. They aren't generated from the tags. Not every `npc` value
 is someone you can talk to, so you declare the ones that are. In a box on the map, **+ Hand**
-on the map makes one and stands it where you click.
+on the map makes one and places it where you click.
 
 ### What can come up at a hand
 
@@ -121,11 +121,11 @@ plus **also at** for a card that names other hands too. Clicking a row opens the
   in any group this hand binds. **Show** lists them. In a big box that's most of the box, so
   it starts folded.
 
-A card gated on a group the game sets from its state, such as the current act, carries a
+A card gated on a group the game sets from its state, such as the current act, shows a
 badge like **when act: act-2**, because that decides when it comes up, not where.
 
 **+ New card here** asks which deck, then makes a card that names this hand and opens it.
-The lists ignore conditions, so they say what *could* be dealt here, whatever the state is
+The lists ignore conditions, so they show what *could* be dealt here, whatever the state is
 right now. To see what is dealt, use [the Board](/storyletter/board/).
 
 A hand whose zone comes from a property moves about, and its tab has a tier for every zone
@@ -147,25 +147,25 @@ that zone's own value. That's usually what you want. Declare once, and a zone yo
 month arrives with the property already on it.
 
 Whenever a hand is bound to a tag, that tag's properties are part of `@hand`, so a card
-reads `@hand.haunting` and never has to know which zone it's in. Writing it back is the
-same. An outcome's `@hand.haunting` lands on whichever zone the hand is in, and leaves
+reads `@hand.haunting` and never has to know which zone it's in. Writing it back works the
+same way. An outcome's `@hand.haunting` lands on whichever zone the hand is in, and leaves
 every other zone alone. A quality works here too, so each zone can be at its own stage of
 the same ladder.
 
 **Tag properties**, on a single tag, are still there for a group whose tags genuinely
-differ. If you find yourself adding the same property to every tag by hand, that's the
-group form asking to be used instead.
+differ. If you find yourself adding the same property to every tag by hand, that's a
+sign you should declare it on the group instead.
 
 The project map's zones are a tag group like any other, with one page for the whole
-project. Its properties are one value for every box that uses the zone, and each row says
-whether players share it. See [Zone properties](/storyletter/maps/#zone-properties).
+project. Each of its properties holds one value for every box that uses the zone, and each
+row shows whether players share it. See [Zone properties](/storyletter/maps/#zone-properties).
 
 ## Starting a box from a box kit
 
 **+ New box** opens the box kit picker. A **box kit** is a starting point you own, fully
 editable the moment it lands, with no reference to the kit left behind in your files.
 
-There are two scales, and each says which it is. A box kit scaffolds one box, and a
+There are two scales of kit, and each kit tells you which it is. A box kit scaffolds one box, and a
 **game kit** scaffolds a whole project (Storyletter's New Project picker offers those).
 
 | Kit | What you get, and what it teaches |
@@ -183,7 +183,7 @@ Job board, Stash, Codex and News are cut from the Port Meridian example, each ma
 The kits that use a map put the box on the project map. In a project with no map yet, the
 kit's zones become the project map. In a project that has one, the box joins it and its
 cards and hands start untagged, ready for you to file to your own zones.
-Every narrated kit carries a purpose note on every piece, including the outcomes,
+Every narrated kit includes a purpose note on every piece, including the outcomes,
 explaining what it's for.
 
 Where a box kit has no use for a concept, it doesn't declare it.

@@ -40,7 +40,7 @@ thread onto the drawing itself. Click where it goes. The marker is a small pin y
 hover to read and drag to move.
 
 Drop a marker on a card (or, on the map, on a hand's pin) and it sticks to it. Move the
-card and the comment moves too. Drop it on empty canvas and it stays where the canvas is.
+card and the comment moves too. Drop it on empty canvas and it stays put on the canvas.
 Dragging a marker onto or off a card switches between the two.
 
 A comment on the map itself, or on one of its zones, belongs to the project and is kept in
@@ -56,8 +56,9 @@ through every open thread in the project, one at a time:
   and the editor opens the item and its thread.
 - If there's nothing open, the bar says "No open comments."
 
-Stepping the walk takes you to each comment, but it won't take a document away from you
-mid-edit. An unsaved change keeps its focus, and the bar moves without you.
+The walk takes you to each comment in turn, but it won't pull you out of something you're
+in the middle of editing. If you have an unsaved change, you keep your place, and the bar
+moves on without you.
 
 There's no writing status in the editor yet (no per-card "draft / needs review / final"
 state). If you need one today, a tag group is the way to model it.

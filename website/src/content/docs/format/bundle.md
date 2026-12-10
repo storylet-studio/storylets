@@ -61,12 +61,13 @@ Patterpad publishes to `../patter-dist/` in the same way.
 }
 ```
 
-`scopeRegistry` is the project's host scopes, in Patter's shape: each one's token, its own
-`writable`, and its declarations with every default filled in (a scope with none is opaque). A
-standalone engine backs each one from those defaults, and a game binds its own store for any of
-them through `hostScopes` ([Your game's state](/play/world-state/#binding-it)). It's absent when
-the project declares none, and a token the project declares is never in `externalScopes`, which
-lists only other engines'.
+`scopeRegistry` holds the project's host scopes, in the same shape Patter uses. Each scope has
+its token, its own `writable`, and its declarations with every default filled in (a scope with
+no declarations is opaque). A standalone engine backs each scope with those defaults, and a game
+can bind its own store for any of them through `hostScopes` ([Your game's
+state](/play/world-state/#binding-it)). The block is absent when the project declares no host
+scopes. A token the project declares never appears in `externalScopes`, which lists only other
+engines' scopes.
 
 There's no text a player would read, no localisation and no captions. A card is its
 condition, its ranking inputs, its redraw policy, its tags, its outcomes, and its box-shaped
@@ -89,7 +90,7 @@ map: {
 ```
 
 The zone group always ships, because hands and cards name its zones by id, just as they name
-a box's own tags. It's in no box's `tagGroups`. A box that uses the map says so with
+a box's own tags. It's in no box's `tagGroups`. A box that uses the map declares it with
 `usesMap: true`, and only those boxes may name the map's zones. Each zone is one tag for the
 whole bundle, so a zone property is one value whichever box's hand is dealt there, at the
 address `value.<zone>.<name>` (see [Your game's state](/play/world-state/#writing-it-from-your-game)).
@@ -162,18 +163,19 @@ against.
 ## Versioning
 
 The `schema` tag (`storylets/bundle@2`) versions the format, and runtimes refuse a version
-they don't speak. Today's runtimes read `@2`, `@1` and `@0`. Host scopes brought `@2`: its game
-scopes are `scopeRegistry`, and the `world` block an `@1` or `@0` bundle has is gone, so an
-older runtime refuses an `@2` bundle by name rather than misreading it. A runtime reads an older
-bundle's `world.properties` as the host scope `world`. The project map brought `@1`, and a
-bundle with no map differs from an `@0` one only in its tag. Canonical source serialisation is versioned the same way, in each
-shard's own `schema` tag. A change to how shards serialise is a schema bump even if no field
+they don't speak. Today's runtimes read `@2`, `@1` and `@0`. `@2` came with host scopes, which
+it keeps in `scopeRegistry`, and it drops the `world` block that `@1` and `@0` bundles have, so
+an older runtime refuses an `@2` bundle by name rather than misreading it. A current runtime
+reads an older bundle's `world.properties` as the host scope `world`. `@1` came with the project
+map, and a bundle with no map differs from an `@0` one only in its tag. Canonical source
+serialisation is versioned the same way, in each shard's own `schema` tag. A change to how shards serialise is a schema bump even if no field
 changed, because the bytes are part of the contract.
 
 ## The save envelope
 
-A running engine snapshots to a `storylets/save@3` envelope, which holds what is not a
-property: what a shared one-shot spent, then every flow's own blob, keyed by the flow's name.
+A running engine snapshots to a `storylets/save@3` envelope, which holds everything that isn't
+a property (the shared one-shots that have been spent, then each flow's own blob, keyed by the
+flow's name).
 Boards, cooldowns, box clocks and spent cards are keyed by **Game ID**, as the play log is, so a
 card deleted and made again under the same Game ID keeps its place, its cooldown and its play
 count. Publishing pins Game IDs, so renaming a card after that doesn't break a save. A
@@ -194,9 +196,9 @@ value bag, `storylets/flow/<flow>/story` or `storylets/flow/<flow>/<kind>/<id>` 
 flow's own, and its token (`world`, `player`) for a host scope the engine backs itself. A bag
 with no declared properties isn't registered.
 
-Claims aren't in it. A claim is just "this card is on that hand right now", so
-it is read back off the boards rather than stored twice. What a shared one-shot **spent** is
-durable, so that does ride the shared half.
+Claims aren't in it. A claim only means "this card is on that hand right now", so the engine
+reads it back off the boards rather than storing it twice. The shared one-shots that have been
+**spent** are durable, though, so they do go in the shared half.
 
 ```json5
 {
@@ -233,8 +235,8 @@ that flow's `props`, because a parked flow's values leave the registry when it c
 **A host scope your game binds is never in the envelope.** It's your game's state (the engine
 only borrows it), so your game saves it once, beside the envelope
 ([why](/play/world-state/#saving-it)). A self-backed one is a property the engine's own
-registry stores, so it rides under `registry`, keyed by its token. The `.storyletsave` FILE on disk is
-`storylets/savefile@1`, which is `{ schema, engine: <the envelope>, world?: <your values> }`,
+registry stores, so it's saved under `registry`, keyed by its token. The `.storyletsave` FILE
+on disk is `storylets/savefile@1`, which is `{ schema, engine: <the envelope>, world?: <your values> }`,
 both halves in one file. Storyletter's Board writes them, every runtime reads and writes
 them, and a foreign, malformed, or wrong-project file is refused at the boundary instead of
 corrupting a run.

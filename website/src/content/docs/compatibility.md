@@ -61,9 +61,10 @@ below, in [Versions and compatibility](#versions-and-compatibility).
 
 ## Versions and compatibility
 
-The Storylet Engine is at 1.0: its shape has settled. From here every public package, runtime,
-app and tool follows semantic versioning, with one meaning of "breaking" for all of them: a
-change that means your game, your project or your build has to change before it works again.
+The Storylet Engine is at 1.0, which means its shape has settled. From here every public
+package, runtime, app and tool follows semantic versioning, and "breaking" means the same
+thing for all of them. A breaking change is one where your game, your project or your build
+has to change before it works again.
 
 - **A patch (1.0.x)** is fixes, in one runtime or several. On the runtimes it can also add an
   engine's own convenience, such as an editor menu, when nothing it adds is shared API or
@@ -77,7 +78,7 @@ change that means your game, your project or your build has to change before it 
 What a minor may not break:
 
 - **Bundles.** A bundle compiled by any 1.x Storyletter or CLI plays on the same or any later
-  1.x runtime. The other way round isn't promised: a minor may add to the format, so compile
+  1.x runtime. The other way round isn't promised. A minor may add to the format, so compile
   with a Storyletter or CLI no newer than the runtime minor you ship. The [Download](/download/) page
   keeps them together.
 - **Saves.** A save written by any 1.x runtime loads in any later 1.x runtime.
@@ -87,21 +88,22 @@ What a minor may not break:
   Unreal's Blueprint nodes and public C++, and Godot's methods and signals. A removal or a
   change of meaning waits for a major. A rename adds the new name and marks the old one
   deprecated in each runtime's own way, and the old name stays until the next major.
-- **The expression kernel**, which the Storylet Engine shares with Patter: a kernel change is a
-  major on every runtime that carries it.
+- **The expression kernel**, which the Storylet Engine shares with Patter. A kernel change is a
+  major on every runtime that includes it.
 
 Who shares a number:
 
 - **The four Storylet Engine runtimes share their first two numbers.** Those name the
   features, API, and formats, and a feature lands in all four in one minor, or in none. The
-  last number is each runtime's own fixes: a runtime releases a patch only when it has one, so
+  last number counts each runtime's own fixes. A runtime releases a patch only when it has one, so
   Unity 1.1.3 beside Godot 1.1.0 is right, and both are Storylet Engine 1.1. The patch numbers
   of two runtimes say nothing about each other. `@storylet-studio/play-helpers` carries the
   JavaScript runtime's number. This is the version your game sees, and the one a tool checks
   with `versionInRange`.
 - **The libraries** (`@storylet-studio/model`, `dialect` and `with-patter` on npm) have their
-  own versions. **Storyletter, the CLI and the Hamlet** have theirs, and release whenever a
-  library they carry moves, so a download never holds an older library than npm does.
+  own versions. **Storyletter, the CLI and the Hamlet** have theirs, and they release whenever a
+  library they include gets a new version, so a download never includes an older library than
+  npm does.
 
 Deprecated API in force: none at 1.0.0. [What's new](/whats-new/) lists each release.
 
@@ -125,7 +127,7 @@ the same cards" holds across JavaScript, C#, C++, and GDScript alike. The suite 
 release, and a release doesn't go out on a runtime that fails it.
 
 Saving is part of the contract too. Loading a save made against **edited** content is checked,
-so state belonging to something that no longer exists drops harmlessly, never a crash.
+so state belonging to something that no longer exists is dropped harmlessly instead of causing a crash.
 
 ## Per-engine differences
 
@@ -146,8 +148,8 @@ surfaces are available in full from C++.
 
 ## What this means for you
 
-You ship on one engine. That's why you can trust **that** engine. It plays your project
-exactly as Storyletter's [Board](/storyletter/board/) does, the same cards in the same order,
+You ship on one engine, and the shared suite is why you can trust **that** engine to play
+your project exactly as Storyletter's [Board](/storyletter/board/) does, the same cards in the same order,
 the same conditions, the same saves, right down to the random draws. There's no "works in the
 editor, behaves differently in my game" gap to chase.
 

@@ -54,8 +54,8 @@ that show the loop working. The first flips a piece of story state when you play
 second is waiting for exactly that, so you can press Play straight away and watch one card open
 the way to another. **Starter project with Patter** is the same with a Patter project beside it
 for the dialogue, and the other kits start you on a story told across a map, or on the story
-side of an action game. Once something's already open, **File ▸ New Project…** (`Cmd+N`) does
-the same.
+side of an action game. Once something's already open, **File ▸ New Project…** (`Cmd+N`) starts a
+project of your own the same way.
 
 **Open a project…** opens one you already have (**File ▸ Open Project…**, `Cmd+O`, from inside a
 project). Recent projects are listed underneath.
@@ -90,7 +90,7 @@ happens in this beat. (A card carries no text for the player. What your game get
 is its fields, such as a scene to play, an animation, or a key into your own text. Putting
 those words on screen is your game's job.)
 
-Then the **Dealing** tab, which is everything about when this card comes up. In a box whose
+Then open the **Dealing** tab, which covers everything about when this card comes up. In a box whose
 hands are bound to a place, such as the map's zones or the people you can talk to, it opens
 with one sentence saying where the card **Comes up**, which you can change from there.
 
@@ -118,8 +118,8 @@ for every guest.** by default, which is right for a fact about the world, such a
 being opened. It's wrong for something one player carries, such as a key they found. Left
 that way, one player finding the key opens the door for everyone. Expand the row and untick
 **Shared**, and it reads **Each guest has their own.** Box and deck properties start that way.
-A hand's or a tag's property starts as one value per hand or per tag, each guest with their
-own, and a zone's is one value for every box. A solo project has one player and nothing to
+A property on a hand or a tag starts as one value per hand or per tag, with each guest having
+their own, and a property on a zone is one value for every box. A solo project has one player and nothing to
 choose.
 
 There's no save button to hunt for. Your edits are written to the files as you make them, and

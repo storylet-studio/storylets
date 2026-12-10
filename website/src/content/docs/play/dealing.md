@@ -93,11 +93,11 @@ The cards that pass every check are put in order by:
    lifts a card above a higher priority. The random numbers are seeded, so the same seed
    gives the same order every time, in every runtime.
 
-A deal makes the hand right. It ranks everything eligible, including what the hand already
-holds, and the hand becomes the top of that ranking. So a better card that has just become
+Each deal brings the hand up to date. It ranks everything eligible, including what the hand
+already holds, and the hand becomes the top of that ranking. So a better card that has just become
 eligible takes the place of a worse one, which goes back to the stock (the trace says
 `outranked`). A card the hand holds wins a tie, so an equal card never swaps in for it. Between
-deals a hand stays as it is: deal when your game is ready for the cards to change, after a
+deals a hand stays as it is, so deal when your game is ready for the cards to change, after a
 play or when its clock moves. With no state change between two deals, you get the same
 cards.
 
@@ -117,11 +117,11 @@ settings on the card change that:
 copy) from its hand and releases its claim; the slot fills at the hand's next deal.
 
 To take a card out of a hand without playing it, because the player turned it down or the game
-wants the room, `discard(card, hand)` it. That's no play: no outcome, no move of the clock,
-nothing in the play log. Its Redraw starts as a play's would, so the next deal doesn't hand it
-straight back.
+wants the room, `discard(card, hand)` it. That doesn't count as a play, so there's no outcome,
+no move of the clock, and nothing in the play log. Its Redraw still starts, just as it would
+after a play, so the next deal doesn't hand it straight back.
 
-This is what makes the "one rumour, offered wherever the player goes first" pattern free.
+This is why the "one rumour, offered wherever the player goes first" pattern costs you nothing.
 Write one card, and whichever hand deals it first has it.
 
 Claims live on the **flow**, so "at most one hand at a time" means at most one hand in that
@@ -133,9 +133,9 @@ deck.
 across every flow instead, so there's one goblin in the whole world, held by whoever was
 dealt it first, and nobody else can be dealt it until they play it or it leaves their board.
 `sharedCopies` sets how many may be out anywhere, so `sharedCopies: 5` is five golden tickets
-with one to a customer. A card refused because
-somebody else holds it says so. The trace verdict is `claimed-elsewhere`, not `claimed`,
-because your own board has room.
+with one to a customer. When a card is refused because somebody else holds it, the trace
+says why, with the verdict `claimed-elsewhere` rather than `claimed`, because your own board
+has room.
 
 A single-flow game never sees any of this, because with one playthrough open a shared claim
 and a per-flow one are the same thing.
@@ -144,9 +144,9 @@ and a per-flow one are the same thing.
 
 The clock is the **turn**, and each box has its own. Your game advances a box's turns, and in
 an ordinary box a `play` also advances the played card's box by the project's configured
-amount (one by default, and you can override it per call). A box can instead say the game
-moves its clock, so plays advance nothing: see below. Nothing here runs off a frame, and a turn is whatever your
-game says it is.
+amount (one by default, and you can override it per call). A box can instead leave its clock
+to your game, so plays advance nothing (see below). Nothing here runs off a frame, and a turn
+is whatever your game says it is.
 
 A card's `redraw` policy is its cooldown, measured in its own box's turns: `always` (no
 cooldown), `never` (a one-shot), or a number N (unavailable for N of that box's turns after
@@ -170,14 +170,14 @@ timer, use `@world`, where your game already keeps the time
 **And `never` is the one that can outlive the run.** Mark a deck or a card **`durable`** and
 its `never` spend is still spent tomorrow, for whoever played it, or for everyone if the card
 is also shared. See
-[Durable state](/play/world-state/#durable-state-that-outlives-a-run). Nothing else can carry,
-because a finite cooldown is a turn of a clock that resets with the run, so `durable` on one
-is a compile warning.
+[Durable state](/play/world-state/#durable-state-that-outlives-a-run). Nothing else carries
+over, because a finite cooldown counts turns of a clock that resets with the run, so `durable`
+on one is a compile warning.
 
 ### A box whose clock the game moves
 
-A box's clock moves on each play by default. It can say instead that your game moves it, so
-plays advance nothing: a calendar, where a turn is a day that ends when the game says so.
+A box's clock moves on each play by default. You can hand it to your game instead, so plays
+advance nothing, which suits a calendar, where a turn is a day that ends when the game says so.
 
 ```json5
 // box.storyletbox
@@ -186,7 +186,7 @@ plays advance nothing: a calendar, where a turn is a day that ends when the game
   ... }
 ```
 
-Or that its turns are real time:
+Or you can make its turns real time:
 
 ```json5
 { gameId: "street", title: "The Street",
@@ -200,7 +200,7 @@ still gets what it asks for. Your game ticks it, once every `seconds` of real ti
 every open flow, and the engine still has no clock of its own. And `redraw: N` on its cards
 reads as N minutes rather than N plays, which is the point of declaring it. `redraw: 30` in
 a sixty-second box is half an hour, and the editor, the bundle inspectors, and the coverage
-report all say so out loud.
+report all say it out loud.
 
 Nothing else changes. The unit is a convention the tools spell out, and the time is still
 per flow, so "the goblin comes back for everyone after half an hour" is a job for `@world`
@@ -231,8 +231,8 @@ played from. A card with no tag in the group never counts towards it, wherever i
 is being asked about, and only that box's own plays are counted, on that box's clock. Two boxes
 that each declare a `zone` group keep separate histories, and so do two boxes on the project
 map: a news card read at the docks in one box isn't an encounter at the docks in another.
-A zone property is one value for every box that uses it; zone play history isn't. A name the asking box
-doesn't know reads as never played: `0` from a count, `9999` from a turns-since.
+A zone property is one value for every box that uses it, but zone play history isn't. A name
+the asking box doesn't know reads as never played: `0` from a count, `9999` from a turns-since.
 
 ## Hand templates
 
@@ -286,6 +286,6 @@ Every deal and peek emits a trace event listing each card the engine considered 
 reason it was kept or dropped: `dealt`, `capped` (ranked but outside the hand's slots),
 `cooldown`, `deck-gate`, `tags`, `condition`, `priority`, `claimed`,
 `claimed-elsewhere` (another playthrough holds the world's copies) and `taken` (a shared
-one-shot spent, by anyone, for everyone). The Board's **Not
-listed, and why** fold shows it. In your game, `subscribeTrace` streams it and a retained log
-keeps it, as [Dev tools](/play/dev-tools/) describes.
+one-shot spent, by anyone, for everyone). You can see it in the Board's **Not listed, and
+why** fold. In your game, `subscribeTrace` streams it and a retained log keeps it, as
+[Dev tools](/play/dev-tools/) describes.

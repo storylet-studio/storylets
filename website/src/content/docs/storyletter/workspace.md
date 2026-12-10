@@ -49,36 +49,36 @@ properties aren't here; they're a contract with the game and stay in
 </figure>
 
 A quality's stages are chips in ladder order. Click a stage's name to rename it, and every
-card, tag and condition naming that stage follows in the same edit, which one Undo takes back.
-Move a stage earlier or later and the row says how many gates compare against the ladder,
-since each of them now reads the new order.
+card, tag and condition naming that stage is updated in the same edit, which a single Undo
+reverses. Move a stage earlier or later and the row tells you how many gates compare against
+the ladder, since each of them now uses the new order.
 
-Each row also carries a quiet **uses** chip (the count of everything in the project that
+Each row also has a quiet **uses** chip (the count of everything in the project that
 reads or writes the property), and clicking it opens [Find](#find) on exactly that list.
 Check it before you rename a property.
 
 **Map** sits between Story and the boxes once the project has a map, with a count of its
 zones. It opens [the project map](/storyletter/maps/), the one map every box on it shares. A
-box on the map wears a small map mark in its own colour.
+box on the map has a small map mark in its own colour.
 
 A box expands to **Decks** and **Hands**. Its setup (the card template, hand templates,
 tags, and box properties) isn't in the tree. It lives as tabs on the box's own page.
 
 The **chevron** expands or collapses a row and never navigates, and clicking a **label**
 opens that document. Only chevron clicks are remembered. The path to whatever you have open
-expands while it's open, so the tree doesn't ratchet itself open over a week of work. The
+expands while it's open, so the tree doesn't gradually open itself up over a week of work. The
 open document's row is highlighted strongly, and each ancestor softly. When the open
 document has no row of its own (a card, a hand, a tag group), its nearest ancestor takes the
 strong highlight, so you can always see which deck you're in.
 
-Right-click a box or deck row for **Duplicate** and **Delete**. A delete doesn't ask first: a
-message names what went, and what went with it, and its **Undo** puts it all back. To reorder boxes, decks or
-hands, drag them on the project's page, the box's Decks page or its Hands page. Toggle the pane with
-**View ▸ Show Navigator** (`Cmd+1`).
+Right-click a box or deck row for **Duplicate** and **Delete**. A delete doesn't ask first.
+Instead, a message names what went, and anything that went with it, and its **Undo** puts it
+all back. To reorder boxes, decks or hands, drag them on the project's page, the box's Decks
+page or its Hands page. Toggle the pane with **View ▸ Show Navigator** (`Cmd+1`).
 
-Beside the toggle in the top bar sit a quiet **← →** pair, **Back** and **Forward**
-through the documents you've visited, each greyed when there's nowhere to go. They're
-what rescues you after a jump (a Find hit, Go to definition, a warning click), and
+Beside the toggle in the top bar is a quiet **← →** pair, **Back** and **Forward**
+through the documents you've visited, each greyed out when there's nowhere to go. They're
+what gets you back after a jump (a Find hit, Go to definition, a warning click), and
 they're on **View ▸ Back / Forward** (`Ctrl+Cmd+←` / `Ctrl+Cmd+→`; `Alt+←` / `Alt+→` on
 Windows and Linux). The arrows retrace your steps. The chevrons and **Up a Level** move up
 and down the structure.
@@ -89,14 +89,14 @@ The centre is where everything is edited. There's no inspector pane. A container
 document lists its children, and a card's document holds everything the card owns.
 
 Every page opens with two things above its tabs. The first is **the way back**: a button
-naming the level above (**‹ Decks** on a deck, **‹ Gareth's Debt** on a card), which `Esc`
-also takes. When you arrived from somewhere else, such as a map or a hand, a second button
+naming the level above (**‹ Decks** on a deck, **‹ Gareth's Debt** on a card), and `Esc`
+does the same. When you arrived from somewhere else, such as a map or a hand, a second button
 (**↩ Map**) takes you back there. **View ▸ Up a Level** (`Cmd+[`) goes up one level.
 Page-level controls, like the card/table/node switch and the card stepper, sit to the right.
 
 The second is **the identity heading**, which holds the item's type, its title, its gameId
-as a chip (worked out from the title until it's first published, and shown faded until then; after that it's pinned), and its purpose. An overflow menu beside
-the type holds **Delete**.
+as a chip (worked out from the title and shown faded until it's first published, after which
+it's pinned), and its purpose. An overflow menu beside the type holds **Delete**.
 
 ### Tabs
 
@@ -141,8 +141,8 @@ When something is wrong, a one-line bar appears along the bottom, with the count
 problem at a time, named the way you think of it ("Burner Rig › Continue", never a file
 path). The arrows step through, each step moving the view with it, and clicking the
 problem lands inside the thing itself. A problem about an outcome opens its card with
-that outcome expanded. Errors and warnings are told apart by colour, and a quick fix
-rides on the bar when one exists.
+that outcome expanded. Errors and warnings are told apart by colour, and when there's a
+quick fix, it appears on the bar.
 
 [Coverage](/production/coverage-testing/) is a bigger job than validation, so it runs on
 demand (**Review ▸ Coverage Test…**) instead of live.
@@ -162,7 +162,7 @@ replaces text across the whole project. That covers the titles and purposes of e
 deck, card, outcome, hand, hand template, and tag group, the project's name, and the text
 fields on cards. Type what to find and what to replace it with, and the list previews every
 match as before → after, with where it lives. **Replace all** rewrites them all at once,
-and the message it shows has **Undo**; the **Replace** button on a row does just that one.
+and the message it shows has **Undo**; the **Replace** button on a row rewrites just that one.
 It never touches conditions, changes, gameIds, or ids, and a replace is one step in
 **Undo**. If the card you're editing is one of the matches, it shows the new text as soon
 as the replace lands.
@@ -171,7 +171,7 @@ as the replace lands.
 property (`@gold`, `@story.act`, `@world.time_of_day`; a bare name matches it in any
 scope) and the list shows every place it's read (a card's condition, a deck's gate, a
 hand's condition, an outcome's condition) and every place it's written (an outcome's
-change), each row saying **reads** or **writes** and naming the outcome that writes. Pick
+change), each row saying **reads** or **writes** and naming the outcome that writes it. Pick
 a row to go there. The [Coverage](/production/coverage-testing/) window's "gated on `@x`"
 links open this tab on that property.
 
@@ -187,8 +187,8 @@ way.
 
 ## The menus
 
-Every key below is collected, along with the canvas and tool-window keys the menus can't
-show, on [Keyboard shortcuts](/storyletter/shortcuts/).
+[Keyboard shortcuts](/storyletter/shortcuts/) collects every key below, along with the
+canvas and tool-window keys the menus can't show.
 
 | Menu | Items |
 |---|---|
@@ -203,8 +203,8 @@ show, on [Keyboard shortcuts](/storyletter/shortcuts/).
 | Help | Open an Example ▸ (The Hamlet…, The Village…, Port Meridian…, The Hamlet (Patter Version)…), Storyletter Documentation, Storylet Studio Documentation Home, Check for Updates…, About Storyletter (Windows and Linux) |
 
 A few of these deserve a note. **Undo** and **Redo** reverse any edit to any kind of item,
-through the same version-control path a save takes, not just the text field you're in. Each
-names the step it takes, such as **Undo Rename deck**.
+not just the text field you're in, through the same version-control path a save takes. Each
+names the step it undoes or redoes, such as **Undo Rename deck**.
 **Connect to a Server…** asks for an address and a code.
 
 **Publish Playable HTML…** writes one self-contained `.html` file that plays the project
@@ -224,7 +224,7 @@ reached each card or hand in your last coverage run (see
 opens the Board, the same as `Cmd+P`.
 
 **Live Link** starts a loopback link to a running game. Saving pushes the fresh bundle
-into the game, and the game streams its run back for the Board to watch. A connect chip
+into the game, and the game streams its run back for the Board to show. A connect chip
 in the bottom-right corner shows the state (the menu item just toggles the same thing).
 See [Live Link](/play/live-link/).
 
@@ -252,10 +252,9 @@ See [Live Link](/play/live-link/).
   **Read-only to the story** on a scope makes every property in it one the story can read but
   not set. Renaming a scope carries the new name into every card and driver that uses it, so
   `@player.hp` becomes `@hero.hp`, in one step you can undo. `@world` is always there and
-  can't be renamed or removed. Where the game shares
-  its scopes (below), these are the game's: saving writes them to
-  `game-scopes/game.scopes.json` first, leaving every other scope in that file as it was, and
-  then copies them into the project.
+  can't be renamed or removed. Where the game shares its scopes (below), these scopes belong
+  to the game, so saving writes them to `game-scopes/game.scopes.json` first, leaving every
+  other scope in that file as it was, and then copies them into the project.
 - **Publish** holds the bundle path (by default a `storylet-dist/` folder beside the
   project, never inside it), whether metadata is `full` or `stripped`, **Include the maps**
   (whether the zone shapes and pictures ship with the bundle, for a game that draws its own
@@ -277,7 +276,7 @@ who declares each in the pill's tip), and the Board plays cards that name them.
 
 ### Play: how much of the app you see
 
-Most games are one player at a time, and most of the app should say so. **Play** is one
+Most games are one player at a time, and most of the app should show only what a single player needs. **Play** is one
 setting with two rungs, and the second shows everything the first shows.
 
 | Play | For | What it adds |
@@ -287,17 +286,17 @@ setting with two rungs, and the second shows everything the first shows.
 
 Hidden means absent, not greyed out. A solo project has no Shared checkbox to read past.
 Nothing about the compiled bundle changes (both rungs run on the same engine), so this is
-only about what you're shown. Nothing else is governed by it. A timed box and a hole
+only about what you're shown. It doesn't control anything else. A timed box and a hole
 filled from a property are engine features, and every project has them.
 
-A project can also arrive carrying a third rung, set for it by the server it came from. The
+A project can also arrive with a third rung, set by the server it came from. The
 editor honours that rung, shows it in the field, and lets you move down from it; it isn't
 one you can pick.
 
 **Moving down is refused while the project uses what the rung would hide**, and the dialog
 says what is in the way ("3 declarations are shared"). Take those out first, or leave Play
-where it is. A shard hand-edited above its rung is a validation warning naming the rung, so
-the file and the setting can't quietly disagree.
+where it is. If a shard is hand-edited to use more than its rung shows, validation warns and
+names the rung, so the file and the setting can't quietly disagree.
 
 Every property list in the app is the same control, and the editor for a value follows
 its type. Boolean and enum values are pickers rather than free text.
@@ -312,8 +311,8 @@ There are four palettes under **View ▸ Colour Theme**, plus **Follow System**.
 their green-tinted predecessors, kept for anyone who prefers them. Follow System switches
 between Chambray and Indigo with your OS. Every window and dialog follows the theme,
 including the Board, Find, and Coverage, and switching between same-lightness palettes
-never recolours your tags, decks, or canvas furniture. Those colours are your content's,
-not the theme's.
+never recolours your tags, decks, or canvas furniture. Those colours belong to your
+content, not the theme.
 
 ## Links
 

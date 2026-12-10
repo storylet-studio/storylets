@@ -15,7 +15,7 @@ fit together in different kinds of game, see Patter's
 **The Hamlet (Patter Version)** is the worked example (seventeen cards, seventeen scenes, one
 save): the Hamlet's cards, paired with a Patter project that holds a scene for each. It is playable
 in your browser and ships as source for JavaScript, Godot, Unity, and Unreal, all from the
-[download page](/download/#the-hamlet-patter-version-two-engines-in-one-game). The JavaScript zip also carries
+[download page](/download/#the-hamlet-patter-version-two-engines-in-one-game). The JavaScript zip also includes
 both projects, paired, so you can open them in Storyletter and Patterpad and follow the
 convention below from either side.
 
@@ -52,7 +52,7 @@ options. Reserve the `gameEvent` for a branch that cannot know its outcome until
 and note that it overrules whatever the option promised.
 
 If a scene reaches its end having said nothing, and its card declares more than one outcome, your
-host cannot know what happened. Throw. Do not guess, because the wrong outcome moves the world
+host can't know what happened. Throw an error. Don't guess, because the wrong outcome moves the world
 the wrong way, and the build catches this shape long before a player can.
 
 ## The loop
@@ -84,7 +84,7 @@ storyFlow.play(card.id, outcome ?? labelled ?? onlyOutcome, handId);
 storyFlow.dealMany();   // refresh every hand; a card still eligible keeps its place
 ```
 
-Keep that one flow for the whole run, and find it again with `getFlow` after a load. Do not
+Keep that one flow for the whole run, and find it again with `getFlow` after a load. Don't
 open a new flow per card. A fresh flow starts Patter's random sequence over and forgets its
 visit counts, so a scene that shuffles its lines would show the same one every time. A `goto`
 moves the cursor and resets nothing, and a flow whose last scene ended resumes at the new
@@ -95,9 +95,9 @@ before you do, because by the end of the branch it's gone.
 ### Or use the helper
 
 [`@storylet-studio/with-patter`](https://www.npmjs.com/package/@storylet-studio/with-patter) is this
-loop, packaged: the same code Storyletter's Board and the playable page run. It keeps one flow per
+loop as a package, the same code that Storyletter's Board and the playable page run. It keeps one flow per
 box, applies the last-word rule, and greys an option when either gate is shut. You still deal,
-draw and play; it tells you what to draw.
+draw, and play, and it tells you what to draw.
 
 ```ts
 import { Performer } from "@storylet-studio/with-patter";
@@ -153,19 +153,19 @@ a Patter line can read and write `@story.act`, and a card can gate on `@patter.v
 `@patter.gold` in an outcome. On its own, each compiler lets the other engine's token through without
 checking its names, because that engine owns them; a name that doesn't exist fails when the
 card is first evaluated. [Sharing scopes](#sharing-scopes-between-the-editors) lets each editor
-check them instead. Only the other engine's shared values are visible this way: Patter's
+check them instead. Only the other engine's shared values are visible this way, because Patter's
 per-flow globals and scene properties belong to its flows, not to the game. Content that names
-the other engine runs only where that engine is on the same registry: without it, opening a flow
+the other engine runs only where that engine is on the same registry. Without it, opening a flow
 or loading a save is refused, naming the token, before anything changes. A tool that runs one
 engine alone, such as a preview or a coverage run, refuses that content for the same reason,
-unless the game shares its scopes, when it stands the other engine in.
+unless the game shares its scopes, in which case the tool stands in for the other engine.
 
 Declare the same host scopes in both projects, with the same names and types, or share your
 scopes and declare them once. If your game keeps one in its own state instead, register it as a
 foreign scope with your resolver (`registry.defineForeign("world", resolver, worldDeclarations)`),
-and neither the registry nor either engine saves it. With a registry of your game's, neither
-engine backs a host scope by itself: each one is yours to register. Running one engine alone,
-you bind them through its `hostScopes` option instead, one map of token to resolver, the same
+and neither the registry nor either engine saves it. When your game supplies the registry,
+neither engine backs a host scope by itself, so each one is yours to register. When you run one
+engine alone, you bind them through its `hostScopes` option instead, one map of token to resolver, the same
 option in both engines.
 
 There are two ways to make a value read-only, and they mean different things. `writable: false`
@@ -174,7 +174,7 @@ and both engines refuse one at run time. A resolver of your own can keep a read-
 policy, and refuse a story's write to a name on it with an error naming it. Your own writes always
 land.
 
-A token is taken once. Building a second engine that wants a token the first holds fails at once,
+Each token can be held only once. Building a second engine that wants a token the first holds fails at once,
 naming the engine that holds it.
 
 Patter's side of the same points is on its
@@ -198,7 +198,7 @@ my-game/
 ```
 
 Make it with **File ▸ Share Scopes with Other Tools…** in either editor. That's the only way it
-appears: no tool creates the folder by itself. Commit it beside the projects, so a pull brings
+appears, because no tool creates the folder by itself. Commit it beside the projects, so a pull brings
 each tool's file and its project together.
 
 Each tool finds the folder by looking in its project folder and then each folder above,
@@ -221,10 +221,10 @@ ever differ (someone edited one by hand), `validate` warns and the shared file w
 `game.scopes.json` that a project doesn't declare is checked like another tool's: a warning,
 never an error, and never in that project's bundle.
 
-**Checking is warnings.** With `patter.scopes.json` in the folder, `@patter.vists` is a
+**Checks only warn.** With `patter.scopes.json` in the folder, `@patter.vists` is a
 warning naming the file that should declare it, and so are a type mismatch
-(`@patter.visits == "lots"`) and an outcome writing a property Patter marks read-only. Never
-errors, because the other project may be a save behind on someone's branch. A token nobody's
+(`@patter.visits == "lots"`) and an outcome writing a property Patter marks read-only. They're
+never errors, because the other project may be a save behind on someone's branch. A token nobody's
 file declares is still accepted and unchecked, as before. The game's own scopes work the same
 way: once `game.scopes.json` declares `@player`, a card can read `@player.hp`, and the bundle
 lists `player` among the scopes it needs someone else to provide.
@@ -232,19 +232,19 @@ lists `player` among the scopes it needs someone else to provide.
 **The editors offer them.** The condition and outcome editors list the other tools'
 properties in the picker, with each one's purpose and owner in the pill's tip.
 
-**Previews stand the other engine in.** The Board, and `peek`, `deal` and `coverage`, build
+**Previews stand in for the other engine.** The Board, and `peek`, `deal` and `coverage`, build
 their engine on a registry holding every scope in the folder except `@story`, each property at
 its declared default, so a card gated on `@patter.visits` plays in Storyletter alone. This is
-for previews only. Bundles never carry another tool's declarations, and your game still
+for previews only. Bundles never include another tool's declarations, and your game still
 refuses such content when no engine registered the scope.
 
-**Packs carry a copy.** A [`.storyletpack`](/format/overview/#the-send-envelope-storyletpack)
-holds one project folder, and `game-scopes/` sits outside it, so a pack also carries a
+**Packs include a copy.** A [`.storyletpack`](/format/overview/#the-send-envelope-storyletpack)
+holds one project folder, and `game-scopes/` sits outside it, so a pack also includes a
 read-only copy of the folder's files. Unpacking puts the copy in `game-scopes/` inside the
 project, where the tools look first, so the person you send it to gets the checks, the picker,
 and the Board's stand-ins too. Merging their pack back never writes their copy over your
 folder. If they changed the World properties, though, the merge writes the merged list to your
-`game.scopes.json` and says so, since your next save would otherwise copy the old list back
+`game.scopes.json` and tells you, since your next save would otherwise copy the old list back
 into the project.
 
 ## Saving
@@ -264,11 +264,11 @@ const save = {
 ```
 
 On load, build the registry and both engines as before, then load the registry and each engine
-from its part, in either order: a value for a flow that hasn't reopened yet waits in the registry
-until it does. Then pick the flows back up with `getFlow` rather than opening them again, so a
+from its part, in either order, because a value for a flow that hasn't reopened yet waits in the
+registry until it does. Then pick the flows back up with `getFlow` rather than opening them again, so a
 conversation paused at a choice is still paused with its options ready. Patter restores the
-flow's position; the lines already spoken are yours to have kept, which is what `performing` is
-for.
+flow's position, but keeping the lines already spoken is up to you, which is what `performing`
+is for.
 
 The save is the same on every host, so a game saved in the browser loads in the Godot, Unity,
 or Unreal version, mid-conversation.
@@ -303,7 +303,7 @@ that part in your build. See [Working with Patter](/storyletter/patter/).
 
 The same game four times, each a project you open and read.
 
-The JavaScript version is `packages/hamlet-client`, plain JavaScript with no build step: a
+The JavaScript version is `packages/hamlet-client`, plain JavaScript with no build step. It's a
 page, script tags for the two runtimes' browser files and the `with-patter` drop-in, and two
 plain scripts. Read `src/world.js` (the shared world), then `src/main.js` (the game, handing
 each card to the `Performer`).
@@ -322,8 +322,8 @@ containers equal.
 
 Each ships with Patter's plugin from its pinned release, so the zip runs as downloaded. All
 four read the same two published bundles, `storylet-dist/the-hamlet-patter.storyletsc` from
-Storyletter and `patter-dist/the_hamlet.patterc` from Patterpad, each editor's default place
-beside its project, and committed. A game reads published bundles, and so does the demo.
+Storyletter and `patter-dist/the_hamlet.patterc` from Patterpad. Each sits where its editor
+puts it by default, beside its project, and both are committed. A game reads published bundles, and so does the demo.
 
 ## Next
 

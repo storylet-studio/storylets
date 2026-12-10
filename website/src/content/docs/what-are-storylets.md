@@ -180,7 +180,7 @@ Open, reactive, ever-growing stories that still hang together. That is the appea
 
 ## Where to next
 
-- [Core concepts](/concepts/): how Storylet Studio puts this to work, with the vocabulary the
+- [Core concepts](/concepts/): how Storylet Studio puts this to work, with the vocabulary
   the rest of the documentation uses.
 - [Getting started](/getting-started/): install it and open a worked example.
 - [The Village](/village/): a complete storylet project, playable in your browser.

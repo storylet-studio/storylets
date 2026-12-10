@@ -36,8 +36,8 @@ Patterpad, and press Play.
 ## Pairing the projects
 
 Open **Project Settings ▸ General**, and under **Patter project** choose the `.patter` folder
-(or type its path). It's saved in the project as a path relative to it, so everyone who checks
-out the game gets the same pairing, and so does your build.
+(or type its path). Storyletter saves it in the project as a relative path, so everyone who
+checks out the game gets the same pairing, and so does your build.
 
 Nothing about the pairing goes into the bundle your game loads.
 
@@ -67,8 +67,8 @@ away.
 
 Some boxes have dialogue and some don't. On a box's **Dealing** tab, tick **Performed by Patter**
 for each box whose cards play Patter scenes (the option appears once the projects are paired).
-Then the check covers only those boxes, and a card in one with no scene of its name is an error,
-since the game will try to play a scene that isn't there. With no box ticked, every card that
+Then the check covers only those boxes, and a card in one of them with no scene of the same
+name is an error, since the game will try to play a scene that isn't there. With no box ticked, every card that
 happens to have a scene is checked, and none is required to have one.
 
 When a card in a box Patter performs has no scene, the problem comes with a fix: **Create the

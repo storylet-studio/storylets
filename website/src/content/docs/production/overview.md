@@ -12,8 +12,8 @@ good at hiding the difference. Content is gated on state, so a condition nobody 
 makes a card that exists, validates, compiles, and never appears.
 
 If you're designing rather than checking, head to [Storyletter](/storyletter/overview/). The
-[Board](/storyletter/board/) is the everyday version of this page. Play the project and watch
-what it deals.
+[Board](/storyletter/board/) is the everyday version of this page, where you play the project
+and watch what it deals.
 
 ## What you can find out
 
@@ -30,6 +30,6 @@ what it deals.
 ## Where the rest lives
 
 Two things a producer usually wants are documented on the surface they happen on. Comments
-and the review walk, leaving feedback on any item and stepping through it, are part of the
-editor and live on [Reviewing](/storyletter/reviewing/). Gating a build on coverage in CI is
+and the review walk (leaving feedback on any item and stepping through it) are part of the
+editor, so they're on [Reviewing](/storyletter/reviewing/). Gating a build on coverage in CI is
 the last section of [Coverage testing](/production/coverage-testing/#gating-a-build-on-it).

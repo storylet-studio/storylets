@@ -50,9 +50,9 @@ An outcome can have its own **condition**, and whether it's available is checked
 you ask, not when the card was dealt.
 
 A box can also give its outcomes **custom game fields**, declared beside the card's and filled
-the same way. The one line your game shows after the press, say, can ride on the outcome
-without spending a card on it. The engine hands them to your game with the outcome and never
-reads them.
+the same way. So if your game shows a line of text once the player picks an outcome, that line
+can live on the outcome itself instead of needing a card of its own. The engine passes these
+fields to your game along with the outcome and never reads them itself.
 
 ## Hands, hand templates, and the Board
 
@@ -60,9 +60,9 @@ A **hand** is a named spot on the board that your game deals to. "The inn", "enc
 the forest", "Gareth's topics", and "what's next" are all hands. A hand says which tags it wants and how many cards it holds. For
 example, `zone = forest` might mean "deal encounters in the forest to this hand", and a limit
 of five means at most five things can be available in the forest at the same time. A **hand
-template** is a kind of hand you define once and reuse, choosing the tags per hand. Its title
-is the kind in your own words, such as "Places in the village" or "People you can talk to",
-and Storyletter shows it under each hand's name. Your game
+template** is a kind of hand you define once and reuse, choosing the tags per hand. You give
+the template a title that describes that kind of hand in your own words, such as "Places in
+the village" or "People you can talk to", and Storyletter shows it under each hand's name. Your game
 asks the engine what's in a specific hand.
 
 The **board** is everything currently dealt, across every hand. Hands change only when your
@@ -78,8 +78,8 @@ quietly never comes up. A card that leaves a group blank matches any value of it
 Every box also has a built-in group, named `place` in its files, whose tags are the box's own
 hands, so a card tagged `place: the-inn` comes up only at that hand. That is the direct answer
 to "where does this card come up?". Tagging it with a zone instead says "anywhere in there".
-In Storyletter you never pick from it by name: a card's Dealing tab says **Comes up at** the
-hand.
+In Storyletter you never pick from this group by name. Instead, you choose the hand under
+**Comes up at** on the card's Dealing tab.
 
 ## The project map
 
@@ -161,9 +161,9 @@ that order, and the order is the meaning.
 
 Its value is always exactly one stage. Gates can ask about position (`@deck.treasure >=
 "found_map"` means at that stage or past it, `@deck.treasure == "no_idea"` means not started),
-and an outcome moves it with `advance(@deck.treasure)`, one rung at a time. That is what makes
-inserting a new stage safe later. The outcomes never name their destination, so play routes
-through whatever the ladder now says is next.
+and an outcome moves it with `advance(@deck.treasure)`, one rung at a time. Because outcomes
+never name the stage they're heading for, you can safely insert a new stage later, and play
+moves on to whatever the ladder now says comes next.
 
 A project usually wants many small qualities, not one big one. Anything that isn't genuinely
 a sequence should stay a flag. The **Hamlet** example shows the pair side by side. **Gareth's
@@ -194,5 +194,5 @@ At runtime there are two objects. The **engine** holds the bundle, `@world`, and
 every playthrough shares. A **flow** is one playthrough across it, opened by name, and every
 deal, peek, and play happens on a flow. A single-player game opens one and forgets about it.
 An experience with many participants opens one flow each, all over the same shared world, and
-a property's declaration says
+when you declare a property you decide
 [which side of that line it falls on](/play/world-state/#shared-or-per-flow).

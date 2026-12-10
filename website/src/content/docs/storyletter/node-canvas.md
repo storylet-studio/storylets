@@ -5,9 +5,9 @@ sidebar:
   label: The node canvas
 ---
 
-A deck has three views on the switch at the top right of its page, Card view, Table
-view and Node view. Node view is a deck's default view, and it answers the question the other two can't.
-What does this card do to the others?
+The switch at the top right of a deck's page has three views, Card view, Table view and
+Node view. Node view is the default, and it answers the question the other two can't, which is
+what this card does to the others.
 
 It's an ordinary view, not a mode. The same deck, the same cards, the same clicks. One
 click selects a card, two clicks open it.
@@ -31,7 +31,7 @@ when one card's outcome moves state that another card's condition reads:
 
 **Key**, in the strip, shows these with their colours. Hover an arrow to see why it's there.
 
-The last kind finds a whole class of mistake: a group of cards all gated on a property
+The last kind catches a whole class of mistake. A group of cards all gated on a property
 nothing ever writes is content that can never appear, and the grey dashed arrows make
 it visible.
 
@@ -39,18 +39,18 @@ You never draw an arrow yourself. Change a condition and the arrows change with 
 
 ## Arranging
 
-Drag a card and it stays where you put it. Nothing moves your arrangement on its own: not
-a save, not an undo, not switching to Cards and back. **Arrange all by links** lays
+Drag a card and it stays where you put it. Nothing moves your arrangement on its own, not
+a save, not an undo, and not switching to Cards and back. **Arrange all by links** lays
 the cards out by their dependencies. With two or more cards selected, it arranges just those, and the button reads
 **Arrange by links**.
-The story's flow reads left to right, following the enabling links first; cards nothing
-links to wrap into rows below it. Cards that enable each other in a loop share a column
-and the strip says so.
+The story then reads left to right, following the enabling links first, and cards that
+nothing links to wrap into rows below. Cards that enable each other in a loop share a column,
+and the strip tells you so.
 
 Positions live in `view.storyletview`, the
 [arrangement shard](/format/shards/#the-two-arrangement-shards), which holds card
 positions and never content. Delete it and you lose a layout, never a card. Where hands
-stand on the project map isn't in there; that has
+are placed on the project map isn't stored there, because that has
 [files of its own](/storyletter/maps/#where-the-map-is-stored).
 
 Where you were looking is remembered per deck and restored when you come back.

@@ -5,8 +5,9 @@ sidebar:
   label: The Board
 ---
 
-Play ▸ Play on the Board (`Cmd+P`), or the ▶ Play button in the top bar, opens the Board, a
-separate window running the real runtime over your project, compiled in memory.
+Choose Play ▸ Play on the Board (`Cmd+P`), or press the ▶ Play button in the top bar, and the
+Board opens. It's a separate window running the real runtime over your project, which it
+compiles in memory.
 
 This isn't a preview. It's the same engine your game ships with, so if a card is dealt
 here it's dealt in your build.
@@ -21,38 +22,38 @@ behind the rail's **State** tab, so the default view is the game.
 
 ## The main view
 
-**The hands.** Every declared hand is a labelled group, tagged with its chosen tags as
-colour chips, holding its dealt cards as buttons. An empty hand says "nothing here right
+**The hands.** Every declared hand is a labelled group, with its chosen tags shown as
+colour chips and its dealt cards as buttons. An empty hand says "nothing here right
 now", and a board with no hands at all tells you to add one in the editor.
 
-**The filter bar.** Under **Showing**, one picker per tag group ("area: all", "area:
+**The filter bar.** Under **Showing** there's one picker per tag group ("area: all", "area:
 forest"), so you can say "show me every hand in the forest" and the rest of the board
 gets out of the way.
 
 **The clocks.** Each box keeps its own clock, and in a multi-box project the header
 shows them all, each with a **+1** to advance that one box alone. **Next turn**
-advances every clock together and the hands refresh. Plays advance only the played
-card's box. A single-box project shows the one number that is then the whole truth.
-Clocks only run forward.
+advances every clock together and the hands refresh. Playing a card advances only that
+card's box. A single-box project shows one number, and that's the whole story. Clocks only
+run forward.
 
-**The box navigator.** Down the left, every box in the project (whatever the main
+**The box navigator.** Down the left is every box in the project (whatever the main
 area shows), with a count of the cards its hands hold and, after each action, a quiet
 badge counting what changed there. Visiting a box and moving on clears its badge.
-**Everything** at the top shows the whole board as one list. Picking a box scopes the
-view to it, and the Board reopens on the box you were watching, remembered per project.
-This is how you notice a box you weren't watching react: play a contract in one box
-and another box's badge lights.
+**Everything** at the top shows the whole board as one list. Pick a box and the view
+narrows to it, and the Board remembers, per project, which box you were watching and reopens
+on it. This is how you spot a reaction in a box you weren't watching. Play a contract in one
+box and another box's badge lights up.
 
-**List and Map.** In a project with a [map](/storyletter/maps/), a box on the map
-offers itself as a **List** of hands or as the **Map**, seen from above, and the
-project opens on the map. Your choice is remembered per project, so preferring the list
-in one project doesn't decide another's first impression. Pick a hand's pin and its
+**List and Map.** In a project with a [map](/storyletter/maps/), you can see a box on the
+map either as a **List** of hands or as the **Map**, seen from above, and the project opens
+on the map. Your choice is remembered per project, so preferring the list in one project
+doesn't change how another one opens. Pick a hand's pin and its
 cards pop up over the bottom of the map, where you're already looking.
 
 **Every box on one map.** When more than one box is on the map, **Everything** draws it
 once with every box's hands on it, each pin in its box's colour, and the project opens
-there. Play a contract loud and the news screens ring on the same picture, which is the
-whole cross-box story in one glance. Pick a box in the navigator to see only its hands.
+there. Play a contract loud and the news screens' pins ring on the same picture, so the
+whole cross-box story is there in one view. Pick a box in the navigator to see only its hands.
 
 **Playing a card.** Click a card and it opens: its title, its purpose, and its outcomes,
 one full-width button per option. The open card floats over the bottom of the view
@@ -70,9 +71,9 @@ window).
 
 ## The journal
 
-The rail's **Journal** tab is the story of the session so far, newest last. One line per
-event, and in a multi-box project each line is stamped with its box's own clock, so two
-lines a stamp apart never read as time travel:
+The rail's **Journal** tab is the story of the session so far, newest last, with one line
+per event. In a multi-box project each line is stamped with its own box's clock, so two
+lines with different stamps never read as time travel:
 
 ```
 the-inn 0   dealt    "Arrive at the Village Gate" -> the-inn
@@ -82,21 +83,21 @@ village 2   left     "Market Bustle" (cooldown)
 T2          turn     every box -> 2
 ```
 
-A play carries its own story. Its writes sit indented beneath it, and under those the
-**and so** lines name its consequences, every card that dealt or left somewhere
-*because* of what the play wrote (its condition reads the changed state), plus a card
+Each play tells its own story. What it wrote sits indented beneath it, and under that the
+**and so** lines name its consequences, which are every card that was dealt or left somewhere
+*because* of what the play wrote (its condition reads the changed state), plus any card
 that took the slot the played card freed. In a project with several boxes this is where
-the cross-box story shows itself: play a contract's outcome and read the headlines it
+you see the cross-box story. Play a contract's outcome and you can read the headlines it
 caused appearing on the screens, three sections away. The hands that changed also pulse
 briefly, the map marks their pins with a pulsing ring, and each box's header carries a
-quiet "changed" count until the next action. A full every-box turn collapses to one
-line, and advancing one box alone keeps its own.
+quiet "changed" count until the next action. A turn for every box collapses to one
+line, while advancing a single box gets a line of its own.
 
-Editing state from the State tab is on the record too. It journals as **meddled**, so
-the journal shows that you, not the game, wrote it.
+Editing state from the State tab goes on the record too. It appears in the journal as
+**meddled**, so you can see that you wrote it, not the game.
 
-Filter chips at the top hide kinds of event: `dealt`, `played`, `wrote` (meddled rides
-with it), `left`, `turns`, and a warning chip that carries a count when there is
+Filter chips at the top hide kinds of event: `dealt`, `played`, `wrote` (which includes
+meddled), `left`, `turns`, and a warning chip that shows a count when there's
 anything to count. **Copy** takes exactly what you can see, filters included, so you can
 paste a session into a bug report.
 
@@ -123,9 +124,10 @@ the Board as you play. See [Playing scenes on the Board](/storyletter/patter/#pl
 Where the Board isn't playing Patter's scenes itself, it runs the Storylet Engine on its own, so a card that reads `@patter.visits` or
 changes `@patter.gold` needs Patter's values from somewhere. Where the game
 [shares its scopes](/play/with-patter/#sharing-scopes-between-the-editors), the Board stands
-Patter in: every property its file declares starts at its declared default, and the State tab
-lists them beside your own, so you can set `visits` to see what a card gated on it does. A game's own scopes (`@player`) are stood in the same
-way. A save made then carries those values too, in the file beside the engine's own part.
+in for Patter. Every property Patter's file declares starts at its declared default, and the
+State tab lists them beside your own, so you can set `visits` and see what a card gated on it
+does. The Board stands in for a game's own scopes (`@player`) the same way. A save you make
+then includes those values too, in the file beside the engine's own part.
 
 Without the folder, or where no file in it declares the scope, the Board can't play the
 project. It says so where the table would be, naming the scope and the file that would
@@ -153,21 +155,20 @@ Board can show **its** run instead of its own. A banner offers it: "A game is co
 Watch it?" Click **Watch it**, or use the **Live** / **Local** switch in the session strip.
 
 In **Live** mode the Board is a mirror. The hands, the cards on them, the journal, and
-**Why not?** all come from the game, live, and the clocks read the game's own.
+**Why not?** all come from the game, live, and the clocks show the game's own.
 It's observe-only, so the game stays in control. The seed, Next turn, playing a card, the
 State tab, Save state, Restore and Restart all step aside, and so do the box navigator and
-the List/Map switch: Live mode shows the game's run as a list. **Why not?** follows the
-game's latest deals: select a hand, as locally.
+the List/Map switch, because Live mode shows the game's run as a list. **Why not?** follows
+the game's latest deals, and you select a hand just as you would locally.
 
 **If the game is running several playthroughs at once**, a picker appears beside the switch
-naming each one, and the Board follows whichever you choose. The Board shows one
-playthrough at a time. Switching is
-instant, because the editor keeps each playthrough's last table as it arrives rather than
-waiting for that participant to move. An ordinary single-player game never sees the picker.
+listing each one, and the Board follows whichever you choose, one playthrough at a time.
+Switching is instant, because the editor keeps each playthrough's latest table as it arrives
+rather than waiting for that participant to move. An ordinary single-player game never sees the picker.
 
 The rest keeps working. The filter bar still narrows the board, the journal still copies,
 and **Follow in the editor** still opens each card the game deals or plays, without taking
-focus from the game. The game deals a card, and the card opens in your editor.
+focus from the game.
 
 Switch back to **Local**, or disconnect the game, and your own session comes back exactly
 as you left it.
@@ -175,8 +176,8 @@ as you left it.
 ## The State tab
 
 Beside the Journal on the rail, in List and Map alike, the **State** tab holds the raw
-state, which is every declared property with its current value,
-editable in place. Changing a value simulates your game writing it. The hands re-deal
+state, which is every declared property with its current value, and you can edit any of
+them in place. Changing a value simulates your game writing it. The hands re-deal
 straight away, the changed ones pulse, and the edit joins the journal as a **meddled** line,
 so you can ask "what would happen at night?" without writing a line of game code, and the
 journal records that you made the change.
@@ -185,7 +186,7 @@ journal records that you made the change.
 
 The third tab answers "why isn't my card showing up here?" for one hand. Select the hand
 first: click its name, click its pin on the map, or open one of its cards. The selected hand
-is outlined. With nothing selected, the tab says so.
+is outlined. With nothing selected, the tab says nothing is selected.
 
 It reads that hand's latest deal, and says when it was and how many cards came up. Under
 **Could have come up here** is every card whose tags fit the hand but which still didn't

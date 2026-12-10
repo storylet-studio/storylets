@@ -9,7 +9,7 @@ sidebar:
 
 ## Install
 
-Download the JavaScript zip from the [download page](/download/). It carries three things:
+Download the JavaScript zip from the [download page](/download/). It includes three things:
 
 - **`@storylet-studio/runtime`** is the interpreter. It's pure, so it embeds anywhere,
   whether a browser, a server, or a test harness.
@@ -29,7 +29,7 @@ Download the JavaScript zip from the [download page](/download/). It carries thr
 
 Each package folder has a `dist/` with `index.js` (ESM), `index.cjs` and `index.d.ts`. Copy
 the folders into your project and import from them with your bundler, or with a plain path
-import. The zip's builds carry everything they need inside them, so nothing else has to be
+import. The zip's builds have everything they need built in, so nothing else has to be
 installed. Both are also on npm (`@storylet-studio/runtime`, `@storylet-studio/play-helpers`),
 and the drop-in is on a CDN, straight from the npm package:
 
@@ -43,7 +43,7 @@ import { Engine } from "@storylet-studio/runtime";
 
 ### npm or the zip
 
-The two are built differently, for the one thing that differs between them: the registry, the
+The two are built differently in one respect, which is how they handle the registry, the
 store every engine in your game keeps its properties in (see
 [Running it with Patter](/play/with-patter/)).
 
@@ -51,8 +51,8 @@ store every engine in your game keeps its properties in (see
   and every engine in it, Patter's included, share the one copy in your install. npm installs it
   for you; with a package manager that doesn't install peer dependencies, add it yourself
   (`npm install @wildwinter/scoperegistry`). If two packages ever need versions that can't be one
-  copy, the install stops and says so.
-- **From the zip**, and in the drop-in, each build carries its own registry inside it, because
+  copy, the install stops and says why.
+- **From the zip**, and in the drop-in, each build has its own registry built in, because
   there is no install to share one from. A game with only this engine won't notice. A game that
   also runs Patter from its zip or its drop-in has one registry per engine, so for two engines
   sharing one store, install both from npm.
@@ -100,16 +100,16 @@ const engine = new Engine(bundle, {
 ```
 
 Leave a scope out and the engine backs it itself, from its declared defaults
-([Your game's state](/play/world-state/#binding-it)). `onError` hears every problem the engine
-played through: a condition it couldn't evaluate, and how it was set up (`kind: "setup"`), such
-as a token the bundle doesn't declare or an option it doesn't take, reported as the
-constructor ends. Without one, each goes to `console.warn`.
+([Your game's state](/play/world-state/#binding-it)). `onError` hears about every problem the engine
+played through, both a condition it couldn't evaluate and a problem with how it was set up
+(`kind: "setup"`), such as a token the bundle doesn't declare or an option it doesn't take,
+which is reported as the constructor ends. Without one, each goes to `console.warn`.
 
-`onRefit` hears what a refitting load put back. A game that loads its own registry with
-`registry.load(saved, { refit: true })` has a saved value that no longer fits its declaration (an
-enum value, a stage or a flag deleted since the save) go back to its default, and the engine
-passes on its share as `{ scope, name, value }`, with what the save held, as it claims them: as
-it's built, as a flow opens, and after `loadGame`. Without one, each goes to `console.warn`.
+`onRefit` hears what a refitting load put back. When a game loads its own registry with
+`registry.load(saved, { refit: true })`, any saved value that no longer fits its declaration
+(an enum value, a stage or a flag deleted since the save) goes back to its default. The engine
+passes on its own share as `{ scope, name, value }`, with what the save held, at the moment it
+claims them, which is as it's built, as a flow opens, and after `loadGame`. Without one, each goes to `console.warn`.
 
 ## Deal, peek, outcomes, play
 
@@ -193,9 +193,9 @@ const again = engine.getFlow("main"); // loadGame rebuilds every flow: re-take y
 ### Look before you load
 
 A load is forgiving. A card your edit deleted drops off the board, a property you added takes
-its default, and a save from an older build goes in without a word. `previewLoad` says what
-that would cost before you spend it, and changes nothing; `loadGame` returns the same report
-once it has.
+its default, and a save from an older build goes in without a word. `previewLoad` tells you
+what a load would lose before you commit to it, and changes nothing. `loadGame` returns the
+same report after loading.
 
 ```js
 const report = engine.previewLoad(envelope);
@@ -251,7 +251,7 @@ flow = engine.getFlow("main");                         // and RE-TAKE your handl
 Passing `world` puts the saved world into your container before the engine loads, because the load
 checks every card it puts back in a hand against the world as it will be, and drops one whose
 condition no longer holds. A refused load leaves the container as it was. If you keep @world
-yourself, apply the returned values before loading instead: `deserializeState` returns them.
+yourself, `deserializeState` returns the values instead, and you apply them before loading.
 
 Two things about that last line. The `flow` you held before the load is now inert, so
 you must take a fresh one. And take it with `getFlow`, **not `openFlow`**, because `openFlow`
@@ -284,8 +284,8 @@ flow and never rides a save. The durable play history is in the save's `playLog`
 
 When you run several flows, **`engine.log()` is the run's log**, every flow's events in one
 order, each entry carrying the `flow` it happened in. You want it because a flow's own log
-can't show a story action in *another* flow moving shared state. That participant's value
-changes, with nothing in their log to explain it. `engine.subscribeTrace((flowId,
+can't show a story action in *another* flow changing shared state, so that participant's value
+changes with nothing in their log to explain it. `engine.subscribeTrace((flowId,
 event) => ...)` is the same stream live, and `engine.clearLog()` drops the retained one.
 
 ## Dev tools
@@ -312,18 +312,18 @@ deals. [Live Link](/play/live-link/) has the wiring and the protocol.
 
 **`STORYLET_ENGINE_VERSION`** is the runtime's version, as in its package (`"1.0.0"`). A game, a tool or an
 extension that ships apart from the engine checks it at start-up with
-**`versionInRange(STORYLET_ENGINE_VERSION, "1.0.0", "2.0.0")`**: at least the first version and below the second,
-by semantic-version order. Every runtime has the same pair, and Patterplay has its own.
+**`versionInRange(STORYLET_ENGINE_VERSION, "1.0.0", "2.0.0")`**, which passes for at least the first version and
+below the second, by semantic-version order. Every runtime has the same pair, and Patterplay has its own.
 
 ## The Board demo
 
-The repository carries the JavaScript Board demo, in `packages/play-helpers/demo`: the whole
+The repository has the JavaScript Board demo, in `packages/play-helpers/demo`. It's the whole
 play loop as one clickable page, with every hand a labelled group of card buttons, outcomes
 revealed beneath the open card, a transcript, and both examiners mounted beside the board. Its
 README has the two commands that build and serve it. It isn't in the zip or the npm package.
 
 The Unity, Unreal, and Godot runtimes have the same Board demo, with the same content, the
-same control labels, the same transcript, and one idiom each.
+same control labels, and the same transcript, each in its own engine's idiom.
 
 **The Hamlet on the web** is the second demo, the same project with [Patter](https://patterkit.dev)
 performing each card's dialogue, two engines in one game. It ships as a project zip on the

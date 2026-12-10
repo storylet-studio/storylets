@@ -15,7 +15,7 @@ Plastic, or SVN is checked out before it's written, and a new file is added.
 ## Choosing a system
 
 Pick the system when you **create the project**, or change it later in **Project Settings ▸
-Version control**. Storylet Studio supports the four common in games:
+Version control**. Storylet Studio supports the four that games most commonly use:
 
 - **Git** and **SVN** are merge-based: everyone edits, and changes merge together.
 - **Perforce** and **Plastic SCM** are lock-based: a file is checked out, often locked to one
@@ -27,10 +27,10 @@ Storyletter talks to these through their **own command-line tools** (`git`, `p4`
 Plastic, `svn`), so the tool for your system needs to be installed and on your PATH, the same one
 you'd run in a terminal.
 
-Once a project names its system, Storyletter talks to that system and no other. A project made
-before the setting existed says "Not set" there, and Storyletter works the system out from the
-folders above it, as it always did. Choose one to stop it guessing: a project kept out of version
-control inside a bigger git checkout would otherwise be added to that checkout.
+Once you've chosen a system for a project, Storyletter talks to that system and no other. For a
+project made before the setting existed, it says "Not set", and Storyletter works the system out
+from the folders above it, as it always did. Choose one to stop it guessing. Otherwise a project
+kept out of version control inside a bigger git checkout would be added to that checkout.
 
 Switching systems writes the new system's setup files (its ignore file and `vcs-setup.md`) and
 removes the old system's, in one step you can undo. From the command line, `storyletengine init
@@ -88,15 +88,15 @@ An `unresolved` entry and a leftover `.storyletconflict` are both **`validate` e
 an unresolved merge can't reach CI, can't export, and can't ship. In Storyletter, **File ▸
 Resolve Clashes…** (or **Resolve…** on the bar the project shows) goes through them one at a
 time: keep your side, take theirs, or edit it and mark it resolved, each as a step you can
-undo, and the `.storyletconflict` file goes with a shard's last clash. See [Resolving
+undo, and the `.storyletconflict` file goes once you've settled the shard's last clash. See [Resolving
 clashes](/storyletter/overview/#resolving-clashes). By hand, set the value you want, remove
 its entry from `unresolved`, then delete the file.
 
 ## Registering the driver on git
 
 A project set up for git gets the `.gitattributes` entries. The `git config` lines are per
-clone, so they can't be tracked in the repository. Your project's `vcs-setup.md` holds
-them:
+clone, so they can't be tracked in the repository. You'll find them in your project's
+`vcs-setup.md` instead:
 
 ```sh
 git config merge.storylets.name "Storylet Studio structured merge"

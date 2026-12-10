@@ -79,8 +79,9 @@ someone, or something, has to pick. If that's what you have, it fits.
 
 Storyletter ships this list made concrete as **Port Meridian**, a mini action-game demo
 where contracts, street encounters, found items, a codex, and city news screens are five
-boxes of one project, driven by one shared spine of story state. The game it assumes
-carries all the actual gameplay; the storylets only ever answer "what belongs here, now?"
+boxes of one project, driven by one shared spine of story state. The demo leaves all the
+actual gameplay to the game around it, and the storylets only ever answer "what belongs here,
+now?"
 
 ## What you get
 
