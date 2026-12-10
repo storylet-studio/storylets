@@ -58,13 +58,13 @@ into that form, and `format --check` makes it a CI gate.
 in, because a deck is a pool and ranking happens when you deal. Every list you can arrange
 (cards, hands, outcomes, hand templates, tag groups and their tags) is stored sorted by id,
 so two people adding one at the same time land at different places in the file instead of
-both at the end, and that conflict never arises. The order you arranged rides alongside in
+both at the end, and that conflict never arises. The order you arranged is kept alongside in
 an `order` field, so it survives the sort. Any order you see in the editor is presentation,
 not source data.
 
 The one exception is on purpose. **A card's outcomes reach your game in the order you put
-them in**, not id order. The compiled bundle isn't merged by anybody, and the order options
-are offered in is the player's menu.
+them in**, not id order. Nobody merges the compiled bundle, and the player sees the options in
+exactly that order.
 
 **Immutable ids under renameable names.** Every entity has an opaque `id` that never
 changes and an author-facing `gameId` you can rename. The id is the merge identity, the
@@ -130,9 +130,9 @@ Storyletpack…**, and **Merge Returned Storyletpack…**.
 Where the game [shares its scopes](/play/with-patter/#sharing-scopes-between-the-editors), a
 pack also carries a read-only copy of the `game-scopes/` folder, and unpacking puts it in
 `game-scopes/` inside the project, so the other person's Storyletter checks, offers, and plays
-the other tools' names as yours does. Merging never writes their copy back, with one exception:
-if they changed the World properties, the merge writes them to your `game.scopes.json` as well,
-and tells you.
+the other tools' names as yours does. Merging never writes their copy back, except that if they
+changed the World properties, the merge writes those to your `game.scopes.json` as well and
+tells you.
 
 Packing an unchanged project twice produces identical bytes, so a pack can be hashed and
 diffed like anything else. Conflicts behave exactly as they do in a [version-control

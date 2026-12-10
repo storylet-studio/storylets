@@ -16,10 +16,10 @@ is what a CI gate sees.
 
 **Review ▸ Coverage Test…** (`Shift+Cmd+C`) opens the **Coverage** window.
 
-Three fields, **Runs**, **Max turns**, and **Seed**, and a **Run coverage** button. The same
-seed always reproduces the same run. Nothing runs until you press it: the window opens on the
-last report, saying when it ran and whether the project has changed since, or on a Run
-button when there is none.
+Across the top are three fields, **Runs**, **Max turns**, and **Seed**, and a **Run coverage**
+button. The same seed always reproduces the same run. Nothing runs until you press the button.
+When the window opens it shows the last report, with when it ran and whether the project has
+changed since, or just a Run button if there's no report yet.
 
 While a sweep is running, a strip across the top shows how far along it is, how long it has
 taken and roughly how long is left, with a **Cancel** button. The editor stays usable
@@ -33,8 +33,8 @@ the answer.
 The previous results stay on screen, dimmed, while a new sweep runs, so you can read the last
 answer without mistaking it for the live one.
 
-Coverage is a tool window like the Board and Find. It stays open while you edit and sits over
-the editor by default, which the **Pin** button releases. The last report stays put, so closing
+Coverage is a tool window like the Board and Find. It stays open while you edit and, by
+default, sits on top of the editor, which you can turn off with the **Pin** button. The last report stays put, so closing
 and reopening the window shows you what you last measured. Opening a different project clears
 it.
 
@@ -51,7 +51,7 @@ straight to where they're edited.
 ## Reading the results
 
 **The numbers at the top.** The big count is cards dealt out of all your cards, with the share
-beside it, then the run count and the seed. Under it, three counts say how many cards want a
+beside it, then the run count and the seed. Under it, three counts say how many cards need a
 look. **Never dealt** counts the cards no run dealt. **Rarely dealt** counts the cards that were
 dealt, but in fewer than 5% of runs. **Dealt, never played** counts the cards that reached a hand
 and never had an outcome played.
@@ -60,8 +60,8 @@ and never had an outcome played.
 how the playthroughs ended. A run that **saw everything** dealt every card and played every card
 that plays only once, so it stopped early. A run that **ran to the turn cap** went the full number
 of turns. That's normal for a story with branches, because one run takes one path and the other
-runs see the rest. A **stuck** run went 20 turns with nothing dealt. Runs that mostly go stuck
-mean the content jams rather than that it was measured. Hover the line for a reminder.
+runs see the rest. A **stuck** run went 20 turns with nothing dealt. If most runs get stuck, that
+tells you the content jams, not how well it's covered. Hover the line for a reminder.
 
 **The table.** Each row is one card: its title, its deck (with its box beneath, when the project
 has more than one), and three numbers:
@@ -71,7 +71,7 @@ has more than one), and three numbers:
   in a hand counts again each turn it's there, so this is usually far more than the number of
   runs.
 - **Times played** is how many times an outcome of it was played across all the runs. It can
-  also be more than the number of runs, when a card comes round again.
+  also be more than the number of runs, when a card comes back again.
 
 Runs dealt says how easily a card comes up. The two times say how much it was seen once it did.
 A card with no outcomes (a news headline, a codex entry, content whose whole job is to be dealt
@@ -93,8 +93,8 @@ missing driver.
 
 ## What it flags
 
-**Never dealt.** A card no run dealt is tinted in the table, and says why where the reason is
-knowable:
+**Never dealt.** A card that no run dealt is tinted in the table, and where the reason can be
+worked out, the row tells you why:
 
 - *"gated on `@world.time_of_day`, which nothing writes or drives"* means the card depends on
   your game's state and nothing in the content sets it.
@@ -102,7 +102,7 @@ knowable:
   means the state is set, but only by another card that was never dealt. Two silent cards turn
   out to have one cause, and you know which to look at first.
 
-A never-dealt card with neither line simply wasn't reached in these runs.
+A never-dealt card with neither line just wasn't reached in these runs.
 
 **Dealt, never played** is a separate fault. These cards reach a hand, and no outcome of theirs
 is ever taken. Usually an outcome's condition is the culprit. A card that's dealt a thousand
@@ -124,18 +124,18 @@ common.
 **Outcomes never played** finishes the sweep at the branch level. A card can be well covered
 while one of its outcomes is unreachable.
 
-**Warnings** collects two things the counts alone would hide. Any diagnostic the runtime
-actually raised during the runs (a faulting condition, an undeclared name), deduplicated and
-counted by run. And a check that needs no runs at all: a card or deck gate reading
-`@hand.something` where some hand able to deal it has no such property. The gate faults
+**Warnings** collects two things the counts alone would hide. The first is any diagnostic the
+runtime actually raised during the runs (a faulting condition, an undeclared name),
+deduplicated and counted by run. The second is a check that needs no runs at all, for a card or
+deck gate reading `@hand.something` where some hand able to deal it has no such property. The gate faults
 whenever that hand asks, so the content silently never deals from it, and a plain gap count
 would have called it an ordinary miss.
 
 **Cards seen in each hand, over 200 runs** sits at the bottom, folded away. Open it to see
 coverage hand by hand, which matters because a hand is the contract between your designer and
-your programmer. One row per hand, named as the navigator names it, with its game ID and its
-number of deals quietly beneath. The count is out of the cards that could ever come up in that
-hand, not out of every card in its box: the cards its
+your programmer. There's one row per hand, named as it is in the navigator, with its game ID and
+its number of deals in small print beneath. The count is out of the cards that could ever come up
+in that hand, not out of every card in its box, which means the cards its
 [Cards tab](/storyletter/box-setup/#what-can-come-up-at-a-hand) lists. A card that names
 another hand, or is filed to a different zone or tag from the one this hand is bound to,
 doesn't count against it. A card's conditions aren't considered, and a tag
@@ -147,8 +147,8 @@ name.
 
 ## On the canvases
 
-With **View ▸ Coverage Overlay** on, the node canvas and the project map wear the last run. A
-card face carries a band reading **never dealt** or **never played**, a hand's pin on the map
+With **View ▸ Coverage Overlay** on, the node canvas and the project map show the results of the
+last run. A card face gets a band reading **never dealt** or **never played**, a hand's pin on the map
 is ringed by how much play reached it (dashed when nothing was ever dealt there), and
 hovering a card shows how often it was dealt and played. A card that's fine shows nothing,
 so the overlay only ever points at a problem.
@@ -218,11 +218,11 @@ least reached first
            54%     409     108  [The Calling Tree] the-tree-blooms
 ```
 
-The table is the window's, least reached first, with each card's deck in brackets. `--order deck`
+The table is the same as the window's, least reached first, with each card's deck in brackets. `--order deck`
 lists it deck by deck instead, under a heading per deck that counts its gaps. Each hand's count
 is out of the cards that could come up there, as in the window.
 
-Never-dealt cards carry the same reasons the window shows, on the lines under them. Here is
+Never-dealt cards show the same reasons the window shows, on the lines under them. Here is
 the Saltmarsh example, run with `--runs 20 --seed 1`, which has two:
 
 ```

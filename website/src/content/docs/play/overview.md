@@ -25,8 +25,8 @@ cards everywhere, right down to the random draws. All four ship today.
 
 Every runtime is a zip on [GitHub Releases](https://github.com/storylet-studio/storylets/releases),
 linked from the [download page](/download/). The JavaScript runtime and its helpers are also
-on npm. Nothing is published to UPM, Fab, or the Godot Asset Library. Each zip carries everything it needs, including its licence, so no
-package manager is assumed.
+on npm. Nothing is published to UPM, Fab, or the Godot Asset Library. Each zip includes
+everything it needs, licence and all, so you don't need a package manager.
 
 ## The shape of an integration
 
@@ -42,11 +42,11 @@ mostly install notes and the local spelling.
    id, a gameId, a title and purpose (unless the bundle was stripped), and the card's fields.
 4. Read the card's fields and do whatever your game does with them. Play a scene, run an
    animation, put text on screen.
-5. Ask for the outcomes, offer the available ones, and play the one the player picks. State
-   writes, the cooldown starts, the clock advances. An outcome carries fields of its own when
-   the box declares them, so the line you show after the press can come with it. A card with
-   no outcomes at all (a notice, a codex entry, a headline on a screen) is played with none.
-   Pass `""` as the outcome once it has been shown.
+5. Ask for the outcomes, offer the available ones, and play the one the player picks. Its
+   changes are written, the cooldown starts, and the clock advances. When the box declares
+   outcome fields, each outcome has its own, so the line you show after the player picks it can
+   come with the outcome. A card with no outcomes at all (a notice, a codex entry, a headline on
+   a screen) is played with none. Pass `""` as the outcome once it has been shown.
 
 Then save and load the whole run through one call.
 
@@ -59,8 +59,8 @@ that wants one playthrough opens one flow and never thinks about it again.
 ## Your game's state
 
 Before you deal, there's one thing to wire up. **`@world`** is the set of properties your game
-owns and the story's conditions read, and a game can declare others beside it, such as
-`@player`: its **host scopes**. It works the same way in all four runtimes, so it has
+owns and the story's conditions read. A game can declare others beside it, such as `@player`,
+and together they're its **host scopes**. It works the same way in all four runtimes, so it has
 [a page of its own](/play/world-state/). Read it before you pick an engine.
 
 ## The API, in one table
@@ -107,7 +107,7 @@ On a **flow** (one playthrough):
 | `log()` / `clearLog()` | The retained flow log, if you asked for one |
 | `saveDurable()` | This flow's durable state, its pocket, for `openFlow`'s `durable` in a new run |
 
-And beside both, a free function rather than a method on either. `describeBundle(bundle)`
+And beside both, a free function rather than a method on a flow or an engine. `describeBundle(bundle)`
 tells you what a bundle offers (its boxes, hands, decks, and declared properties) without
 building an engine or running anything. It's described with the rest of the
 [dev tools](/play/dev-tools/).
@@ -118,7 +118,7 @@ A dealt card doesn't carry outcome availability. A card can sit on the board for
 while the world moves, so ask `outcomes()` when you're about to show them and you get the
 current answer.
 
-A card with no outcomes is still played. `outcomes()` answers an empty list for it. Play it
+A card with no outcomes is still played. `outcomes()` returns an empty list for it. Play it
 with `""` and everything a play does happens except the writes. It counts in the play history,
 its cooldown starts, the clock advances, and it leaves its hand. `""` on a card that has
 outcomes is refused.
@@ -141,26 +141,27 @@ value.forest.peril
 ```
 
 Patter's form works too: a leading `@` is accepted, so `@world.gold` is `world.gold`, and a bare
-`@reputation` is the story's, as it is in an expression. `listProperties()` returns rows carrying
-the plain paths, and the in-engine examiners are built on those rows. The full list is on [Your game's state](/play/world-state/).
+`@reputation` is the story's, as it is in an expression. `listProperties()` returns rows with
+the plain paths, and the in-engine examiners are built on those rows. The full list is on [Your
+game's state](/play/world-state/).
 
 ## Determinism
 
-The random generator is mulberry32, bit for bit in all four languages, and its position rides
+The random generator is mulberry32, bit for bit in all four languages, and its position is stored
 in the save. Same bundle, same seed, same sequence of calls means the same cards, in every
 runtime. [Compatibility & conformance](/compatibility/) says how that's checked.
 
 ## Shared dev tools
 
-Every runtime carries the same four development surfaces: a property examiner and editor, a
-bundle inspector, a state logger, and a Board demo. They're documented together on
-[Dev tools](/play/dev-tools/), because they're the same everywhere. Every runtime also
-carries a [Live Link](/play/live-link/) client. Connect your running game to Storyletter, and
-saves reach the run without a restart while the Board shows the game's deals as they happen.
+Every runtime includes the same four development tools: a property examiner and editor, a
+bundle inspector, a state logger, and a Board demo. They're the same everywhere, so they're
+documented together on [Dev tools](/play/dev-tools/). Every runtime also includes a [Live
+Link](/play/live-link/) client. When you connect your running game to Storyletter, what you save
+there reaches the game without a restart, and the Board shows the game's deals as they happen.
 
 ## Where to go next
 
 If you just want it running, jump to your engine's page in the table above. If you're wiring
 up your state first, start with [Your game's state](/play/world-state/). To see the whole
-loop, open the Board demo for your runtime and press Play. Why it matches
-everywhere is on [Compatibility & conformance](/compatibility/).
+loop, open the Board demo for your runtime and press Play. To see why it behaves the same
+everywhere, read [Compatibility & conformance](/compatibility/).

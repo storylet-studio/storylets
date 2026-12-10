@@ -23,8 +23,8 @@ Choose **More info ▸ Run anyway**. (macOS builds are signed and notarised.)
 
 ### Something to open
 
-New here? Storyletter ships four worked examples, and the welcome screen offers all
-four. Start with **The Hamlet**, the small one. It's copied somewhere you choose, so you can
+New here? Storyletter comes with four worked examples, and the welcome screen offers all
+four. Start with **The Hamlet**, the small one. Storyletter copies it to a folder you choose, so you can
 take it apart without worrying. Start there rather than with an empty project, because the
 idea is much easier to read than to describe. [Getting started](/getting-started/) walks you
 through it.
@@ -33,12 +33,12 @@ through it.
 
 The plugin that plays your project inside your game. Pick the engine you ship on. The four
 runtimes share their first two version numbers and are [tested to match](/compatibility/). The
-last number is each engine's own fixes, so Unity 1.1.3 beside Godot 1.1.0 is right: both are
-Storylet Engine 1.1.
+last number counts each engine's own fixes, so Unity 1.1.3 alongside Godot 1.1.0 is fine,
+because both are Storylet Engine 1.1.
 
 <Downloads kind="plugins" />
 
-The JavaScript zip carries the runtime, the dev helpers and a browser drop-in, so there's no
+The JavaScript zip includes the runtime, the dev helpers and a browser drop-in, so there's no
 package manager to set up. The JS runtime is also on npm as `@storylet-studio/runtime` (plus
 the optional `@storylet-studio/play-helpers`), or from a CDN:
 
@@ -51,19 +51,19 @@ See [Playing in your game](/play/overview/) and the per-engine guides to get sta
 ## The Village: see it working
 
 A complete storylet project you can play in a browser, and read. Five drawn regions, thirteen
-hands, 86 cards, and a hand dealt wherever you stand. It runs the same runtime a shipped game
-would, over the same public API, with no engine-side special cases, which is the point of it.
-It's evidence the API is usable rather than a bespoke demo.
+hands, 86 cards, and a hand dealt wherever you stand. It runs on the same runtime a shipped
+game would use, through the same public API, with no special cases in the engine, and that's
+the point of it. It isn't a bespoke demo but evidence that the API is usable.
 
 <Downloads kind="village" />
 
-The zip carries `dist/` to open offline and `src/` to read, about 500 lines of framework-free
+The zip includes `dist/` to open offline and `src/` to read, about 500 lines of framework-free
 TypeScript. If you want to know what building on the engine actually looks like, this is the
 shortest honest answer.
 
-The project it's made from is in the zip too, under `projects/`: open
+The project it's made from is in the zip too, under `projects/`. Open
 `the-village.storylets` in Storyletter to see every card behind what you play. Storyletter
-also carries it, under **Help ▸ Open an Example ▸ The Village**.
+also includes it, under **Help ▸ Open an Example ▸ The Village**.
 
 ## The Hamlet: where to start
 
@@ -73,9 +73,9 @@ decks, read in one sitting.
 
 <Downloads kind="hamlet-plain" />
 
-The zip holds the project, to open in Storyletter, and `The Hamlet.html`, the page Storyletter's
-**Publish ▸ Publish Playable HTML…** writes from it: double-click it to play. Storyletter also
-carries the project, under **Help ▸ Open an Example ▸ The Hamlet**.
+The zip holds the project, to open in Storyletter, and `The Hamlet.html`, the page that Storyletter's
+**Publish ▸ Publish Playable HTML…** makes from it. Double-click it to play. Storyletter also
+includes the project, under **Help ▸ Open an Example ▸ The Hamlet**.
 
 ## The Hamlet (Patter Version): two engines in one game
 
@@ -88,12 +88,12 @@ placeholders.
 <Downloads kind="hamlet" />
 
 Four zips: the JavaScript client, and the same game as a Godot, Unity, and Unreal project, each
-with Patter's plugin included. The JavaScript zip has `dist/` to play and `src/` to read: start
+with Patter's plugin included. The JavaScript zip has `dist/` to play and `src/` to read. Start
 with `src/world.js` (the world both engines share), then `src/main.js` (the game around them).
 [Running it with Patter](/play/with-patter/) explains how the two projects are joined and what
 the build checks.
 
-The JavaScript zip also carries both projects behind the game, under `projects/`, side by side
+The JavaScript zip also includes both projects behind the game, under `projects/`, side by side
 and already paired: open `the-hamlet-patter.storylets` in Storyletter and `the-hamlet.patter` in
 [Patterpad](https://patterkit.dev), and each finds the other with nothing to set up.
 Storyletter checks every card against its scene and plays the scenes on its Board, and each

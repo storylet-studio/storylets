@@ -121,7 +121,7 @@ added box "new-box" (rpg kit) in .../tavern.storylets
 ```
 
 `--kit` is `blank` (the default), `rpg`, `dialogue`, `jobs`, `stash`, `codex`, `news`, or `acts`.
-Every narrated box kit carries a purpose note on every piece. Storyletter's New Box picker
+Every narrated box kit includes a purpose note on every piece. Storyletter's New Box picker
 offers the same eight and scaffolds identically.
 
 ## validate
@@ -149,8 +149,8 @@ natural pre-commit hook and CI gate.
 Where the game [shares its scopes](/play/with-patter/#sharing-scopes-between-the-editors), it also
 reads the `game-scopes/` folder: a file there that won't parse, or a scope two files both declare,
 is an error, and a reference into another tool's scope that its file doesn't allow is a warning.
-So is `game-scopes/storylets.scopes.json` being out of date, which `export` or a save in
-Storyletter fixes.
+An out-of-date `game-scopes/storylets.scopes.json` is a warning too, and `export` or a save in
+Storyletter fixes it.
 
 ## format
 
@@ -170,7 +170,7 @@ formatted 1 shard(s)
 canonical. That's the CI form. `fmt` is an alias. Pointed at a folder with no project in
 it, either form fails rather than reporting nothing to change.
 
-`format` is also how a project from before the [project map](/storyletter/maps/) moves onto
+You also use `format` to move a project from before the [project map](/storyletter/maps/) onto
 it, the same upgrade Storyletter offers when it opens one. The map kept in a box becomes the
 root `map.storyletmap`, every box that held a copy or placed a hand is put on the map, the
 other boxes' references are rewritten to the kept map's zones, frames and map comments move
@@ -184,7 +184,7 @@ bound to state or required in one box and not another), when the project has mor
 map, when a group or tag in some box already has the map's or a zone's name, or when a box
 that joins the map for its placed hands declares a property the map also declares,
 differently. Each refusal is one sentence saying what to change, and you run `format` again
-once it's fixed. The compiler names this command when it meets a project that needs it.
+once it's fixed. When the compiler meets a project that needs this, it tells you to run `format`.
 
 ## export
 
@@ -199,7 +199,7 @@ It writes to the path the project shard declares. `-o file` overrides it; `-o -`
 bundle to standard output exactly as it would be on disk. Export compiles first and refuses
 to write anything on an error, including a shard that won't load.
 
-`--map` carries the project map's drawing, meaning the zone shapes, the background pictures,
+`--map` includes the project map's drawing, meaning the zone shapes, the background pictures,
 and where each box's hands stand, with the pictures written to `assets/` beside the bundle.
 `--no-map` leaves them out. The zones themselves always ship, because cards and hands use
 them. Without either, the project's own `export.map` setting decides, and its default is
@@ -229,8 +229,8 @@ wrote The Hamlet.html (128 KB)
 
 The page is the Board, with every hand as a labelled group of cards, outcomes under the open
 card, **Deal all hands**, **Next turn**, **Restart**, and a transcript. The project map
-is drawn once with every box's hands on it, the background pictures inlined as data, and a
-pin per placed hand carries its live card count. The bundle inside it
+is drawn once with every box's hands on it, the background pictures inlined as data, and each
+placed hand has a pin showing its live card count. The bundle inside it
 is compiled with full metadata whatever the project's setting, so titles and purposes show,
 and the player's place is saved in that browser. Storyletter's **Publish ▸ Publish Playable
 HTML…** writes the same page; there's more about what to do with it in
@@ -294,10 +294,10 @@ right now, in ranking order, without dealing anything.
 Content that names another engine's scope (`@patter.visits`) needs that engine beside it. On its
 own the engine refuses such content, naming the scope, and the command exits 1. Where the game
 [shares its scopes](/play/with-patter/#sharing-scopes-between-the-editors), `peek`, `deal`, and
-`coverage` stand the other engines in instead, each property at the default its tool's file
-declares, so the content plays. `--set` can move one of them (`--set patter.visits=3`).
+`coverage` stand in for the other engines instead, holding each property at the default declared
+in that tool's file, so the content plays. `--set` can move one of them (`--set patter.visits=3`).
 
-`--set` takes the same paths the runtime does, the owner named as you name it in a shard:
+`--set` takes the same paths the runtime does, with the owner named the way you'd name it in a shard:
 `story.started`, `world.market_day`, `player.hp` (any host scope), `value.docks.danger`,
 `box.street.heat`. Where two boxes
 name a tag the same way, say which box the tag is in:
@@ -370,8 +370,8 @@ the-park  (Storylet Server 0.1.0, revision 12)  (contracts/the-park.storyletcont
   field     prompt   the crew and the bridges read it
 ```
 
-Name an installation to show only that one. There's no verb for the breaks, because
-`validate` already reports them, as errors, each one naming the venue that cares. A project with no
+Name an installation to show only that one. There's no separate command for breaks, because
+`validate` already reports them as errors, and each one names the venue it affects. A project with no
 contract says so and exits 1.
 
 ## merge
@@ -396,8 +396,9 @@ Full detail on [version control](/setup/version-control/).
 
 ## mergetool
 
-The one global merge tool Perforce, Plastic SCM and SVN allow. Storylet Studio files go to the
-structured merge, exactly as `merge` does them, and anything else goes to your usual tool.
+Perforce, Plastic SCM and SVN each allow only one global merge tool, and this is it. It sends
+Storylet Studio files through the structured merge, exactly as `merge` would, and anything else
+to your usual tool.
 
 ```
 storyletengine mergetool BASE THEIRS OURS OUT --fallback "<your merge tool>"
@@ -407,8 +408,8 @@ The four files are in the order those systems agree on: base, theirs, ours, and 
 output is the real file, so a clash leaves its `.storyletconflict` beside it. `--fallback` is
 the command for everything else, with any flags of its own (`"code --wait --merge"`); it is
 given the same four files, in the same order, and its exit code is the merge's. Without a
-fallback, a file that isn't Storylet Studio source exits 2. git doesn't need this: it calls
-`merge` per file. Each system's line is in the project's `vcs-setup.md`, and on [version
+fallback, a file that isn't Storylet Studio source exits 2. git doesn't need this, because it calls
+`merge` per file. You'll find each system's setup line in the project's `vcs-setup.md`, and on [version
 control](/setup/version-control/#perforce-plastic-and-svn-one-merge-tool-for-everything).
 
 ## share-scopes
@@ -430,7 +431,7 @@ which the project keeps as its synced copy.
 
 | Flag | Does |
 |---|---|
-| `--at DIR` | Put `game-scopes/` in `DIR` instead. When looking up from the project wouldn't find it there, the project names it in its `gameScopes` field. |
+| `--at DIR` | Put `game-scopes/` in `DIR` instead. If searching upwards from the project wouldn't find it there, the project records where it is in its `gameScopes` field. |
 
 A folder that already exists, made by another tool, is joined rather than replaced: its
 `game.scopes.json` keeps every scope it holds, and gains each of the project's host scopes
@@ -451,14 +452,14 @@ packed outbox/village.storyletpack
 | Flag | Does |
 |---|---|
 | `-o FILE` | Where to write the pack. Required. |
-| `--assets` / `--no-assets` | Carry the map's background pictures too, or leave them out. Without either, the project's `export.packAssets` setting decides (off unless set). |
+| `--assets` / `--no-assets` | Include the map's background pictures too, or leave them out. Without either, the project's `export.packAssets` setting decides (off unless set). |
 
-The pack carries the source shards and a manifest. It doesn't carry the compiled bundle,
+The pack includes the source shards and a manifest. It doesn't include the compiled bundle,
 which is generated and would only go stale in transit. Packing an unchanged project twice
 produces identical bytes.
 
 Where the game [shares its scopes](/play/with-patter/#sharing-scopes-between-the-editors), the
-pack also carries a read-only copy of every `*.scopes.json` in the `game-scopes/` folder, found
+pack also includes a read-only copy of every `*.scopes.json` in the `game-scopes/` folder, found
 as the other commands find it. The folder sits outside the project, so without the copy the
 person you send it to would be working without the other tools' names. A project with no folder
 packs exactly as before.
@@ -482,9 +483,9 @@ unpacked: village/saltmarsh.storyletproj
 | `--merge` | Fold a returned pack into the project at `-o` instead of extracting. |
 | `--base SENT` | The pack you sent, used as the common ancestor. Required with `--merge`. |
 
-A pack that carries the game's scopes unpacks them into `game-scopes/` inside the project
+A pack that includes the game's scopes unpacks them into `game-scopes/` inside the project
 folder, where the other commands look first, so `validate` checks `@patter` names there as it
-does at home, and `peek`, `deal`, and `coverage` can stand the other engines in.
+does at home, and `peek`, `deal`, and `coverage` can stand in for the other engines.
 
 With `--merge`, each shard goes through the same id-keyed three-way merge as
 [`merge`](#merge), so you and the other author can edit different fields of the same card
@@ -504,7 +505,7 @@ only an overwrite.
 
 `--merge` never writes back the returned pack's copy of the game's scopes: your `game-scopes/`
 folder is the one that counts. The exception is the World properties. If the other author
-changed them, the merge writes the merged list to your `game.scopes.json` too and says so,
+changed them, the merge writes the merged list to your `game.scopes.json` too and tells you it has done that,
 because otherwise your next save would copy the old list back into the project and lose their
 edit without a word:
 
@@ -602,8 +603,8 @@ none were. A run
 with no drivers reports host-gated content as never dealt, which is true of the run, not of
 the content.
 
-The table lists every card with its deck in brackets, least reached first. The never dealt
-lead, then the rarest, down to the ones every run deals. **runs dealt** is the share of runs that
+The table lists every card with its deck in brackets, least reached first. Never-dealt cards
+come first, then the rarest, down to the ones every run deals. **runs dealt** is the share of runs that
 dealt the card at least once. **dealt** and **played** are times across all the runs, so they
 can be far more than the number of runs. A card with no outcomes reads `n/a` for played. The
 marks are `‼` never dealt, `?` never dealt with a reason on the lines under it, `~` dealt in
@@ -619,7 +620,7 @@ for how to read them.
 | `--order least\|deck` | Least reached first (the default), or deck by deck as authored. |
 | `--json` | The full report as JSON. |
 | `--fail-on-gap` | Exit 1 on any never-dealt card, unprovided `@hand` read, or runtime warning. The CI form. |
-| `--propose` | Print a proposed coverage block instead of running. The run's own flags do nothing with it, and it says so. |
+| `--propose` | Print a proposed coverage block instead of running. The run's own flags have no effect with it, and it tells you so. |
 
 `--propose` derives drivers from your conditions (the literals they compare against, plus
 declared boolean and enum domains, skipping anything an outcome writes) and prints a block to

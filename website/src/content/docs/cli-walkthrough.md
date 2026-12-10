@@ -179,10 +179,10 @@ least reached first
 never played: market-rumours/listen
 ```
 
-The table leads with the card that came up least, here the one that never came up at all.
-Exactly right. `@world` belongs to your game, and nothing in the content sets `market_day`,
-so coverage can't reach the card. It says so instead of calling the card dead. The fix is a
-driver, and the tool proposes one:
+The table puts the card that came up least at the top, which here is the one that never came
+up at all. That's what you'd expect, because `@world` belongs to your game and nothing in the
+content sets `market_day`, so coverage can't reach the card. Rather than calling the card
+dead, it tells you why. The fix is a driver, and the tool will propose one for you:
 
 ```
 $ storyletengine coverage tavern.storylets --propose
@@ -232,8 +232,8 @@ gate. The same seed always reproduces the same run.
 ## 6. Add a box from a kit
 
 A new box starts from a **kit**, a copied starting point that's yours the moment it lands.
-It's fully editable and leaves no kit reference behind. `blank` is the empty box. The others
-are narrated starters where every piece carries a note explaining itself.
+It's fully editable and leaves no kit reference behind. `blank` is the empty box, and the
+others are narrated starters where every piece has a note explaining what it's for.
 
 ```
 $ storyletengine new box tavern.storylets --kit rpg
@@ -243,8 +243,9 @@ added box "new-box" (rpg kit) in .../tavern.storylets
 The RPG kit gives you an `area` map with two zones (tavern, market), a reusable
 `encounters-at` hand template that leaves the zone for each hand to choose, one hand that
 chooses the tavern, and a sample deck. The project had no map yet, so the kit's zones become
-the [project map](/storyletter/maps/) and the new box is put on it. The market has no hand yet, and the template's own note says so. Adding
-one is the first edit the kit invites you to make. It deals straight away:
+the [project map](/storyletter/maps/) and the new box is put on it. The market has no hand
+yet (the template's note points this out), and adding one is the first edit the kit invites
+you to make. The tavern hand deals straight away:
 
 ```
 $ storyletengine export tavern.storylets
@@ -253,8 +254,8 @@ $ storyletengine deal tavern-encounters tavern.storylets
 1. a-strangers-wager  "A stranger's wager"
 ```
 
-And `peek` is the looking half again. Ask what the box could deal for a given tag, without
-dealing anything.
+You can `peek` here too, to see what the box could deal for a given tag without dealing
+anything.
 
 ```
 $ storyletengine peek new-box tavern.storylets --where area=tavern

@@ -58,7 +58,7 @@ The full audit, with every licence named and instructions for reproducing it, is
 ## A credit is a favour, never a requirement
 
 Nothing obliges you to credit anything. There's no attribution clause on a shipped game and
-nothing checks. This section is the part that's a favour, and it genuinely helps, because
+nothing checks. Everything from here on is a favour, and it genuinely helps, because
 every project using these tools is a set of real-world edge cases nobody would hit alone.
 
 If a graphic doesn't fit, a line of text is plenty. Copy any of these, no approval needed.

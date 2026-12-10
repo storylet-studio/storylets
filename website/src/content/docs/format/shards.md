@@ -74,7 +74,7 @@ different files and never meet. That's most of why everyday edits merge on their
 
 ### The two arrangement shards
 
-Positions live apart from content, in two shards of each box's own, and neither holds anything
+Positions live apart from content, in two shards that each box has of its own, and neither holds anything
 about what a thing *is*.
 
 `view.storyletview` is the one shard you can ignore. It holds where a card sits on a deck's
@@ -291,9 +291,9 @@ press without spending a card on it. Leave it out when you have none.
 
 A field's `type` is one of `text`, `multiline`, `number`, `boolean`, `enum`, `flags` and
 `quality`, the list Patter's game data uses (`string` is read as `text`). A field's `default`
-is optional: left out, the type's own holds (`false`, `0`, `""`, the first enum value, no flags,
-the first stage), and `build` writes it onto the declaration in the bundle. One you give must fit
-its type; an `enum` field's may be `""`, none chosen. An `enum` or `flags` field lists its
+is optional. If you leave it out, the type's own default applies (`false`, `0`, `""`, the first
+enum value, no flags, the first stage), and `build` writes it onto the declaration in the bundle.
+A default you give must fit its type, though an `enum` field's may be `""`, meaning none chosen. An `enum` or `flags` field lists its
 `values`, and a `quality` field lists its `stages`, at least two, in order. A card's value for a
 quality field must be one of those stages. The bundle carries the values exactly as the cards
 wrote them, so a field a card leaves out arrives missing; the field helpers fill it in from the
@@ -367,8 +367,8 @@ A group may also carry **`boundBy`**, a `@story` or `@world` property reference
 (`"@story.act"`) whose value names one of the group's tags by gameId. The engine binds the
 group to that tag every time a hand is dealt, as if the hand had chosen it, so an axis driven
 by state, such as an act or a difficulty band, needs no condition on every card. A hand's own
-binding wins. The property has to be a string or an enum. **`required: true`** turns the
-group's wildcard round: a card that names no tag in it is unavailable wherever the group is
+binding wins. The property has to be a string or an enum. **`required: true`** reverses the
+group's wildcard: a card that names no tag in it is unavailable wherever the group is
 bound.
 
 The project map's names are reserved across the whole project. No box may have a group with
@@ -571,7 +571,7 @@ which is how a party gets a "what is around me" hand that follows them about.
 The reference may be `@hand.<name>` (a property this hand or its template declares),
 `@story.<name>`, or `@world.<name>`. It has to be a string or an enum, because the value has to
 be able to name a tag. A value that names no tag in the group leaves the group unbound for
-that hand, which is a wildcard rather than an empty hand, and the deal says so on its
+that hand, which is a wildcard rather than an empty hand, and the deal reports that on its
 [trace](/play/dev-tools/). A hand written out in full does the same thing with a `rule`
 binding.
 `place` is the one group this never applies to, because it's the hand's own name.
@@ -741,7 +741,7 @@ exists, a contracted box whose turn is no longer that many seconds, a contracted
 has gone or changed type, a contracted field no box declares any more. Each one names the
 venue, so the message says who cares. `storyletengine contract show` lists what each
 installation depends on. The contract itself never reaches the compiled bundle. The server
-does not need its own contract back, it needs the bundle to still honour it.
+doesn't need its own contract back. It needs the bundle to keep honouring it.
 
 **The server that writes this does not exist yet.** Until it does, a project either has no
 contract at all (which is the normal state, and nothing changes) or one written by hand.

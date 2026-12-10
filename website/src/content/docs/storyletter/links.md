@@ -13,9 +13,9 @@ It answers the question you cannot answer by reading one card: **what breaks if 
 
 ## What it draws
 
-The focus card sits in the middle, its neighbours either side. Cards wear the same faces and
-the links the same four inks as [the node canvas](/storyletter/node-canvas/), so learning one
-teaches you the other.
+The focus card sits in the middle, with its neighbours either side. The cards look the same as
+on [the node canvas](/storyletter/node-canvas/) and the links use the same four inks, so
+learning one teaches you the other.
 
 Neighbours are found **across every deck and box**, not just the current deck, because a
 card in one deck can be the only thing that opens a card in another.
@@ -34,9 +34,9 @@ Each link is classified, and the window words it as a sentence rather than a fie
 A reference has no direction: neither card acts on the other, they both read the same
 property.
 
-Select a neighbouring card and the window explains its link: a lead naming both cards and what one does to the
-other, then a row per contributing property, in the mono voice (`@story.world_events`) with the
-outcome that writes it named.
+Select a neighbouring card and the window explains its link. It opens with a line naming both
+cards and what one does to the other, then gives a row for each property involved, in monospace
+(`@story.world_events`), naming the outcome that writes it.
 
 ## Focus, and following the editor
 
@@ -65,7 +65,7 @@ run. For that, use [Coverage](/production/coverage-testing/), which really does 
 It tells you where it is blind rather than leaving you to assume it is complete:
 
 - **Links through `@hand`** are not included. A hand is composed at the deal, so what it
-  contains is not knowable in advance. The window says so in as many words.
+  contains is not knowable in advance. The window says this in as many words.
 - Computed values, where a change can't be read statically, are reported rather than
   guessed at.
 - **Unrecognised functions** are reported the same way.

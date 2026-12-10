@@ -83,5 +83,5 @@ close it.
 | `Enter` | Go to the selected hit |
 | `Esc` | Close |
 
-The Replace tab has no list keys. Each row carries its own **Replace** button, and
+The Replace tab has no list keys. Each row has its own **Replace** button, and
 **Replace all** rewrites every match at once, with **Undo** in the message it shows.

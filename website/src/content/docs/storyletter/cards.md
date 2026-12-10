@@ -20,8 +20,8 @@ colour, so you learn your zones and your cast by colour and can scan a deck fast
 
 **Table view** puts title, gameId, When, Where, and Tags down columns, for scanning a long
 deck. Where is where the card can come up (the hands it names, and its zones or other tags
-that decide where), and Tags is everything else, the same split the card's own Dealing tab
-draws.
+that decide where), and Tags is everything else. It's the same split you'll see on the card's own
+Dealing tab.
 
 **Node view** shows the cards as nodes, with the arrows between them worked out for you.
 This is a deck's default view, and it has [its own page](/storyletter/node-canvas/).
@@ -43,8 +43,9 @@ It's on a deck's Cards tab and on a box's Contents tab, which shows every card i
 - **Hand** gives a heading per hand, with the zone the hand is in beside it, holding the
   cards that name that hand. After those come **Any hand in** a zone for cards filed to a
   zone, a **By** heading for cards placed only by another group a hand binds (**By npc**,
-  which switches to grouping by that group when clicked), and **Anywhere** last. It's offered when the box has hands and something places cards
-  at them: a card that names a hand, or the project map.
+  which switches to grouping by that group when clicked), and **Anywhere** last.
+  It's offered when the box has hands and something places cards at them: a card that names
+  a hand, or the project map.
 - **Any of the box's tag groups**, by name, such as `npc` or `act`, gives a heading per tag
   and **Untagged** last. In a box on the map the zone group is one of them, and a card that
   names a hand is filed under the zone that hand is in.
@@ -59,7 +60,7 @@ Group by works the same in a box with no map at all: a box of conversation topic
 is yours, not the project's.
 
 A card carries no player-facing text. Its purpose is its story as far as your team is
-concerned, and reading a deck top to bottom reads the story's beats. Priority, redraw, and
+concerned, so reading a deck top to bottom gives you the story's beats. Priority, redraw, and
 how many hands may hold it aren't on the face; they're one click away, inside the card.
 
 Getting around and editing works like this.
@@ -102,8 +103,8 @@ saying where and when: **Comes up at** *The Inn* **when** *the condition*, or **
 anywhere in** *village*, or **Comes up anywhere, always.** That's any box on the project
 map, and any box with a hand that binds one of its tag groups, such as a box of conversations
 whose hands each bind an `npc`. The hand in the sentence is a chip that opens the hand, and
-**Change** opens the picker described below. The condition part follows the When row as you
-edit it.
+**Change** opens the picker described below. The condition part of the sentence updates as you
+edit the When row.
 
 **anywhere** is shown in amber, because in such a box it's usually the answer nobody chose.
 A card you make in a deck names no hand, so it comes up at every hand in the box until you
@@ -111,10 +112,10 @@ say otherwise. Open a card you've just made in a deck and the tab says so, with 
 where** and **Anywhere is right**.
 
 - The When row is the condition to be dealt, written in the expression editor. It knows your project's
-  declared properties, so it offers the names that exist. A property pill answers for
-  itself. Hover it for the property's purpose (and, for a quality, its ladder of stages),
+  declared properties, so it offers the names that exist. Hover a property pill for
+  the property's purpose (and, for a quality, its ladder of stages),
   and right-click it for **Go to definition**, which opens the property where it's
-  declared and lands on it, opened and lit for a moment, and **Find usages**, which opens
+  declared and takes you to it, opened and highlighted for a moment, and **Find usages**, which opens
   [Find](/storyletter/workspace/#find) on everything that reads or writes it. The same
   works on the pills in an outcome's changes.
 - **Priority** is what cards are ordered on, and **higher goes first**. The hint under it
@@ -124,7 +125,7 @@ where** and **Anywhere is right**.
 - **Redraw** is whether a played card can be dealt again. It's a three-way switch,
   `always` / `never` / `turns`, with a number field that wakes up when you pick turns. The
   number is counted in this box's own turns. Until you set one, a card follows its box's
-  Card template, and the hint says so.
+  Card template, and the hint says it's following the template.
 - **Weight** is how often the card comes up beside cards of equal rank: 2 is twice as often
   as 1. Priority still comes first.
 - **In one hand** is how many slots of one hand the card can fill at once: 1 for an
@@ -133,18 +134,19 @@ where** and **Anywhere is right**.
   time** keeps a one-off in one place; **any hand** suits filler; **template** follows the
   box's Card template. Blank Weight and In one hand follow the template too, which the
   greyed number shows.
-- **Shared across playthroughs** is whether this card is scarce in the WORLD rather than
+- **Shared across playthroughs** is whether this card is scarce in the *world* rather than
   one each per playthrough, which is the difference between "everyone can find the goblin"
   and "only the first player to find it gets it". There are three settings, not two.
   **deck (shared)** or **deck (not shared)** takes whatever the deck says, and the label
-  tells you which so you can see why a card in a shared pile is scarce without opening the
+  tells you which one applies so you can see why a card in a shared pile is scarce without opening the
   deck. **shared** and **not shared** override it for this card alone.
 - The In the world field is how many copies exist across every playthrough, when the card is
   effectively shared. It's offered only then, because on an unshared card it does
   nothing. Blank is one, so the common "one in the world, one to a customer" needs nothing
   set.
 - **Durable** appears on a project whose Play setting reads Venue, on a card whose Redraw is
-  **never**, beside Shared and in the same three settings. The value survives the run boundary the server it came from draws.
+  **never**, beside Shared and in the same three settings. The value survives beyond the end of a run, as
+  the server the project came from defines one.
 - **Where**, in a box where nothing decides where a card comes up, is a row at the foot of
   the tab instead of the opening sentence. It reads **Anywhere** until you choose otherwise.
 - **Change**, on the sentence or the row, opens the picker. Its first section, **Hands**,
@@ -177,9 +179,9 @@ none shows no block.
 
 ### Fields
 
-The box's card template, as label-and-control rows, one row per declared field. The
-control follows the field's type. True / False fields, List fields with values, and Quality
-fields offer them in a picker, a Quality field's stages in ladder order. Every other field is
+This tab shows the box's card template as label-and-control rows, one row per declared
+field. The control follows the field's type. True / False fields, List fields with values,
+and Quality fields offer their values in a picker, a Quality field's stages in ladder order. Every other field is
 typed.
 
 If the box declares no fields, the tab says so and points you at the box's **Card
@@ -188,6 +190,6 @@ template** tab.
 ## Saving
 
 There's nothing to remember to save. Your edits are written to the project files as you
-make them, in the same fixed layout every time, and the top bar shows where that has got
-to (**Saved**, **Saving…**, **Unsaved**). **File ▸ Save** (`Cmd+S`) is there for the
-reflex, and flushes anything still pending. Validation re-runs each time it saves.
+make them, in the same fixed layout every time, and the top bar shows how far it's got
+(**Saved**, **Saving…**, **Unsaved**). **File ▸ Save** (`Cmd+S`) is there for the
+reflex, and flushes anything still pending. Validation runs again each time Storyletter saves.

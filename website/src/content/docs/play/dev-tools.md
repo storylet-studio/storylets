@@ -1,11 +1,11 @@
 ---
 title: Dev tools
-description: Meet the four development surfaces every Storylet Engine runtime carries, the property examiner, the bundle inspector, the state logger, and the Board demo.
+description: Meet the four development surfaces every Storylet Engine runtime includes, the property examiner, the bundle inspector, the state logger, and the Board demo.
 sidebar:
   label: Dev tools
 ---
 
-Every runtime carries the same four development surfaces, each in its own engine's idiom. If
+Every runtime includes the same four development surfaces, each in its own engine's idiom. If
 one runtime has a surface, they all do, as [Compatibility](/compatibility/) explains.
 
 ## The property examiner
@@ -30,12 +30,12 @@ JavaScript. All four show the same thing:
   and **Load state** in JavaScript).
 
 There are **two logs**, and the difference matters once a run has more than one
-flow. Each flow's section carries its own log, what that participant did. The
-engine carries the **run log**, every flow's events in one order with each line
+flow. Each flow's section has its own log of what that participant did. The
+engine keeps the **run log**, every flow's events in one order, with each line
 naming the flow that caused it. You need both, because a story action in one
-flow can move state another flow reads, and the second flow's own log would say
-nothing about it, because their value changes with nothing to explain it. Read
-the run log to follow a whole run.
+flow can change state that another flow reads, and the second flow's own log
+would show the value changing with nothing to explain it. Read the run log to
+follow a whole run.
 
 In the three native runtimes your game finds the panel through a small static registry,
 **`StoryletDebug`**. Register your **engine** under a label and the panel picks it up. You
@@ -57,8 +57,8 @@ too.
 The examiner needs a live flow. This one doesn't.
 
 It answers the integrator's question: **"I dropped a `.storyletsc` into my project. What can
-my game code call?"** From the imported asset alone, without running the game or opening
-Storyletter. It shows:
+my game code call?"** It works from the imported asset alone, without running the game or
+opening Storyletter, and shows:
 
 - The bundle's identity, which is its schema, project name, version, content hash, and
   whether metadata is full or stripped.
@@ -71,7 +71,7 @@ Storyletter. It shows:
   [durable](/play/world-state/#durable-state-that-outlives-a-run) ones marked, since those are
   the values somebody will expect back after a restart.
 - The **project map**, when the bundle has one: its zone group and zones, the boxes that use
-  it, and how much of the drawing the build carried (zones, pictures, and hands placed on the
+  it, and how much of the drawing the build kept (zones, pictures, and hands placed on the
   map, per box), which the engine ignores. A zone's properties are listed with the rest, under
   its own name.
 - **Counts** of decks, cards, and templates, for orientation, plus how many of a box's cards are
@@ -108,10 +108,10 @@ retained log, a flow does no trace work at all, so leaving it off costs nothing.
 
 ## The Board demo
 
-The whole play loop as one clickable board, in all four runtimes, with the same
-content, the same control labels in the same order, the same transcript, and one idiom each. The
-Unity, Unreal and Godot zips carry theirs; the JavaScript demo is in the
-[repository](https://github.com/storylet-studio/storylets).
+This is the whole play loop as one clickable board, in all four runtimes. Each has the same
+content, the same control labels in the same order, and the same transcript, written in its
+own engine's idiom. The Unity, Unreal, and Godot zips include theirs, and the JavaScript demo
+is in the [repository](https://github.com/storylet-studio/storylets).
 
 - Every hand from `board()` is a labelled group of card buttons. An empty hand says
   `(nothing here right now)`.

@@ -59,8 +59,8 @@ and Storyletter on 4472.
 With the link connected, Storyletter doesn't just *watch* your game. **Saving in the editor
 pushes the freshly compiled bundle into the running game**, which picks it up without
 restarting. Change a card's condition, hit save, and the next deal in the game sees it. For a
-designer, this closes the loop: play your actual game, feel a card land wrong, fix it, and see
-the fix on the next deal, no rebuild, no restart, no losing your place.
+designer, this closes the loop. Play your actual game, feel a card land wrong, fix it, and see
+the fix on the next deal, with no rebuild, no restart, and no losing your place.
 
 The run carries across the swap the same way a save does. Turns, properties, cooldowns, and
 the hands on the table all survive. A new property takes its default. A card you deleted
@@ -92,8 +92,8 @@ link.attach(engine);
 `applyLiveBundle` never throws. A bundle it can't apply comes back as `{ ok: false, error }`
 and your engine is untouched. It calls the engine's own `hotSwap(bundle)`, which you can call
 directly for the load report. The engine remembers the options it was built with, so the options
-you pass only override them; the swap resumes the random sequence exactly where the old flow was,
-so later draws match.
+you pass only override them. The swap also picks up the random sequence exactly where the old
+flow left it, so later draws match.
 
 It works the same when the engine shares the game's registry with Patter. The old engine hands
 its values to the replacement on that registry, the report says which properties the edit
@@ -128,7 +128,7 @@ game, and if Storyletter isn't listening every call is a no-op.
 
 **You attach the engine, not a flow, and you never announce a flow yourself.** The client
 diffs the engine's open flows before each event it forwards and sends `flowOpen` / `flowClose`
-on its own, so there is nothing to remember and the editor's list cannot drift from the truth.
+on its own, so there's nothing to remember and the editor's list can't drift from the truth.
 The one thing to know is that a flow that opens and then does nothing at all isn't announced
 until the next event anywhere in the run.
 
@@ -228,8 +228,8 @@ Link->OnBundle = [this](const FString& Build, const FString& Data)
 `ApplyLiveBundle` compiles the pushed JSON and calls `UStoryletEngine::ApplyLiveBundle`, which
 swaps the new bundle in **in place**. Your `UStoryletEngine` and `UStoryletFlow` pointers, the
 debug registration, and the link's attachment all stay valid, so there's nothing to re-bind
-(the Unreal difference from the JavaScript shape above, and the same in-place swap Patterplay
-does).
+(this is where Unreal differs from the JavaScript shape above, and it's the same in-place swap
+Patterplay does).
 It returns false with the error and leaves the run untouched if the bundle won't compile, is one
 the engine refuses to read, or belongs to another project. `UStoryletEngine::ApplyLiveBundle(NewBundle, Error)` is Blueprint-callable
 too, for a bundle you've loaded yourself.
@@ -279,7 +279,7 @@ object per text frame, UTF-8. A client sends `hello` first, and the editor ignor
 else until it has. The editor accepts one game at a time: a new connection replaces the old,
 which the editor closes with code `4000` (`"replaced"`). When the socket closes or never opens,
 try again after 1 second, doubling to at most 10 seconds, and back to 1 second once a hello
-goes; each new socket says `hello` again with the open flows, then sends every flow's board.
+is sent; each new socket says `hello` again with the open flows, then sends every flow's board.
 Queue frames only while the first socket connects. The one close not to retry is `4000`.
 Every field not listed is ignored by the receiver, so either end may add fields without a
 version bump. `v` bumps only when a listed field changes meaning.
