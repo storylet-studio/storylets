@@ -9,6 +9,7 @@
 #include "Storylets/JsonParse.h"
 #include "Storylets/JsonValue.h"
 #include "UObject/Package.h" // GetTransientPackage() - not transitively available in the Game target
+#include "UObject/AssetRegistryTagsContext.h" // FAssetRegistryTagsContext - the Game target has no AssetImportData.h to bring it in
 
 #if WITH_EDITORONLY_DATA
 #include "EditorFramework/AssetImportData.h"
