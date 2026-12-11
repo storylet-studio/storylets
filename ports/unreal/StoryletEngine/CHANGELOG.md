@@ -4,6 +4,8 @@ All notable changes to Storylet Engine for Unreal are documented here. The Story
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-11
+
 ### Fixed
 
 - **Packaging a game works again.** 1.1.2 added a line that only compiled in the editor, so packaging a game (for Windows, Mac, or any platform) stopped with a compile error in the bundle code, `use of undefined type 'FAssetRegistryTagsContext'`. Playing in the editor wasn't affected.
