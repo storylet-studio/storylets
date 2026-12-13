@@ -71,7 +71,7 @@ namespace livelinkreconnect
     {
         // The Hamlet the fixture plays: a real bundle, so boards and flows are real.
         const BundlePtr bundle = ParseBundle(JsonParser(
-            livelinkfixture::readFile(root + "/packages/play-helpers/demo/the-hamlet.storyletsc")).parse());
+            livelinkfixture::readFile(root + "/packages/runtime/demo/the-hamlet.storyletsc")).parse());
         const auto engineWith = [bundle](std::vector<std::string> flows)
         {
             EngineOptions opts;
