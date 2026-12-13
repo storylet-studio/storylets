@@ -4,6 +4,8 @@ The **JS reference runtime**, one of the four Storylet Engine runtimes. The four
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-13
+
 ### Changed
 
 - **The helpers now come with the runtime.** Import them from `@storylet-studio/runtime/helpers` and remove `@storylet-studio/play-helpers`, which isn't published any more. The helpers themselves haven't changed: save and load, the state logger, Live Link, the examiners, and `createWorldContainer` all work as before. The Unity, Unreal, and Godot runtimes already carried theirs inside the plugin.
