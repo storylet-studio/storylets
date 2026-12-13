@@ -4,6 +4,10 @@ The Hamlet client is released by tagging `hamlet-vX.Y.Z`, which builds it and at
 
 ## [Unreleased]
 
+### Changed
+
+- **The Hamlet (Patter Version) on Patterplay 1.1** (web 1.1.3, Godot 1.1.2, Unity 1.1.1, Unreal 1.1.2), in place of 1.0.5. The Unreal project now packages a Game target, and a bundle reimports from the Content Browser again. Nothing changes how the Hamlet plays.
+
 ## [1.0.2] - 2026-11-21
 
 ### Changed
