@@ -22,7 +22,7 @@ See "The npm packages" below.
 
 **Bare `v*` tags belong to Storyletter alone, and this is load-bearing rather than tidiness.**
 electron-builder's GitHub publisher can only target a `v<version>` tag, and electron-updater
-walks the releases feed skipping any tag that is not plain semver, so `cli-v*` releases are
+walks the releases feed skipping any tag that isn't plain semver, so `cli-v*` releases are
 invisible to it. That is exactly what we want. Never give another deliverable a bare `v*` tag:
 a non-Storyletter release would take GitHub's "Latest" badge, it would have no `latest.yml`,
 and Check for Updates would then 404. Patterpad learned this the hard way.
@@ -70,7 +70,7 @@ npm run release:npm -- --yes
 ```
 
 **Merging with YOUR credentials is load-bearing, which is why this is a local script and not a
-workflow step.** A push made with `GITHUB_TOKEN` does not trigger further workflow runs, so a
+workflow step.** A push made with `GITHUB_TOKEN` doesn't trigger further workflow runs, so a
 pipeline that merged its own Version Packages PR would land the bumped manifests on main and never
 publish them. With no PR open it says which state you are in: unpushed commits, changesets on main
 with the workflow still running, or genuinely nothing pending.
@@ -93,7 +93,7 @@ failing, so a break there reaches a human by hand instead of going red.
 1. Update `packages/studio/package.json`'s version.
 2. Write the matching section in `packages/studio/CHANGELOG.md`, headed `## [X.Y.Z]`. **The
    workflow reads this section as the release notes and fails if it is missing**, which is
-   deliberate: a release with no notes is not finished.
+   deliberate: a release with no notes isn't finished.
 3. Tag and push:
 
    ```sh
@@ -271,7 +271,7 @@ runtime's and the helpers' copies reach npm with their next `bump:play` release.
 ### The runtime pair and a model bump
 
 `@storylet-studio/runtime` and `@storylet-studio/play-helpers` depend on `@storylet-studio/model`
-through the wide range `>=0.1.0 <1.0.0`, not a caret, so a model MINOR does not cascade a patch
+through the wide range `>=0.1.0 <1.0.0`, not a caret, so a model MINOR doesn't cascade a patch
 bump into them: their versions are the four runtimes' version and come only from `npm run
 bump:play`. A caret let the first Version Packages PR (2026-09-04) propose runtime 0.4.1 with an
 empty changelog, which the lockstep forbids. The runtime's dependency on `@storylet-studio/dialect`
@@ -323,7 +323,7 @@ These are written down so nobody has to rediscover them.
 
 - The release exists, is not a draft, and carries every OS's installers.
 - For a `v*` release only: `latest-mac.yml`, `latest.yml` and `latest-linux.yml` are attached.
-  Without them Check for Updates cannot work.
+  Without them Check for Updates can't work.
 - GitHub's "Latest" badge is on the Storyletter release, not on a `cli-v*` one.
 
 **npm caches package metadata**, so if you ever do publish to the registry, a plain `npm view`
