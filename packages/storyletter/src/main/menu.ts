@@ -260,7 +260,7 @@ export function refreshMenu(
         // Any other window (Search, Coverage, Links, the Board) has no project
         // history of its own, so it gets the native text undo, as Select All
         // does: sent on, Cmd+Z there undid a project edit behind it (Patterpad's
-        // rule, patter ee3b612).
+        // rule, patter a060e5c).
         {
           ...EDIT_MENU.undo,
           ...(project.undo ? { label: `${EDIT_MENU.undo.label} ${project.undo}` } : {}),

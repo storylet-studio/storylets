@@ -52,7 +52,7 @@ export default defineConfig({
   },
   test: {
     exclude: [...configDefaults.exclude, ...(withPatter ? [] : ["packages/runtime/test/with-patter/**"])],
-    // No test reaches a real Perforce server (test-support/no-p4.ts says why; Patter f2540de1).
+    // No test reaches a real Perforce server (test-support/no-p4.ts says why; Patter 952cba47).
     setupFiles: ["./test-support/no-p4.ts"],
   },
 });

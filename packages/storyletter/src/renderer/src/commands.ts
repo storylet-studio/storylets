@@ -96,7 +96,7 @@ export function createCommands(ctx: CommandsContext) {
   async function undoRedo(which: "undo" | "redo", project = false): Promise<void> {
     // Typing in the focused field is undone there first, by the page's own text
     // undo, and its row commits the result as it commits any typing: the screen
-    // and the file stay in step (Patterpad's rule, patter ee3b612). In a dialog,
+    // and the file stay in step (Patterpad's rule, patter a060e5c). In a dialog,
     // Settings or the identity fields too, which have no project step at all.
     if (!project && fieldUndo.route(which) === "field") { document.execCommand(which); return; }
     if (!session.project) return;

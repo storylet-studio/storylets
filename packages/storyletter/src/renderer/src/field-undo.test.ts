@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Undo undoes what you're looking at (Patterpad's rule, patter ee3b612): Cmd+Z while typing in a field undid
+// Undo undoes what you're looking at (Patterpad's rule, patter a060e5c): Cmd+Z while typing in a field undid
 // the project's last step and left the typed text on screen, so the screen and the file disagreed. A focused
 // text field with typing of its own since it was focused takes Undo itself; Redo goes to it only after an undo
 // there; everything else is the project's history.

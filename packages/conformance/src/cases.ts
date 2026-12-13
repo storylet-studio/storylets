@@ -1490,7 +1490,7 @@ export const fixtures: Fixtures = {
 
     // A bound scope's unset name reads its declared default (its own `default`,
     // else its type's), as it would with nothing bound: binding a World never
-    // turns a default into unset (Patterplay 1.0.5's rule, patter 6f46c953, so
+    // turns a default into unset (Patterplay 1.0.5's rule, patter 9fa7b577, so
     // both engines read one shared @world alike). A name the game has set reads
     // the game's value; a story write lands in the game's store.
     { name: "a bound host scope's unset name reads its declared default, a name the game set reads its value, and a story write lands in the game's store",

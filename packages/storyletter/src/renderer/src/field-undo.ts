@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Undo undoes what you're looking at (Patterpad's rule, patter ee3b612).
+// Undo undoes what you're looking at (Patterpad's rule, patter a060e5c).
 //
 // Edit > Undo went to the project's history wherever the focus was, so Cmd+Z
 // while typing in a field undid the project's last step, and the field, which a

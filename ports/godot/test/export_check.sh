@@ -18,7 +18,7 @@
 #      ships once and both routes below work.
 #   2. An exported pack must contain the bundle, and the game must play its first beat from it.
 #   3. In that pack, `load("res://game.storyletsc")` must give a StoryletBundleResource whose json_text is
-#      the raw file. skip() alone dropped the remap, so load() returned null in every build (expr 1eee7cd).
+#      the raw file. skip() alone dropped the remap, so load() returned null in every build (expr 1bf0cc3).
 #
 # The pack is run from a directory with NO project.godot above it. Getting that wrong makes the test
 # read the source tree instead of the pack, which is how three of my earlier results said "fine" about

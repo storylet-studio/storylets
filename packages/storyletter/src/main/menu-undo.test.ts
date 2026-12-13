@@ -1,6 +1,6 @@
 // Edit > Undo and Redo always went to the main window, whichever window had the focus, so Cmd+Z in the
 // Search, Coverage or Links window, or on the Board, undid a project edit behind it. Another window gets its
-// own text undo, as Select All already did, and as Patterpad's menu does (patter ee3b612); the main window
+// own text undo, as Select All already did, and as Patterpad's menu does (patter a060e5c); the main window
 // still decides for itself (commands.ts, field-undo.ts).
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
