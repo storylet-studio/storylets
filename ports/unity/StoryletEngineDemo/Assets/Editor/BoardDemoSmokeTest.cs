@@ -3,7 +3,7 @@
 // bundle assigned, then drives the same API the buttons drive (open a flow,
 // deal, play an outcome, deal again) and confirms the played card's hand
 // refilled. It is the batch-mode equivalent of opening the project and pressing
-// Play, and it is what CI runs.
+// Play, run by hand on a machine with Unity.
 //
 //   Unity -batchmode -nographics -quit \
 //     -projectPath ports/unity/StoryletEngineDemo \

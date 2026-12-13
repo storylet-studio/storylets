@@ -134,7 +134,7 @@ gate: a tag-driven release always publishes a new version, and between releases 
 The scripts that bump, tag, publish, and guard a release are shared with Patter. They have one home,
 `expr/tooling/release`, and are copied into `scripts/` here by expr's `scripts/vendor-ports.mjs`; each copy says so
 on its first line. To change one, edit it in expr, run `node scripts/vendor-ports.mjs` there, and commit both
-repos. The Ports workflow fails on a copy edited in place.
+repos. The CI workflow fails on a copy edited in place.
 
 What's particular to this repo is in `release.config.json` at the root: the npm scope, which packages are the
 tools, the order they publish in, the four runtimes and where each keeps its version, Storyletter's folder and
@@ -314,7 +314,8 @@ and goes public (and into `release.config.json`) only once its registration is i
 These are written down so nobody has to rediscover them.
 
 - Nothing at present: the runtime workflows and the Village client's have both shipped.
-  `ports.yml` stays the CI gate on every push; the `play-<engine>.yml` four do the releases.
+  No engine or port core runs on push: the ports are tested locally before a push, and the
+  `play-<engine>.yml` four gate and do the releases.
 
 ## Checking a release afterwards
 

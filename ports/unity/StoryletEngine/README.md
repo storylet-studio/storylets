@@ -50,7 +50,7 @@ dotnet run --project ports/unity/TestHost
 
 It loads `packages/conformance/corpus.json`, runs the four case families (expressions, specificity, peek, scripted) exactly as documented in `packages/conformance/src/runner.ts`, replays the Live Link fixture (`packages/conformance/live-link/`) through `StoryletLiveLink` over a fake socket and compares the frames byte for byte, prints a per-family summary and exits non-zero on any divergence from the reference expectations. `dotnet run --project ports/unity/TestHost -- --live-link-connect` runs the same script over a real socket against a listening Storyletter, for a pairing check by hand.
 
-The TestHost is the RUNTIME's gate and runs in CI (`.github/workflows/ports.yml`), because it is pure C# and needs no editor. It cannot compile the **demo**, which talks to UnityEngine - and the demo is where the 2026-08-29 audit found three `CS1503` errors that had made the scene unable to enter Play mode. So:
+The TestHost is the RUNTIME's gate, run locally before a push, because it is pure C# and needs no editor. It cannot compile the **demo**, which talks to UnityEngine - and the demo is where the 2026-08-29 audit found three `CS1503` errors that had made the scene unable to enter Play mode. So:
 
 ```sh
 npm run check:unity-demo

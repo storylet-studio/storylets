@@ -2,17 +2,16 @@
 # Compile the Unity DEMO scripts, headlessly, with the editor you already have.
 #
 # The dotnet TestHost covers the Unity RUNTIME (pure C#, no editor needed, and
-# it runs in CI). It cannot cover the demo, because the demo talks to
+# it runs locally before a push). It cannot cover the demo, because the demo talks to
 # UnityEngine - and the demo is exactly where the 2026-08-29 audit found three
 # CS1503 errors sitting unnoticed: the Live Link v2 pass moved Attach from a
 # flow to the engine and updated the link and the TestHost but not the demo, so
 # the scene could not enter Play mode.
 #
 # NO LICENCE SECRET IS INVOLVED. An installed, activated Unity compiles from the
-# command line, which is how those errors were found in the first place. The
-# UNITY_LICENSE secret in .github/workflows/ports.yml is only for a
-# GitHub-HOSTED runner, which has no Unity on it at all; a self-hosted runner on
-# a machine with Unity runs this script as it stands.
+# command line, which is how those errors were found in the first place.
+# A GitHub-HOSTED runner has no Unity on it at all, so CI cannot run this; a
+# self-hosted runner on a machine with Unity runs this script as it stands.
 #
 # Usage:  ./scripts/check-unity-demo.sh          (finds the newest Hub editor)
 #         UNITY_PATH=/path/to/Unity ./scripts/check-unity-demo.sh
