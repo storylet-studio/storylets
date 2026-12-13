@@ -270,7 +270,7 @@ func _reports_and_bytes(bundle: Dictionary, saved: String) -> void:
 
 
 ## The save helpers' @world order (2026-10-28, foundation 7 left open), as
-## play-helpers' save.test.ts has it: given the host's world, load_state puts the
+## the runtime helpers' save.test.ts has it: given the host's world, load_state puts the
 ## saved one in BEFORE the engine checks the hand it restores, so a card gated on
 ## it stays; without it the check reads the game's own world and drops the card;
 ## a refused load puts the world back. The bundles are the JS test's, expanded by

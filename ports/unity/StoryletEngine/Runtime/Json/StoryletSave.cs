@@ -1,7 +1,7 @@
 // Save-file plumbing over the .storyletsave file (storylets/savefile@1): the
 // HOST's file - the engine's envelope (storylets/save@3; storylets/save@2 and
 // storylets/save@1 still read) plus, when the host keeps one, its @world container. Mirrors
-// @storylet-studio/play-helpers' save.ts: "host saves its container once,
+// @storylet-studio/runtime/helpers' save.ts: "host saves its container once,
 // each engine saves its own envelope" (design/flows.md) folded into one file
 // for the single-host case. These helpers are the string boundary - a
 // foreign or malformed blob throws rather than corrupting a run. Pure (no
@@ -66,7 +66,7 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>Capture the whole engine (and the host's @world values, if
         /// given) as the tagged save-file OBJECT.
         ///
-        /// Four verbs, in Patterplay's pairing (patter play-helpers save.ts and
+        /// Four verbs, in Patterplay's pairing (Patter's runtime helpers save.ts and
         /// all four of its runtimes): SaveState / LoadState work on the PARSED
         /// object, SerializeState / DeserializeState on TEXT. This port matched
         /// the JS reference, and the reference did not match the family, until

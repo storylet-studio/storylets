@@ -10,7 +10,7 @@ extends SceneTree
 # silently missing. @story is shared by DEFAULT, so that was most of the state,
 # and diff_state over two such snapshots could never report a shared change.
 #
-# The reference (packages/play-helpers/src/logger.ts) reads
+# The reference (packages/runtime/src/helpers/logger.ts) reads
 # env.shared.props.story, and Unity and Unreal match it. This holds Godot to
 # the same shape, from the outside: take a snapshot, write a @story property,
 # take another, and require the diff to name it.

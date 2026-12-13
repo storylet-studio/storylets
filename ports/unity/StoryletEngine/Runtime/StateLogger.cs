@@ -4,7 +4,7 @@
 // Patterplay. This supplies what is storylets' own: which bags to watch, and the non-property
 // state (turns / cooldowns / board) as flattened paths.
 //
-// Flattened path scheme (the JS play-helpers logger's, verbatim). A property's
+// Flattened path scheme (the JS runtime helpers logger's, verbatim). A property's
 // owner segment is its GAMEID (design/engine-server.md 4.4); the three
 // non-property keys are read off the save envelope, so they name what it
 // names:

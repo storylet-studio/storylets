@@ -1,6 +1,6 @@
 // Save-file plumbing over the .storyletsave file (storylets/savefile@1: the
 // HOST's wrapper - engine envelope + @world). Mirrors the Unity port's StoryletSave and the
-// play-helpers save.ts: these helpers are the string boundary - a foreign or
+// the runtime helpers save.ts: these helpers are the string boundary - a foreign or
 // malformed blob fails with a clean error rather than corrupting a run. The
 // envelope itself lives in the pure core (parity rule: never editor-only);
 // this file only strings it. Module-private; UStoryletSave's SerializeState /

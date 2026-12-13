@@ -1,5 +1,5 @@
 // The save helpers' @world order (2026-10-28, the hands-on review's foundation
-// 7 left open): a port of play-helpers' save.test.ts "puts the saved @world into
+// 7 left open): a port of the runtime helpers' save.test.ts "puts the saved @world into
 // a container it is given before the engine loads". A load checks every held
 // card against the world it will play in, so a container handed to LoadState
 // takes the saved world FIRST; without one the check reads the game's own world

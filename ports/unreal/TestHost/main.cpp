@@ -2457,7 +2457,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
         return out;
     });
     // The save helpers' @world order (2026-10-28, foundation 7 left open), as
-    // play-helpers' save.test.ts has it: beforeLoad hands the host the saved
+    // the runtime helpers' save.test.ts has it: beforeLoad hands the host the saved
     // world BEFORE the engine checks the hand it restores, so a card gated on it
     // stays; without it the check reads the game's own world and drops the card.
     checks.emplace_back("beforeLoad hands the saved @world over before the load checks the hand", []

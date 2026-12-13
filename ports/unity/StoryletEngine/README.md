@@ -38,7 +38,7 @@ Every property value lives in a `ScopeRegistry`, one per game. Pass the game's a
 
 It runs the **Board demo**: the Hamlet bundle (`the-hamlet.storyletsc`, exported from the repo's `examples/the-hamlet.storylets`) dealt onto a board you can play. Every hand is a labelled group, every dealt card a button, every outcome beneath its card, with a transcript of each deal, play and turn. It registers the engine with `StoryletDebug` so the state window can watch it, and the same Board demo ships for Godot, Unreal and JavaScript, beat for beat. See [its README](../StoryletEngineDemo/README.md).
 
-The transliteration discipline: the C# sources keep the file split and member names of the TS reference runtime (`packages/runtime`, `packages/dialect`, `packages/model`, and the expr monorepo's `expr` / `expr-specificity` / `scoperegistry`), so a TS diff maps mechanically onto the port.
+The transliteration discipline: the C# sources keep the file split and member names of the TS reference runtime (`packages/runtime`, `packages/model`, and the expr monorepo's `expr` / `scoperegistry`), so a TS diff maps mechanically onto the port.
 
 ## Verifying the port (the TestHost)
 

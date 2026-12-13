@@ -1,5 +1,5 @@
-// The storylets expression dialect. Port of @storylet-studio/dialect
-// (packages/dialect/src/index.ts): five scopes, fixed; bare `@name` is
+// The storylets expression dialect. Port of @storylet-studio/model's dialect
+// (packages/model/src/dialect.ts): five scopes, fixed; bare `@name` is
 // `@story.name`; the function set (random, check_flags, set_flags, and the
 // play-history functions) with eval semantics carried exactly.
 

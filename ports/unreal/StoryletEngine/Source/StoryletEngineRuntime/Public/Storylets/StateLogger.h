@@ -4,7 +4,7 @@
 // Patterplay. This supplies what is storylets' own: which bags to watch, and the
 // non-property state (turns / cooldowns / board) as flattened paths.
 //
-// Flattened path scheme (the JS play-helpers logger's, verbatim):
+// Flattened path scheme (the JS runtime helpers logger's, verbatim):
 //   world.x / story.x / box.<gameId>.x / deck.<gameId>.x / hand.<gameId>.x /
 //   value.<gameId>.x  the property half, addressed as getProperty addresses it (4.4)
 //   turn:<boxGameId>       per-box clocks

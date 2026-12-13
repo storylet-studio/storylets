@@ -5,7 +5,7 @@
 # of its own (OBSERVE-ONLY: the game stays in control, the editor is a passive
 # mirror); freshly compiled bundles come DOWN after a save, so the run picks
 # up the edit without restarting (apply_live_bundle does the swap). The
-# GDScript parity of the JS @storylet-studio/play-helpers createLiveLink, same
+# GDScript parity of the JS @storylet-studio/runtime/helpers createLiveLink, same
 # `storyletengine/debug@1` wire protocol, held to the same shared fixture
 # (packages/conformance/live-link/).
 #

@@ -654,7 +654,7 @@ public:
 	bool ApplyLiveBundle(UStoryletBundle* NewBundle, FString& OutError);
 
 	/** ApplyLiveBundle, handing back the swap's LoadReport in OutReport (the
-	 *  play-helpers applyLiveBundle result's `report`): the cards the edit
+	 *  the runtime helpers applyLiveBundle result's `report`): the cards the edit
 	 *  knocked off the board and the properties it dropped, defaulted or
 	 *  retyped. A default report when the swap is refused. */
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine|Live Link")
@@ -664,7 +664,7 @@ public:
 	//
 	// The .storyletsave string boundary is UStoryletSave (StoryletSave.h), a
 	// Blueprint function library over this engine - the parity of Patterplay's
-	// UPatterSave, Unity's StoryletSave and play-helpers' save.ts.
+	// UPatterSave, Unity's StoryletSave and the runtime helpers' save.ts.
 
 	// --- the run's trace and log ---------------------------------------------------
 

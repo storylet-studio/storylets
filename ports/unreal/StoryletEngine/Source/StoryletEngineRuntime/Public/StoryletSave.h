@@ -2,7 +2,7 @@
 // string, and back. A thin veneer over the std core's Storylets/Save.h so
 // Blueprint-only games can save and load without touching C++ - the parity of
 // Patterplay's UPatterSave, Unity's StoryletSave, Godot's StoryletSave and
-// play-helpers' save.ts.
+// the runtime helpers' save.ts.
 //
 // The file is the HOST's (storylets/savefile@1): the engine's envelope
 // (storylets/save@3; @1 and @2 still load) plus its @world values, because a bound

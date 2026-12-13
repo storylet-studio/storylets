@@ -4,7 +4,7 @@
 // so the editor's Board shows the game's run instead of its own (OBSERVE-ONLY:
 // the game stays in control, the editor is a passive mirror); freshly compiled
 // bundles come DOWN after a save, so the run picks up the edit without
-// restarting. The Unreal parity of play-helpers' createLiveLink, same
+// restarting. The Unreal parity of the runtime helpers' createLiveLink, same
 // `storyletengine/debug@1` wire protocol, the frames built by the std-only
 // storylets::LiveLinkClient (Storylets/LiveLink.h) this class owns a socket
 // for; the Patterplay FPatterDebugLink shape.
@@ -119,7 +119,7 @@ public:
 	static bool ApplyLiveBundle(UStoryletEngine* Engine, const FString& Data, FString& OutError);
 
 	/** The same, handing back the swap's LoadReport in OutReport
-	 *  (play-helpers' applyLiveBundle result `report`): what the edit cost the
+	 *  (the runtime helpers' applyLiveBundle result `report`): what the edit cost the
 	 *  run. A default report when the bundle is refused. */
 	static bool ApplyLiveBundle(UStoryletEngine* Engine, const FString& Data, FString& OutError, FStoryletLoadReport& OutReport);
 

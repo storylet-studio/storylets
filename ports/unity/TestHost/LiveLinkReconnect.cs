@@ -1,5 +1,5 @@
 // The Live Link reconnects (the rule shared with Patter's debug link; the JS
-// reference is play-helpers' "the Live Link reconnects until the game closes
+// reference is the runtime helpers' "the Live Link reconnects until the game closes
 // it"). Two halves:
 //
 // - Driven: the retry policy lives in StoryletLiveLink itself, so a hand-driven

@@ -139,7 +139,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             Console.WriteLine($"durable: {durable.Passed}/{durable.Total}");
 
             // The save helpers' @world order, from the game's side: the port of
-            // play-helpers' save.test.ts (the container takes the saved world before
+            // the runtime helpers' save.test.ts (the container takes the saved world before
             // the load checks the hand; a refused load puts it back).
             var saves = SaveHelpers.Run();
             foreach (var f in saves.Failures) { _fails++; Console.Error.WriteLine($"  FAIL [save helpers] {f}"); }

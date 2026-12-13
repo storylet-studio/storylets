@@ -1,6 +1,6 @@
 @tool   # editor-reachable: the bundle inspector plugin resolves bundles in the
         # editor, where a non-tool script loads as a placeholder
-# The storylets expression dialect - port of @storylet-studio/dialect. Five
+# The storylets expression dialect - port of @storylet-studio/model's dialect. Five
 # scopes, fixed (Reboot 3); a missing property in a PRESENT scope is always an
 # error (every property is declared with a default, so absence means a publish
 # bug, a drifted save, or a foreign scope the host never fed - schema 6.2).

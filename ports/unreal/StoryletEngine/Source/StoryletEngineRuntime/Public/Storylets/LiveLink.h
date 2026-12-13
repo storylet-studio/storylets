@@ -1,6 +1,6 @@
 // The Live Link client (design/live-link.md), the socket-free half: the
 // frames a game sends Storyletter and the order it sends them in, as the
-// reference client does (packages/play-helpers/src/live-link.ts). Std-only,
+// reference client does (packages/runtime/src/helpers/live-link.ts). Std-only,
 // like everything under Storylets/: the host owns the WebSocket and feeds
 // this class its open / close / message events; this class hands back every
 // string to put on the wire through a sink. That split is what lets the

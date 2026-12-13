@@ -7,7 +7,7 @@
 //
 // Pure std, self-sufficient, and PUBLIC - the parity member every runtime
 // carries under the same two names (serializeState / deserializeState; JS
-// play-helpers, Unity StoryletSave, Godot StoryletSave, and Patter's own
+// the runtime helpers, Unity StoryletSave, Godot StoryletSave, and Patter's own
 // Patter/Save.h). It used to live UE-side under different names, which meant
 // the clang TestHost never exercised it and two faults in it reached an
 // Unreal build before anything noticed.

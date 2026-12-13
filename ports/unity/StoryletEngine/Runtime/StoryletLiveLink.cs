@@ -5,7 +5,7 @@
 // own (observe-only: the editor never drives the game); freshly compiled
 // bundles come DOWN after a save, so the run picks up the edit without
 // restarting (StoryletLiveBundle in the Json layer does the swap). The C#
-// parity of @storylet-studio/play-helpers' createLiveLink, same
+// parity of @storylet-studio/runtime/helpers' createLiveLink, same
 // `storyletengine/debug@1` wire protocol, and the shape of Patterplay's
 // PatterDebugLink: a worker-thread ClientWebSocket, frames queued until the
 // socket opens, an inbox the game drains from its own Update().

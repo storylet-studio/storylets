@@ -19,7 +19,7 @@
 #   var world = StoryletSave.deserialize_state(engine, json)  # null on refusal;
 #   # the host applies the returned world values to its container.
 #
-# FOUR VERBS, in Patterplay's pairing (patter play-helpers save.ts, and the
+# FOUR VERBS, in Patterplay's pairing (Patter's runtime helpers save.ts, and the
 # same in all four of its runtimes): save_state / load_state work on the
 # PARSED Dictionary, serialize_state / deserialize_state work on TEXT. So
 # deserialize_state takes an engine and restores - it is the text twin of
