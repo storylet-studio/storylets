@@ -13,6 +13,9 @@ jobs:
         uses: actions/checkout@v5
         with:
           path: storylets
+          # The whole history and the tags: the release-notes guard compares against the commit before the
+          # push and looks for the tools' tag, and skips itself when it can find neither.
+          fetch-depth: 0
       # tsconfig + vitest alias @wildwinter/expr to a sibling ../expr checkout (dev tests
       # against its source, not the published version). Mirror that here so CI sees the same.
       - name: Checkout @wildwinter/expr (sibling source)
