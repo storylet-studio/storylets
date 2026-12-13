@@ -17,7 +17,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { canonicalStringify, parseSource, serialiseBundle } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource, serialiseBundle } from "@storylet-studio/core";
 import type { Bundle } from "@storylet-studio/model";
 import { runExport } from "../src/export.js";
 import type { ExportResult } from "../src/export.js";

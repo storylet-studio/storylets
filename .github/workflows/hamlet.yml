@@ -63,7 +63,7 @@ jobs:
         working-directory: storylets
         run: npx vitest run packages/hamlet-client
 
-      # The client copies in the browser drop-in that @storylet-studio/play-helpers builds,
+      # The client copies in the browser drop-in that @storylet-studio/runtime builds,
       # so the libraries are built EXPLICITLY here. The test step above happens to build
       # them too, but a release should not rest on a side effect of its own gate.
       - name: Build the libraries the client copies from

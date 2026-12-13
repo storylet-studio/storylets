@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { compileProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
 import { Engine } from "@storylet-studio/runtime";
 import { SHARD_EXTENSIONS, isSpatial } from "@storylet-studio/model";
 import { boxMap } from "../src/map.js";

@@ -15,7 +15,7 @@
 import { describe, expect, it } from "vitest";
 import { ScopeRegistry, readScopeRegistrySpec } from "@wildwinter/scoperegistry";
 import { Engine as PatterEngine } from "@patterkit/runtime";
-import { exportBundle } from "@patterkit/compiler";
+import { exportBundle } from "@patterkit/core";
 import type { ProjectFile, Scene, LocaleFile } from "@patterkit/model";
 import { expandBundle } from "@storylet-studio/conformance";
 import { Engine as StoryletEngine } from "../../src/index.js";

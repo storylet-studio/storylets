@@ -1,4 +1,4 @@
-export { newId, slug } from "./ids.js";
+export { newId, slug } from "@storylet-studio/core";
 export type { PlannedBinaryWrite, PlannedFileWrite, PlannedWrite } from "./write.js";
 export { isBinaryWrite } from "./write.js";
 export { findProjectDir, loadProject } from "./load.js";
@@ -112,7 +112,7 @@ export { runUnpack, runUnpackMerge, isUnsafeEntry, UnsafeEntryError } from "./un
 export type { ProvenanceCheck } from "./unpack.js";
 export type { MergedShard, UnpackMergeResult, UnpackResult } from "./unpack.js";
 export type { MergeFileType, MergeResult, Conflict, Warning, ConflictKind } from "./merge.js";
-export type { Issue } from "@storylet-studio/compiler";
-export { parseSource, canonicalStringify } from "@storylet-studio/compiler";
+export type { Issue } from "@storylet-studio/core";
+export { parseSource, canonicalStringify } from "@storylet-studio/core";
 
 export { reachabilityIssues } from "./reachability.js";

@@ -19,8 +19,8 @@
 // ---------------------------------------------------------------------------
 
 import { join } from "node:path";
-import { canonicalStringify } from "@storylet-studio/compiler";
-import type { SourceDeck } from "@storylet-studio/compiler";
+import { canonicalStringify } from "@storylet-studio/core";
+import type { SourceDeck } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS, effectiveGameId } from "@storylet-studio/model";
 import type { Card, DeckShard, Outcome } from "@storylet-studio/model";
 import type { LoadedProject } from "./load.js";

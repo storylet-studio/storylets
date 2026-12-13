@@ -1,0 +1,137 @@
+{
+  "$comment": "What the shared release scripts need to know about this repo. The scripts are vendored from expr/tooling/release; scripts/lib/release-config.mjs explains each field.",
+  "repo": "storylet-studio/storylets",
+  "scope": "@storylet-studio",
+  "tools": {
+    "label": "Storylets tools",
+    "packages": [
+      "model",
+      "core",
+      "with-patter",
+      "ops",
+      "cli"
+    ],
+    "cli": "cli",
+    "pinFollowers": [
+      "packages/storyletter"
+    ]
+  },
+  "publishOrder": [
+    "model",
+    "core",
+    "runtime",
+    "with-patter",
+    "ops",
+    "cli"
+  ],
+  "app": {
+    "label": "Storyletter",
+    "dir": "packages/storyletter",
+    "workflow": "storyletter.yml",
+    "shipsMarkdown": true
+  },
+  "play": {
+    "label": "Storylet Engine",
+    "js": {
+      "package": "runtime",
+      "floors": [
+        "model"
+      ],
+      "rangedBy": "ops",
+      "pinnedBy": [
+        "packages/storyletter"
+      ]
+    },
+    "corpus": [
+      "packages/conformance/corpus.json",
+      "packages/conformance/expr-corpus.json",
+      "packages/conformance/registry-corpus.json"
+    ],
+    "runtimes": [
+      {
+        "key": "js",
+        "name": "JS",
+        "kind": "npm",
+        "manifest": "packages/runtime/package.json",
+        "changelog": "packages/runtime/CHANGELOG.md",
+        "source": [
+          "packages/runtime"
+        ],
+        "constant": {
+          "rel": "packages/runtime/src/version.ts",
+          "pattern": "^export const STORYLET_ENGINE_VERSION = \"([^\"]*)\";$"
+        }
+      },
+      {
+        "key": "unity",
+        "name": "Unity",
+        "kind": "upm",
+        "manifest": "ports/unity/StoryletEngine/package.json",
+        "changelog": "ports/unity/StoryletEngine/CHANGELOG.md",
+        "source": [
+          "ports/unity/StoryletEngine",
+          "ports/unity/StoryletEngineDemo"
+        ],
+        "constant": {
+          "rel": "ports/unity/StoryletEngine/Runtime/StoryletEngineVersion.cs",
+          "pattern": "^\\s*public const string Current = \"([^\"]*)\";$"
+        }
+      },
+      {
+        "key": "unreal",
+        "name": "Unreal",
+        "kind": "uplugin",
+        "manifest": "ports/unreal/StoryletEngine/StoryletEngine.uplugin",
+        "changelog": "ports/unreal/StoryletEngine/CHANGELOG.md",
+        "source": [
+          "ports/unreal/StoryletEngine",
+          "ports/unreal/StoryletEngineDemo"
+        ],
+        "constant": {
+          "rel": "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Version.h",
+          "pattern": "^\\s*inline constexpr const char\\* StoryletEngineVersion = \"([^\"]*)\";$"
+        }
+      },
+      {
+        "key": "godot",
+        "name": "Godot",
+        "kind": "godot",
+        "manifest": "ports/godot/addons/storyletengine/plugin.cfg",
+        "changelog": "ports/godot/addons/storyletengine/CHANGELOG.md",
+        "source": [
+          "ports/godot/addons/storyletengine"
+        ],
+        "constant": {
+          "rel": "ports/godot/addons/storyletengine/runtime/storylet_engine_version.gd",
+          "pattern": "^const CURRENT := \"([^\"]*)\"$"
+        }
+      }
+    ]
+  },
+  "shippedMarkdown": [
+    "packages/runtime/README.md",
+    "packages/runtime/CHANGELOG.md",
+    "ports/unity/StoryletEngine/README.md",
+    "ports/unity/StoryletEngine/CHANGELOG.md",
+    "ports/unity/StoryletEngineDemo/README.md",
+    "ports/unreal/StoryletEngine/README.md",
+    "ports/unreal/StoryletEngine/CHANGELOG.md",
+    "ports/unreal/StoryletEngineDemo/README.md",
+    "ports/godot/addons/storyletengine/README.md",
+    "ports/godot/addons/storyletengine/CHANGELOG.md",
+    "packages/hamlet-client/README.md",
+    "packages/hamlet-client/CHANGELOG.md",
+    "packages/hamlet-client/plain/README.md",
+    "ports/unity/HamletDemo/README.md",
+    "ports/unreal/HamletDemo/README.md",
+    "ports/godot/HamletDemo/README.md",
+    "packages/village-client/README.md",
+    "packages/village-client/CHANGELOG.md",
+    "examples/the-hamlet.storylets/README.md",
+    "examples/the-hamlet-patter.storylets/README.md",
+    "examples/the-village.storylets/README.md",
+    "examples/port-meridian.storylets/README.md",
+    "examples/the-hamlet.patter/README.md",
+    "examples/the-hamlet.patter/vcs-setup.md"
+  ]
+}

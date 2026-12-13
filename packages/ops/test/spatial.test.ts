@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import type { SourceBox, SourceProject } from "@storylet-studio/compiler";
+import type { SourceBox, SourceProject } from "@storylet-studio/core";
 import { PROJECTMAP_SCHEMA } from "@storylet-studio/model";
 import type { TagGroup } from "@storylet-studio/model";
 import { runValidate } from "../src/validate.js";

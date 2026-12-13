@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/core";
 import type { BoxShard, DeckShard, HandsShard } from "@storylet-studio/model";
 import { loadProject } from "../src/load.js";
 import { planPins } from "../src/pin.js";

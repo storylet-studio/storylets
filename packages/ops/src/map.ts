@@ -24,8 +24,8 @@
 // ---------------------------------------------------------------------------
 
 import { join } from "node:path";
-import { boxMapOf, canonicalStringify } from "@storylet-studio/compiler";
-import type { SourceBox, SourceProject } from "@storylet-studio/compiler";
+import { boxMapOf, canonicalStringify } from "@storylet-studio/core";
+import type { SourceBox, SourceProject } from "@storylet-studio/core";
 import { MAP_SCHEMA, PROJECTMAP_SCHEMA, SHARD_EXTENSIONS } from "@storylet-studio/model";
 import type { BoxMap, Frame, MapShard, ProjectMapShard, TagGroup, ViewPoint } from "@storylet-studio/model";
 import type { PlannedWrite } from "./write.js";

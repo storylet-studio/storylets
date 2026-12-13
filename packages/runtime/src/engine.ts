@@ -82,7 +82,7 @@
 import { deserialiseAst, evaluate, valueFits } from "@wildwinter/expr";
 import type { EvalContext, ExprNode, ScalarValue, ScopeResolver } from "@wildwinter/expr";
 import { matchedSpecificity } from "@wildwinter/expr-specificity";
-import { storyletsDialect, NEVER_PLAYED } from "@storylet-studio/dialect";
+import { storyletsDialect, NEVER_PLAYED } from "@storylet-studio/model";
 
 /** The play-history indexes' key for one (box, group, tag) triple.
  *
@@ -102,7 +102,7 @@ import { storyletsDialect, NEVER_PLAYED } from "@storylet-studio/dialect";
 const tagKey = (boxId: string, groupId: string, tagId: string): string =>
   `${boxId}\u001f${groupId}\u001f${tagId}`;
 
-import type { StoryletsHost } from "@storylet-studio/dialect";
+import type { StoryletsHost } from "@storylet-studio/model";
 import {
   BUNDLE_SCHEMA, BUNDLE_SCHEMAS, PLACE_GROUP, bundleHostScopes, allTagGroups, ambiguousValueAddressMessage, effectiveGameId, groupsOfBox,
   isHoleRef, parseHoleRef, valueAddresses, zoneQualifiedValueAddressMessage,

@@ -70,7 +70,7 @@ dealt, and is dropped then if it no longer passes.
 **JavaScript** wiring, via `applyLiveBundle` (a one-time developer task; designers just save):
 
 ```js
-import { createLiveLink, applyLiveBundle } from "@storylet-studio/play-helpers";
+import { createLiveLink, applyLiveBundle } from "@storylet-studio/runtime/helpers";
 
 let engine = new Engine(BUNDLE, { seed: 7, log: true });
 let flow = engine.openFlow("main");
@@ -132,10 +132,10 @@ on its own, so there's nothing to remember and the editor's list can't drift fro
 The one thing to know is that a flow that opens and then does nothing at all isn't announced
 until the next event anywhere in the run.
 
-**JavaScript**: `@storylet-studio/play-helpers` ships `createLiveLink`:
+**JavaScript**: `@storylet-studio/runtime/helpers` ships `createLiveLink`:
 
 ```js
-import { createLiveLink } from "@storylet-studio/play-helpers";
+import { createLiveLink } from "@storylet-studio/runtime/helpers";
 
 const link = createLiveLink({
   build: BUNDLE.content.hash,       // the build identity, from your compiled bundle

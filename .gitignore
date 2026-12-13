@@ -25,7 +25,7 @@ ports/unity/StoryletEngineDemo/*.sln
 ports/unity/StoryletEngineDemo/*.slnx
 
 # Local, uncommitted test assets for the labs (real floor plans, big images).
-packages/studio/dev/local/
+packages/storyletter/dev/local/
 
 # Packaging output. The .icns set is genuinely rebuilt by the dist scripts: the
 # mac icons are cut on the macOS runner, where sips exists. The .ico set is NOT,
@@ -33,8 +33,8 @@ packages/studio/dev/local/
 # WINDOWS runner that has no sips to run it with. Ignoring them shipped a release
 # job that failed with "cannot find specified resource doc-storyletproj.ico".
 # Patter commits its .ico set for the same reason.
-packages/studio/dist/
-packages/studio/build/*.icns
+packages/storyletter/dist/
+packages/storyletter/build/*.icns
 
 # The Hamlet client's fetched copy of Patter's browser file (pinned release; see its build.mjs)
 packages/hamlet-client/vendor/

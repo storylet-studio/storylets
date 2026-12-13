@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { mkdtempSync, cpSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseSource } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
 import type { DeckShard } from "@storylet-studio/model";
 import { loadProject } from "../src/load.js";
 import { runReplace } from "../src/replace.js";

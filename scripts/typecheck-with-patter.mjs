@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const packages = ["model", "core", "dialect", "compiler", "runtime"];
+const packages = ["model", "core", "runtime"];
 const present = packages.every((p) => existsSync(new URL(`../../patter/packages/${p}/src/index.ts`, import.meta.url)));
 if (!present) {
   console.log("typecheck-with-patter: no ../patter checkout, so the combined Patter proof is skipped.");

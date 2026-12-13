@@ -8,8 +8,8 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { SHARD_EXTENSIONS } from "@storylet-studio/model";
-import { loadProjectFiles, parseProjectFiles, walkProjectFiles } from "@storylet-studio/compiler";
-import type { Issue, SourceFile, SourceProject } from "@storylet-studio/compiler";
+import { loadProjectFiles, parseProjectFiles, walkProjectFiles } from "@storylet-studio/core";
+import type { Issue, SourceFile, SourceProject } from "@storylet-studio/core";
 import { CONFLICT_SIDECAR_EXTENSION } from "./merge.js";
 import { readGameScopes } from "./game-scopes.js";
 

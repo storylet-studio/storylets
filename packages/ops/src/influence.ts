@@ -24,8 +24,8 @@
 //     influence is what `{ kind: "all" }` and the card pivot are for.
 // ---------------------------------------------------------------------------
 
-import { compileProject } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import { bundleHostScopes, effectiveGameId } from "@storylet-studio/model";
 import type { AstNode, Box, Bundle, Card, Deck, Expression } from "@storylet-studio/model";
 import { writesOf } from "./analysis-common.js";

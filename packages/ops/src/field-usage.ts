@@ -15,7 +15,7 @@
 // so `mood = calm` finds the cards that leave a calm mood alone, and says so.
 // ---------------------------------------------------------------------------
 
-import { compileProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
 import type { Bundle, FieldDecl, NodeExtensions } from "@storylet-studio/model";
 import { byDisplayOrder } from "@storylet-studio/model";
 import { fieldNameMatches, fieldValueMatches, fieldValueText, parseFieldQuery } from "@wildwinter/toolkit";

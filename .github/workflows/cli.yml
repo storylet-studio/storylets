@@ -11,8 +11,8 @@ name: CLI release
 # when the suite gave the two of them something to share.
 #
 # attached to a GitHub Release. The CLI also ships on npm (@storylet-studio/cli),
-# versioned and published by Changesets with the other packages; this tag flow
-# comes after that, cut by `npm run release:cli` (or the last step of `ship:cli`)
+# versioned with the other tools by `npm run bump:tools`; this tag flow
+# comes after that, cut by `npm run release:cli` (or `npm run release:tools -- <version> --cli`)
 # once npm serves the version, as Patter's is. Tagging `cli-vX.Y.Z` builds the binaries via
 # Bun --compile and uploads them as release assets. The macOS binaries are
 # Developer-ID signed on the macOS runner; Linux + Windows cross-compile on

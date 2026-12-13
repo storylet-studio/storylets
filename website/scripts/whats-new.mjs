@@ -45,7 +45,7 @@ const CARRIER = /\b\d+\.\d+\.\d+ inside\b|^nothing changed in the runtime\b/i;
 const STORYLETTER = {
   heading: "Storyletter",
   blurb: "The desktop editor. Its What's New dialog (Help menu) shows the same list in the app.",
-  file: "../packages/studio/CHANGELOG.md",
+  file: "../packages/storyletter/CHANGELOG.md",
   tag: (v) => `v${v}`,
 };
 

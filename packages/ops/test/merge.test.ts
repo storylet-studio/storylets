@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import { canonicalStringify } from "@storylet-studio/compiler";
+import { canonicalStringify } from "@storylet-studio/core";
 import { runMerge, MergeInputError, detectMergeType, MERGE_SPECS } from "../src/merge.js";
 import { unresolvedOf, withoutMark } from "@wildwinter/toolkit/extensions";
 import { readFileSync, readdirSync } from "node:fs";

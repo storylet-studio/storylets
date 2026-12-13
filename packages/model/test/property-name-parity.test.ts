@@ -48,7 +48,7 @@ describe.runIf(shellHasRule)("the property-name rules match the shell's defaults
 
 describe.runIf(!shellHasRule)("parity is pending a shell bump", () => {
   it("is only pending because the installed shell predates 0.29.0", () => {
-    const pkg = fileURLToPath(new URL("../../studio/package.json", import.meta.url));
+    const pkg = fileURLToPath(new URL("../../storyletter/package.json", import.meta.url));
     const range = (JSON.parse(readFileSync(pkg, "utf8")) as { dependencies: Record<string, string> })
       .dependencies["@wildwinter/app-shell"];
     expect(range, "app-shell dependency range").toMatch(/^\^0\.(1\d|2[0-8])\./);

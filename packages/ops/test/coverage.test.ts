@@ -7,7 +7,7 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import type {
   CoverageConfig, Card, Hand, HandTemplate, PropertyDecl, TagGroup,
 } from "@storylet-studio/model";

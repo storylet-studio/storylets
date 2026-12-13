@@ -30,8 +30,8 @@
 // obvious reading.
 // ---------------------------------------------------------------------------
 
-import { compileProject } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import type { Bundle, Expression, PropertyDecl } from "@storylet-studio/model";
 import { bundleHostScopes, effectiveGameId } from "@storylet-studio/model";
 import { disjuncts, latchOf, terms } from "@wildwinter/expr";

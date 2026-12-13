@@ -24,7 +24,7 @@
 // Pure: text in, canonical text out. The caller writes it through the VC layer.
 // ---------------------------------------------------------------------------
 
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import { EXTENSION_SCHEMA } from "@storylet-studio/model";
 import { clearUnresolved, unresolvedOf } from "@wildwinter/toolkit/extensions";
 import type { Strategy, UnresolvedEntry } from "@wildwinter/toolkit/extensions";

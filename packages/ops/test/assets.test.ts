@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 
 import { beforeEach, describe, expect, it } from "vitest";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -68,11 +68,11 @@ describe("an image's size, from its header", () => {
   it("reads a real PNG, including a 2816-wide one", () => {
     // The site plan in dev/local when there is one (gitignored, so skipped in CI);
     // otherwise the repo's own PNGs, which are real encoder output either way.
-    const local = fileURLToPath(new URL("../../studio/dev/local/site.png", import.meta.url));
+    const local = fileURLToPath(new URL("../../storyletter/dev/local/site.png", import.meta.url));
     if (existsSync(local)) {
       expect(imageSize(readFileSync(local))).toEqual({ width: 2816, height: 1536 });
     }
-    const icon = fileURLToPath(new URL("../../studio/build/icon.png", import.meta.url));
+    const icon = fileURLToPath(new URL("../../storyletter/build/icon.png", import.meta.url));
     if (existsSync(icon)) {
       const size = imageSize(readFileSync(icon));
       expect(size?.width).toBeGreaterThan(0);

@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { parseSource } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS } from "@storylet-studio/model";
 import type { VcsKind } from "@storylet-studio/model";
 import {

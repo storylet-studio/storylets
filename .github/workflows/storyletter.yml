@@ -85,7 +85,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           awk -v ver="$version" 'index($0, "## [" ver "]") == 1 {f=1; next} /^## \[/ {f=0} f' \
-            packages/studio/CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
+            packages/storyletter/CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
           [ -s "$RUNNER_TEMP/release-notes.md" ] || { echo "no changelog section for ${version}"; exit 1; }
           # A rerun of this job reuses a draft it can see for the tag; failing that it makes one.
           id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
@@ -135,9 +135,9 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
-          manifest=$(node -p "require('./packages/studio/package.json').version")
+          manifest=$(node -p "require('./packages/storyletter/package.json').version")
           [ "$manifest" = "$version" ] || { echo "package.json says $manifest but the tag says $version"; exit 1; }
-          grep -q "^## \[${version}\] - [0-9]" packages/studio/CHANGELOG.md \
+          grep -q "^## \[${version}\] - [0-9]" packages/storyletter/CHANGELOG.md \
             || { echo "CHANGELOG.md has no dated ${version} section"; exit 1; }
       # Apple's Developer ID G2 intermediate. A Developer ID certificate issued since Apple moved to its
       # G2 authority chains through it (the one made in October 2026, valid to 2031, does), and a runner
@@ -159,7 +159,7 @@ jobs:
           rm /tmp/DeveloperIDG2CA.cer
       - name: Build and sign
         working-directory: storylets
-        run: npm run -w @storylet-studio/studio ${{ matrix.script }} -- --publish never
+        run: npm run -w @storylet-studio/storyletter ${{ matrix.script }} -- --publish never
         env:
           # macOS signing + notarisation, SCOPED TO THE MAC JOB ONLY. These are not
           # no-ops elsewhere: on Windows electron-builder reads CSC_LINK as an
@@ -177,7 +177,7 @@ jobs:
       # Spaces become dashes, as electron-builder names them on GitHub and as latest*.yml
       # refers to them. An asset already there (a rerun) is replaced.
       - name: Upload to the draft release
-        working-directory: storylets/packages/studio/dist
+        working-directory: storylets/packages/storyletter/dist
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

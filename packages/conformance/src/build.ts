@@ -20,7 +20,7 @@
 
 import { compile } from "@wildwinter/expr";
 import type { Dialect, Expression } from "@wildwinter/expr";
-import { storyletsDialect, storyletsDialectWith } from "@storylet-studio/dialect";
+import { storyletsDialect, storyletsDialectWith } from "@storylet-studio/model";
 import { BUNDLE_SCHEMA, BUNDLE_SCHEMA_V0, BUNDLE_SCHEMA_V1, PLACE_GROUP } from "@storylet-studio/model";
 import type {
   Bundle, Box, Card, Deck, Hand, HandTemplate, NodeExtensions, Outcome, PropertyDecl, TagGroup,

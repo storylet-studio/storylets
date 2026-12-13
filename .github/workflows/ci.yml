@@ -41,10 +41,9 @@ jobs:
       - run: npm run typecheck
         working-directory: storylets
       # The backstop for the pre-push hook, which is local-only and skippable with
-      # --no-verify. A published package whose source moves with no changeset keeps its
-      # version while its build changes, so the registry would serve one build under a
-      # version number the repo has given to another.
-      - name: Every published package that moved has a changeset
+      # --no-verify. Tools source that moves with nothing under "## [Unreleased]" in a tools
+      # CHANGELOG is a change nobody has said will be released (scripts/release-guard.mjs).
+      - name: Changed tools source has release notes waiting
         working-directory: storylets
         run: node scripts/release-guard.mjs "${{ github.event.before }}" "${{ github.sha }}"
         if: github.event_name == 'push'

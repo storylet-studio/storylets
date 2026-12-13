@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { parseSource } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
 
 const examples = fileURLToPath(new URL("../../../examples/", import.meta.url));
 const plain = join(examples, "the-hamlet.storylets");

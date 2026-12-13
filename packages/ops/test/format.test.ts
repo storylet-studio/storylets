@@ -10,7 +10,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import type { ViewShard } from "@storylet-studio/model";
 import { loadProject } from "../src/load.js";
 import { runFormat } from "../src/format.js";

@@ -2025,3 +2025,6 @@ export * from "./comments.js";
 
 // Guessing a property's type from what an outcome writes: the quick fix's input.
 export * from "./infer.js";
+
+// The expression dialect: scopes, the function set, and the host callbacks the runtime supplies.
+export * from "./dialect.js";

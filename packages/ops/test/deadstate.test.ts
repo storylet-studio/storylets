@@ -13,11 +13,11 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import { compileProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
 import { runValidate } from "../src/validate.js";
 import { deadStateIssues } from "../src/deadstate.js";
 import type { LoadedProject } from "../src/load.js";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 
 interface Card { id: string; gameId?: string; condition?: string; priority?: number; redraw?: string;
   outcomes: { id: string; gameId?: string; changes: Record<string, string> }[] }

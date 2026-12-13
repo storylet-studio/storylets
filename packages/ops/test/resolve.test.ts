@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
-import type { SourceBox, SourceProject } from "@storylet-studio/compiler";
+import type { SourceBox, SourceProject } from "@storylet-studio/core";
 import type { LoadedProject } from "../src/load.js";
 import { loadProject } from "../src/load.js";
 import { indexProject, runResolve } from "../src/resolve.js";

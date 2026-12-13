@@ -308,8 +308,8 @@ hook it's a warning.
 backs itself is different. Nobody else holds those values, so the engine's own registry stores
 them and they go into the save. A game running Patter and the Storylet Engine side by side keeps every property,
 its host scopes included, in one registry and saves it once, so nothing is written twice. The
-`.storyletsave` file format carries a bound world's values beside the envelope, and `play-helpers`
-ships a ready-made container for games with no world state of their own (see
+`.storyletsave` file format carries a bound world's values beside the envelope, and the JS runtime's helpers
+ship a ready-made container for games with no world state of their own (see
 [JavaScript, Save and load](/play/javascript/#save-and-load)). Put the saved world back before
 the engine loads, not after, because the load checks every card it puts back in a hand against
 the world and drops any whose condition no longer holds. Each runtime's load helper does this for

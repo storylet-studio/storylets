@@ -3,7 +3,7 @@
 // the paths and the mark are exactly what a pack merge or a pull leaves behind.
 
 import { describe, expect, it } from "vitest";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import { unresolvedOf } from "@wildwinter/toolkit/extensions";
 import { runMerge } from "../src/merge.js";
 import { ResolutionError, applyResolutions, clashesOf, parseClashPath } from "../src/clashes.js";

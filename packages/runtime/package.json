@@ -31,8 +31,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./helpers": {
+      "types": "./dist/helpers.d.ts",
+      "import": "./dist/helpers.js",
+      "require": "./dist/helpers.cjs"
+    },
+    "./storyletengine.min.js": "./dist/storyletengine.min.js"
   },
+  "unpkg": "./dist/storyletengine.min.js",
+  "jsdelivr": "./dist/storyletengine.min.js",
   "files": [
     "dist",
     "README.md"
@@ -42,7 +50,6 @@
     "build": "tsup"
   },
   "dependencies": {
-    "@storylet-studio/dialect": ">=0.1.0 <2.0.0",
     "@storylet-studio/model": ">=0.1.0 <2.0.0",
     "@wildwinter/expr": "^1.0.1",
     "@wildwinter/expr-specificity": "^1.0.0"
@@ -51,6 +58,7 @@
     "@wildwinter/scoperegistry": ">=1.0.0 <2.0.0"
   },
   "devDependencies": {
+    "@wildwinter/app-shell": ">=1.0.0 <3.0.0",
     "@wildwinter/scoperegistry": ">=1.0.0 <2.0.0"
   }
 }

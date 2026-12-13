@@ -14,8 +14,8 @@ import {
   BOX_SCHEMA, DECK_SCHEMA, HANDS_SCHEMA, SPATIAL, TAGS_SCHEMA, effectiveGameId, freeGameId, freeTitle, isSpatial,
 } from "@storylet-studio/model";
 import type { BoxShard, Card, DeckShard, HandsShard, HandTemplate, TagGroup, TagsShard } from "@storylet-studio/model";
-import type { SourceProject } from "@storylet-studio/compiler";
-import { newId } from "./ids.js";
+import type { SourceProject } from "@storylet-studio/core";
+import { newId } from "@storylet-studio/core";
 import type { LoadedProject } from "./load.js";
 import type { PlannedWrite } from "./write.js";
 import { boxFolderName, boxFolderWrites } from "./box-folder.js";

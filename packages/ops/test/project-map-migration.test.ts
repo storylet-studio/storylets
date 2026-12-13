@@ -16,7 +16,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/core";
 import { backgroundsOf } from "@storylet-studio/model";
 import type { TagGroup } from "@storylet-studio/model";
 import type { FormatResult } from "../src/format.js";

@@ -1,5 +1,14 @@
 # @storylet-studio/cli
 
+From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`) share one version and release together.
+
+## [Unreleased]
+
+### Changed
+
+- **Three fewer packages to install.** The dialect is now part of `@storylet-studio/model`, the compiler is `@storylet-studio/core`, and the JS helpers are part of `@storylet-studio/runtime`, so an install of the CLI brings fewer packages with it. Every command works as before.
+- **The Storylets tools now share one version.** A change to one of `model`, `core`, `with-patter`, `ops`, and `cli` has usually meant releasing the others. From 1.2.0 they carry the same number, so you can tell at a glance that a set of them matches.
+
 ## 1.1.3
 
 ### Patch Changes

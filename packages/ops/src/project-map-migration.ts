@@ -42,8 +42,8 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { boxMapOf, canonicalStringify, describeDeclarations, sameDeclaration } from "@storylet-studio/compiler";
-import type { Issue, SourceBox, SourceProject } from "@storylet-studio/compiler";
+import { boxMapOf, canonicalStringify, describeDeclarations, sameDeclaration } from "@storylet-studio/core";
+import type { Issue, SourceBox, SourceProject } from "@storylet-studio/core";
 import {
   MAP_SCHEMA, NOTES_SCHEMA, PROJECTMAP_SCHEMA, SHARD_EXTENSIONS,
   backgroundsOf, commentsOf, contractPropertyPath, effectiveGameId, isHoleRef, isSpatial, polygonOf,

@@ -20,8 +20,8 @@ import {
 } from "@wildwinter/scoperegistry/scopes";
 import type { MergedScopes, NamedScopesFile, ScopesFile, ScopesFs, ScopesIssue } from "@wildwinter/scoperegistry/scopes";
 import type { ScopeDeclaration, ScopeRegistry } from "@wildwinter/scoperegistry";
-import { STORYLETS_SCOPES_FILE, STORYLETS_TOKEN, canonicalStringify, storyletsScopesFile, toScopeDeclaration } from "@storylet-studio/compiler";
-import type { GameScopes, Issue, SourceProject } from "@storylet-studio/compiler";
+import { STORYLETS_SCOPES_FILE, STORYLETS_TOKEN, canonicalStringify, storyletsScopesFile, toScopeDeclaration } from "@storylet-studio/core";
+import type { GameScopes, Issue, SourceProject } from "@storylet-studio/core";
 import { bundleHostScopes } from "@storylet-studio/model";
 import type { Bundle, HostScopeSpec, PropertyDecl } from "@storylet-studio/model";
 import type { LoadedProject } from "./load.js";

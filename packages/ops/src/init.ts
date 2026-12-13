@@ -18,8 +18,8 @@ import {
 } from "@storylet-studio/model";
 import type { VcsKind } from "@storylet-studio/model";
 import type { BoxShard, DeckShard, HandsShard, MapShard, ProjectMapShard, ProjectShard, PropertyDecl, TagGroup, TagsShard } from "@storylet-studio/model";
-import { canonicalStringify } from "@storylet-studio/compiler";
-import { newId, slug } from "./ids.js";
+import { canonicalStringify } from "@storylet-studio/core";
+import { newId, slug } from "@storylet-studio/core";
 import { boxFolderName, boxFolderWrites } from "./box-folder.js";
 import { systemOf, vcsConfigWrites } from "./vcs.js";
 import type { BundlePosture } from "./vcs.js";

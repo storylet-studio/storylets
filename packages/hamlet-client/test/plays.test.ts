@@ -38,9 +38,9 @@ function run(args: string[], cwd: string): Promise<void> {
 
 beforeAll(async () => {
   await withBuildLock(async () => {
-    // CI tests before it builds, and the client copies the drop-in the play-helpers
+    // CI tests before it builds, and the client copies the drop-in the runtime
     // package builds: build the libraries first when it is missing (local runs skip this).
-    const dropIn = join(pkg, "../play-helpers/dist/storyletengine.min.js");
+    const dropIn = join(pkg, "../runtime/dist/storyletengine.min.js");
     if (!existsSync(dropIn)) await run(["run", "build:libs"], join(pkg, "../.."));
     await run(["run", "build"], pkg);
   });

@@ -10,7 +10,7 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import type { Card, PropertyDecl } from "@storylet-studio/model";
 import { analyseInfluence, cardNeighbourhood, describeContribution } from "../src/influence.js";
 import type { EdgeClass, InfluenceGraph } from "../src/influence.js";

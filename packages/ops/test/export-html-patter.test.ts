@@ -12,7 +12,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import type { ProjectShard } from "@storylet-studio/model";
 import { loadProject } from "../src/load.js";
 import { runExportHtml } from "../src/export-html.js";

@@ -13,8 +13,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { canonicalStringify, compileProject, extensionPass, parseSource, projectHash } from "@storylet-studio/compiler";
-import type { Issue } from "@storylet-studio/compiler";
+import { canonicalStringify, compileProject, extensionPass, parseSource, projectHash } from "@storylet-studio/core";
+import type { Issue } from "@storylet-studio/core";
 import type { Bundle } from "@storylet-studio/model";
 import { parseManifest, unresolvedOf, withoutMark } from "@wildwinter/toolkit/extensions";
 import { loadProject } from "../src/load.js";

@@ -28,20 +28,18 @@ the format reference.
 
 ## Packages (`@storylet-studio/*`)
 
-An npm-workspaces monorepo under `packages/`, layered bottom-up. Five are published to npm:
-`model`, `dialect`, `runtime`, `play-helpers` and `with-patter`; the rest are private, and the
-CLI ships as standalone binaries.
+An npm-workspaces monorepo under `packages/`, layered bottom-up. Six are published to npm:
+`model`, `core`, `runtime`, `with-patter`, `ops`, and `cli`; the rest are private. The CLI also
+ships as standalone binaries.
 
 | Package | Role |
 |---------|------|
-| **`model`** | The data-model types: source shards (project / box / tags / hands / decks), the compiled bundle, the save envelope. The shape source-of-truth. |
-| **`dialect`** | The storylets expression dialect for the expression engine: the engine's scopes (`@story`, `@box`, `@deck`, `@hand`), the game's own host scopes (such as `@world`), and the built-in functions. |
-| **`compiler`** | `.storylets` shards in, a validated `.storyletsc` bundle out. Canonical serialisation, the publish gate, and the staleness gate. |
-| **`runtime`** | The JS reference runtime: an engine over the bundle and shared state, and a flow per playthrough (peek, deal, board, outcomes, play). Held to the corpus. |
+| **`model`** | The data-model types: source shards (project / box / tags / hands / decks), the compiled bundle, the save envelope. The shape source-of-truth. Also the storylets expression dialect: the engine's scopes (`@story`, `@box`, `@deck`, `@hand`), the game's own host scopes (such as `@world`), and the built-in functions. |
+| **`core`** | The compiler: `.storylets` shards in, a validated `.storyletsc` bundle out. Canonical serialisation, the publish gate, and the staleness gate. |
+| **`runtime`** | The JS reference runtime: an engine over the bundle and shared state, and a flow per playthrough (peek, deal, board, outcomes, play). Held to the corpus. Its `helpers` entry has the browser-side pieces: the state logger, save-file plumbing, Live Link, and the examiners. |
 | **`ops`** | The shared operations layer. Every project operation (init, export, validate, format, deal, merge, pack, coverage) as a pure function. The CLI and the editor are thin front-ends over it. |
 | **`cli`** | The **`storyletengine`** command. |
-| **`studio`** | **Storyletter**, the desktop editor (Electron). |
-| **`play-helpers`** | Browser-side helpers for the JS runtime: the state logger, save-file plumbing. |
+| **`storyletter`** | **Storyletter**, the desktop editor (Electron). |
 | **`with-patter`** | Storylets with Patter: performs a dealt card as the Patter scene named after it and takes the outcome the scene reaches. |
 | **`hamlet-client`** | The Hamlet, a playable browser game: the Storylet Engine choosing the beat and Patter performing it. |
 | **`village-client`** | The Village, a playable browser game and a worked example of the engine API. |

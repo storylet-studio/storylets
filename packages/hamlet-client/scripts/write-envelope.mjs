@@ -5,9 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Engine as StoryletEngine } from "@storylet-studio/runtime";
-import { serializeState } from "@storylet-studio/play-helpers";
+import { serializeState } from "@storylet-studio/runtime/helpers";
 import { Engine as PatterEngine } from "@patterkit/runtime";
-import { serializeState as patterSerialize } from "@patterkit/play-helpers";
+import { serializeState as patterSerialize } from "@patterkit/runtime/helpers";
 
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const mid = process.argv.includes("--mid");

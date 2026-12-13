@@ -39,7 +39,7 @@
 import JSZip from "jszip";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS, SOURCE_EXTENSIONS, bundleHostScopes, hostScopeDecls } from "@storylet-studio/model";
 import { planShardMerge } from "./merge.js";
 import { projectManifests } from "./extensions.js";

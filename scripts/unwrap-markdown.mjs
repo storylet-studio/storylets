@@ -1,4 +1,6 @@
-// Keep the Markdown that ships in the release zips and Storyletter at one line per paragraph.
+// GENERATED - vendored from expr/tooling/release/unwrap-markdown.mjs by scripts/vendor-ports.mjs.
+// Do not edit here; edit the shared source and re-run the script.
+// Keep the Markdown that ships in the release zips (and the app) at one line per paragraph.
 //
 //   node scripts/unwrap-markdown.mjs            # rewrite the shipped files in place
 //   node scripts/unwrap-markdown.mjs --check    # list hard-wrapped lines, exit 1 if any
@@ -7,8 +9,7 @@
 // Godot's editor, straight out of the zip). Paragraphs broken by hand at about 100 columns sat beside
 // paragraphs kept on one line, so a plain-text viewer showed some lines breaking mid-sentence and others
 // wrapping at the window edge (Ian, 2026-11-23). One line per paragraph renders the same as Markdown and
-// wraps evenly as plain text. (Patter's scripts/unwrap-markdown.mjs, carried across; brief
-// markdown-one-line-per-paragraph from patterkit.)
+// wraps evenly as plain text.
 //
 // Only prose is joined: paragraphs, list items, and blockquotes. Fenced code, tables, headings, HTML,
 // link definitions, and indented code are left as they are, and so is a line ending in a hard break.
@@ -19,35 +20,9 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Every .md file a release carries: the four engine zips (the play-*.yml workflows), the Hamlet and
- *  Village zips (hamlet.yml, village.yml), and the example projects Storyletter bundles (its
- *  extraResources). */
-export const SHIPPED_MARKDOWN = [
-  "packages/runtime/README.md",
-  "packages/runtime/CHANGELOG.md",
-  "ports/unity/StoryletEngine/README.md",
-  "ports/unity/StoryletEngine/CHANGELOG.md",
-  "ports/unity/StoryletEngineDemo/README.md",
-  "ports/unreal/StoryletEngine/README.md",
-  "ports/unreal/StoryletEngine/CHANGELOG.md",
-  "ports/unreal/StoryletEngineDemo/README.md",
-  "ports/godot/addons/storyletengine/README.md",
-  "ports/godot/addons/storyletengine/CHANGELOG.md",
-  "packages/hamlet-client/README.md",
-  "packages/hamlet-client/CHANGELOG.md",
-  "packages/hamlet-client/plain/README.md",
-  "ports/unity/HamletDemo/README.md",
-  "ports/unreal/HamletDemo/README.md",
-  "ports/godot/HamletDemo/README.md",
-  "packages/village-client/README.md",
-  "packages/village-client/CHANGELOG.md",
-  "examples/the-hamlet.storylets/README.md",
-  "examples/the-hamlet-patter.storylets/README.md",
-  "examples/the-village.storylets/README.md",
-  "examples/port-meridian.storylets/README.md",
-  "examples/the-hamlet.patter/README.md",
-  "examples/the-hamlet.patter/vcs-setup.md",
-];
+/** Every .md file a release carries and people read as plain text: `shippedMarkdown` in release.config.json
+ *  (the engine zips' READMEs and CHANGELOGs, and whatever else the family's zips and app bundle). */
+export const SHIPPED_MARKDOWN = JSON.parse(readFileSync(resolve(root, "release.config.json"), "utf8")).shippedMarkdown;
 
 const FENCE = /^\s*(```|~~~)/;
 const LIST_ITEM = /^(\s*)([-*+]|\d+[.)])\s+/;

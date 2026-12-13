@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { Engine } from "../src/index.js";
 
 const bundle = () => JSON.parse(readFileSync(
-  fileURLToPath(new URL("../../../packages/play-helpers/demo/the-hamlet.storyletsc", import.meta.url)), "utf8"));
+  fileURLToPath(new URL("../../../packages/runtime/demo/the-hamlet.storyletsc", import.meta.url)), "utf8"));
 
 /** An engine mid-play: a dealt hand, a played card, a second flow. */
 const playing = (): Engine => {

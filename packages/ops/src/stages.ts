@@ -31,7 +31,7 @@
 
 import { parse, renameStageInExpression, stageGateCount as gatesIn } from "@wildwinter/expr";
 import type { Dialect, StageTargetRef } from "@wildwinter/expr";
-import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/compiler";
+import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/core";
 import { bundleHostScopes } from "@storylet-studio/model";
 import type { FieldDecl, PropertyDecl, TagGroup } from "@storylet-studio/model";
 

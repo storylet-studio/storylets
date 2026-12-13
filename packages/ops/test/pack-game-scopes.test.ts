@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import JSZip from "jszip";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 import { parseScopesFile } from "@wildwinter/scoperegistry/scopes";
 import type { ScopesFile } from "@wildwinter/scoperegistry/scopes";
 import { PACK_MANIFEST, readPackManifest, runPack } from "../src/pack.js";

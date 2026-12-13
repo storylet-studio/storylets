@@ -24,8 +24,8 @@
 // reads @hand refs statically against the hands that ask them.
 // ---------------------------------------------------------------------------
 
-import { compileProject, projectHostScopes } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { compileProject, projectHostScopes } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import { previewRegistry } from "./game-scopes.js";
 import { Engine, makePrng } from "@storylet-studio/runtime";
 import type { Flow, Prng } from "@storylet-studio/runtime";

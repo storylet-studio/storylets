@@ -11,8 +11,8 @@
 //   thirds of an API that grew underneath it. Nothing goes red. It just stops
 //   being the answer to "how do I use this".
 //
-//   So this asks the other question. Every public member of the runtime and the
-//   play-helpers is either DEMONSTRATED by the client, or listed below as
+//   So this asks the other question. Every public member of the runtime and of
+//   its helpers is either DEMONSTRATED by the client, or listed below as
 //   deliberately not, with a why. A member that is neither fails. Adding an API
 //   to the runtime therefore forces a one-line decision about the sample in the
 //   commit that adds it, which is the only moment anyone knows the answer.
@@ -24,7 +24,7 @@
 // THE SURFACE IS DERIVED, NOT RESTATED. A second hand-written list of the API
 // would rot exactly as fast as the sample does, and would then hide the rot.
 // The public members come from `packages/runtime/src/index.ts`,
-// `packages/play-helpers/src/index.ts` and the `@internal`-aware class scan of
+// `packages/runtime/src/helpers/index.ts` and the `@internal`-aware class scan of
 // `engine.ts`. Only the OMISSIONS are written by hand, because a reason cannot
 // be derived from anything.
 //
@@ -71,12 +71,12 @@ const OMITTED = [
   { member: "id", why: "flows: the client has one flow and a name for it already" },
 
   // --- the designer's instruments, which a shipped game does not mount ------
-  { member: "subscribeTrace", why: "an editor facility: the Board and Live Link watch a run being played, a game just plays it. Demonstrated in Storyletter's Board and in packages/play-helpers/demo" },
+  { member: "subscribeTrace", why: "an editor facility: the Board and Live Link watch a run being played, a game just plays it. Demonstrated in Storyletter's Board and in packages/runtime/demo" },
   { member: "createLiveLink", why: "an editor facility by definition - it connects a running game to the EDITOR. A shipped game has no editor to talk to" },
   { member: "boardFrame", why: "part of the Live Link protocol, same reason" },
   { member: "applyLiveBundle", why: "Live Link's hot-reload half, same reason" },
   { member: "hotSwap", why: "rebuilding the engine on an edited bundle mid-run is what applyLiveBundle does for Live Link, same reason: a shipped game plays the bundle it shipped with" },
-  { member: "createPropertyInspector", why: "a debug examiner mounted beside a board. The client shows state the way a GAME does, so the examiners stay in packages/play-helpers/demo where they belong" },
+  { member: "createPropertyInspector", why: "a debug examiner mounted beside a board. The client shows state the way a GAME does, so the examiners stay in packages/runtime/demo where they belong" },
   { member: "createBundleInspector", why: "same: an examiner, not a game surface" },
   { member: "ensureInspectorStyle", why: "belongs to the inspectors above" },
   { member: "formatLogEntry", why: "belongs to the inspectors above" },
@@ -109,9 +109,9 @@ const OMITTED = [
   { member: "reset", why: "the client restarts by building a fresh Engine, which is what a game does when you start again. `reset` is for a host that must keep the same object" },
 
   // --- the same thing, one layer down ---------------------------------------
-  { member: "saveGame", why: "the engine's own envelope. The client goes through play-helpers' serializeState, which is the door a game should use and which wraps this" },
+  { member: "saveGame", why: "the engine's own envelope. The client goes through the helpers' serializeState, which is the door a game should use and which wraps this" },
   { member: "loadGame", why: "the read half of the same pair, wrapped by deserializeState" },
-  { member: "saveState", why: "the object half of the save pair. What a browser has in localStorage is TEXT, so the client shows serializeState; saveState / loadState are in the play-helpers README" },
+  { member: "saveState", why: "the object half of the save pair. What a browser has in localStorage is TEXT, so the client shows serializeState; saveState / loadState are in the the runtime's helpers README" },
   { member: "loadState", why: "same pair, same reason" },
   { member: "log", why: "the run log is a diagnostic. The client writes a journal from what it played, which is what a game shows a player" },
   { member: "clearLog", why: "belongs to the run log" },
@@ -193,7 +193,7 @@ const surface = new Map(); // member -> the object it lives on, for the report
 const note = (name, on) => { if (!surface.has(name)) surface.set(name, on); };
 
 for (const n of barrelExports("packages/runtime/src/index.ts")) note(n, "runtime");
-for (const n of barrelExports("packages/play-helpers/src/index.ts")) note(n, "play-helpers");
+for (const n of barrelExports("packages/runtime/src/helpers/index.ts")) note(n, "runtime/helpers");
 for (const n of classMembers(engineSrc, "Engine")) note(n, "Engine");
 for (const n of classMembers(engineSrc, "Flow")) note(n, "Flow");
 // The exported CLASSES are part of the surface too, and a class is

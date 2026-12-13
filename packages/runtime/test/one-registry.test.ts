@@ -12,7 +12,7 @@ import { ScopeRegistry } from "@wildwinter/scoperegistry";
 import { expandBundle } from "@storylet-studio/conformance";
 import type { SaveEnvelopeV1 } from "@storylet-studio/model";
 import { Engine } from "../src/index.js";
-import { applyLiveBundle } from "@storylet-studio/play-helpers";
+import { applyLiveBundle } from "@storylet-studio/runtime/helpers";
 import type { Flow } from "../src/index.js";
 
 const bundle = expandBundle({

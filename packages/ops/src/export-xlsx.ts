@@ -14,8 +14,8 @@
 // ---------------------------------------------------------------------------
 
 import { defaultFor } from "@wildwinter/scoperegistry";
-import { projectHash } from "@storylet-studio/compiler";
-import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/compiler";
+import { projectHash } from "@storylet-studio/core";
+import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/core";
 import { byDisplayOrder, effectiveGameId, handBinding, PLACE_GROUP } from "@storylet-studio/model";
 import type { Card, FieldDecl, Hand, HandTemplate, Outcome, PropertyDecl, ScalarValue, TagGroup } from "@storylet-studio/model";
 

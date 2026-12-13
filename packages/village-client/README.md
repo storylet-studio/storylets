@@ -63,6 +63,6 @@ So the client cannot describe a Village that is not the Village, and an API chan
 
 ## What this is not
 
-Not the smallest possible integration: read the Board demo in `packages/play-helpers/demo` for that, and its twins in the Godot, Unity and Unreal runtimes. Not what you hand a playtester: that is Publish ▸ Playable HTML in Storyletter, which needs no code at all. Not a framework, and not an art project.
+Not the smallest possible integration: read the Board demo in `packages/runtime/demo` for that, and its twins in the Godot, Unity and Unreal runtimes. Not what you hand a playtester: that is Publish ▸ Playable HTML in Storyletter, which needs no code at all. Not a framework, and not an art project.
 
 See the design notes in the private workshop repo.

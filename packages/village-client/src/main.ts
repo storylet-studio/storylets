@@ -20,7 +20,7 @@
 import { Engine } from "@storylet-studio/runtime";
 import type { DealtCard, Flow, OutcomeView } from "@storylet-studio/runtime";
 import { describeBundle } from "@storylet-studio/runtime";
-import { serializeState, deserializeState } from "@storylet-studio/play-helpers";
+import { serializeState, deserializeState } from "@storylet-studio/runtime/helpers";
 import type { Bundle } from "@storylet-studio/model";
 import { mountMap, type MapState, type VillageMap } from "./map.js";
 import { journal, note } from "./journal.js";

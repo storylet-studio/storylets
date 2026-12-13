@@ -21,7 +21,7 @@
 // ---------------------------------------------------------------------------
 
 import { join } from "node:path";
-import { canonicalStringify } from "@storylet-studio/compiler";
+import { canonicalStringify } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS, effectiveGameId, gameIdify } from "@storylet-studio/model";
 import type { LoadedProject } from "./load.js";
 import type { ResolveKind } from "./resolve.js";

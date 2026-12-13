@@ -17,11 +17,11 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import { compileProject } from "@storylet-studio/compiler";
-import type { SourceBox, SourceProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
+import type { SourceBox, SourceProject } from "@storylet-studio/core";
 import { NOTES_SCHEMA, PROJECTMAP_SCHEMA, VIEW_SCHEMA, commentsOf, markOf, marksOn, openThreadCounts, threadsFor } from "@storylet-studio/model";
 import type { Comment, NotesShard, ViewPoint, ViewShard } from "@storylet-studio/model";
-import { parseSource } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
 import { planComments } from "../src/comments.js";
 import type { PlannedWrite } from "../src/write.js";
 import { boxColourOf, canvasFurniture, cardPositions, deckColourOf, planBoxColour, planCanvasFurniture, planCardPositions, planDeckColour, planForgetCanvas, viewPath } from "../src/view.js";

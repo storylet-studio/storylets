@@ -14,8 +14,8 @@
 // name lands in.
 // ---------------------------------------------------------------------------
 
-import { compileProject } from "@storylet-studio/compiler";
-import type { Issue } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
+import type { Issue } from "@storylet-studio/core";
 import type { Box, Bundle, Card, Expression } from "@storylet-studio/model";
 import { byDisplayOrder } from "@storylet-studio/model";
 import { effectiveGameId } from "@storylet-studio/model";

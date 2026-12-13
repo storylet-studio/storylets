@@ -22,8 +22,8 @@
 // ---------------------------------------------------------------------------
 
 import { join } from "node:path";
-import { canonicalStringify } from "@storylet-studio/compiler";
-import type { SourceBox } from "@storylet-studio/compiler";
+import { canonicalStringify } from "@storylet-studio/core";
+import type { SourceBox } from "@storylet-studio/core";
 import { NOTES_SCHEMA, SHARD_EXTENSIONS, commentsOf } from "@storylet-studio/model";
 import type { Comment, NotesShard } from "@storylet-studio/model";
 import type { PlannedWrite } from "./write.js";

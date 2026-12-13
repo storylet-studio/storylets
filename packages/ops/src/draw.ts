@@ -4,8 +4,8 @@
 // to "what would this hand / this peek give me right now?".
 // ---------------------------------------------------------------------------
 
-import { compileProject, parseSource } from "@storylet-studio/compiler";
-import type { Issue } from "@storylet-studio/compiler";
+import { compileProject, parseSource } from "@storylet-studio/core";
+import type { Issue } from "@storylet-studio/core";
 import { Engine } from "@storylet-studio/runtime";
 import type { ScalarValue } from "@storylet-studio/model";
 import type { LoadedProject } from "./load.js";

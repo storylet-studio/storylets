@@ -29,8 +29,8 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
-import { parseSource } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import { effectiveGameId } from "@storylet-studio/model";
 import { gameIdify, isValidGameId } from "@wildwinter/toolkit";
 import type { Card } from "@storylet-studio/model";

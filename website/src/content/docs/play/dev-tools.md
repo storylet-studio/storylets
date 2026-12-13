@@ -80,7 +80,7 @@ opening Storyletter, and shows:
 The runtime half is `describeBundle(bundle)`, a bundle-level function in all four languages.
 The view sits on the imported asset, read-only, where each engine makes it natural: Unity's
 Inspector, Unreal's Details panel, Godot's Inspector, and `createBundleInspector` in
-play-helpers. The sections are the same in all four, in the same order: identity, hands, tags
+the JS runtime's helpers. The sections are the same in all four, in the same order: identity, hands, tags
 by box, declared properties, the project map when there is one, and counts.
 
 It serves everyone. An integrator reads the callable names. A designer debugging "why can't I

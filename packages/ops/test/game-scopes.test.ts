@@ -14,7 +14,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/core";
 import { Engine } from "@storylet-studio/runtime";
 import type { ScopesFile } from "@wildwinter/scoperegistry/scopes";
 import { loadProject } from "../src/load.js";

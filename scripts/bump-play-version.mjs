@@ -1,4 +1,6 @@
-// Bump some or all of the Storylet Engine runtimes (JS / Unity / Unreal / Godot).
+// GENERATED - vendored from expr/tooling/release/bump-play-version.mjs by scripts/vendor-ports.mjs.
+// Do not edit here; edit the shared source and re-run the script.
+// Bump some or all of the family's runtimes (JS / Unity / Unreal / Godot).
 //
 //   npm run bump:play -- minor                 all four to X.(Y+1).0
 //   npm run bump:play -- major                 all four to (X+1).0.0
@@ -7,43 +9,43 @@
 //   npm run bump:play -- 1.1.4 unity           the runtimes named to that version, on the shared minor
 //   ... --hold <runtime>                       leave a runtime out that the corpus guard would refuse to (below)
 //
-// The four share MAJOR.MINOR and each has its own PATCH (Ian 2026-11-29, as Patterplay; the plan is worked out in
-// scripts/lib/storylet-engine-runtimes.mjs). For each runtime released this script:
-//
-//   1. writes the version into its manifest
-//        packages/runtime/package.json                       "version" (the JS runtime, with
-//        packages/play-helpers/package.json                  "version"  play-helpers at the same number)
-//        ports/unity/StoryletEngine/package.json             "version"
-//        ports/unreal/StoryletEngine/StoryletEngine.uplugin  "VersionName" (+ "Version"++)
-//        ports/godot/addons/storyletengine/plugin.cfg        version=
-//      and into its version constant, the one game code reads
-//      (scripts/lib/storylet-engine-version-constants.mjs); for JS it also refreshes the in-repo exact pins on the
-//      runtime and the lockfile
-//   2. stamps today's date into its CHANGELOG.md: the "## [Unreleased]" section (which must have content) becomes
-//      "## [<version>] - <date>" and a fresh empty "## [Unreleased]" goes in above it
-//   3. prints the tag commands that trigger the release pipelines
-//
-// A Unity, Unreal or Godot patch touches npm not at all. Only a JS release moves the runtime and play-helpers, which
-// reach npm through the Release workflow once the version is on main: a bump:play release needs no changeset, and an
-// empty one stops the publish.
+// The four share MAJOR.MINOR and each has its own PATCH (patterkit design/proposals/per-runtime-patch-versions.md,
+// Ian 2026-11-29; the plan is worked out in scripts/lib/runtimes.mjs, and the runtimes are listed in
+// release.config.json). For each runtime released this script:
+//   1. writes the version into its manifest (a package.json, a .uplugin's VersionName with its integer Version
+//      bumped, or a plugin.cfg) and into its version constant, the one game code reads.
+//      For the JS runtime it also: raises the floor of its wide range on each tools package it depends on
+//      (`play.js.floors`) to the version in this workspace; moves the exact pins private workspaces hold on it
+//      (`play.js.pinnedBy`); and updates package-lock.json
+//   2. stamps today's date into its CHANGELOG.md: an existing
+//        "## [<version>] - Unreleased" heading is dated in place; otherwise the
+//        "## [Unreleased]" section (which must have content) becomes "## [<version>] - <date>"
+//        and a fresh empty "## [Unreleased]" is inserted above it
+//   3. prints the tag commands that trigger the release pipelines. A JS release's tag also publishes the JS
+//      runtime to npm (.github/workflows/release.yml); a Unity, Unreal, or Godot patch touches npm not at all.
+//      No tools package needs a new version for it: one that embeds the runtime takes it by a range
 //
 // The corpus guard: a patch refuses to leave out a runtime whose own source AND a conformance corpus have both
 // changed since its last tag, since that runtime probably carries the other half of a shared fix. `--hold <runtime>`
 // leaves it out anyway, on purpose.
 //
-// The release workflows refuse a tag whose version does not match its manifest, AND refuse one whose changelog has
-// no dated section, so this script is the one route to a release. All-or-nothing: every file is worked out first,
-// and nothing is written unless all of them transformed cleanly. (Patter's bump-play-version.mjs, carried across.)
+// The release workflows refuse a tag whose version does not match the manifests, so this
+// script is the one route to a release.
+//
+// The JS runtime note: it isn't one of the tools, which share a version of their own through `bump:tools`. This
+// script is its version authority, and its dependency on the tools is a wide range so a tools release doesn't
+// move it. See RELEASING.md.
 
+import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { VERSION_CONSTANTS, writeVersionConstant } from "./lib/storylet-engine-version-constants.mjs";
 import { changelogProblems } from "@wildwinter/app-shell/changelog";
 import { SHIPPED_MARKDOWN, unwrapMarkdown } from "./unwrap-markdown.mjs";
-import { RUNTIMES, KEYS, planRelease, describePlan, tagOf, leftBehind, unreleasedElsewhere } from "./lib/storylet-engine-runtimes.mjs";
+import { RUNTIMES, KEYS, planRelease, describePlan, tagOf, leftBehind, unreleasedElsewhere, writeVersionConstant } from "./lib/runtimes.mjs";
+import { RUNTIME, RUNTIME_FLOORS, RUNTIME_RANGED_BY, RUNTIME_PINNED_BY, manifestOf, tagOfTools } from "./lib/release-config.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const held = [];
 for (let i = argv.indexOf("--hold"); i !== -1; i = argv.indexOf("--hold")) {
@@ -65,161 +67,152 @@ const has = (key) => key in plan;
 // The corpus guard (see the header): only a release that leaves a runtime out can leave half a fix behind.
 const behind = leftBehind(plan, held);
 if (behind.length) {
-  console.error(`bump:play: a conformance corpus has changed since ${behind.map((b) => b.tag).join(", ")}, and so has ${behind.length === 1 ? "that runtime's" : "those runtimes'"} own source.`);
+  console.error(`bump:play: the conformance corpus has changed since ${behind.map((b) => b.tag).join(", ")}, and so has ${behind.length === 1 ? "that runtime's" : "those runtimes'"} own source.`);
   console.error(`  A change the corpus pins probably reaches ${behind.map((b) => b.key).join(" and ")} too: release ${behind.length === 1 ? "it" : "them"} in the same patch,`);
   console.error(`  or leave ${behind.length === 1 ? "it" : "them"} out on purpose with ${behind.map((b) => `--hold ${b.key}`).join(" ")}.`);
   process.exit(1);
 }
 const elsewhere = unreleasedElsewhere(plan).filter((k) => !held.includes(k));
 
-const at = (p) => resolve(ROOT, p);
-const read = (p) => readFileSync(at(p), "utf8");
+const today = new Date().toISOString().slice(0, 10);
 const pending = []; // computed first, written only when EVERY file transformed cleanly
-const failures = [];
+
 function edit(rel, fn) {
-  try {
-    const queued = pending.find((p) => p.rel === rel);
-    const before = queued ? queued.after : read(rel);
-    const after = fn(before, rel);
-    if (queued) queued.after = after;
-    else if (after !== before) pending.push({ rel, after });
-  } catch (err) {
-    failures.push(err.message);
-  }
+  const path = resolve(root, rel);
+  const before = readFileSync(path, "utf8");
+  const after = fn(before, rel);
+  if (after !== before) pending.push({ path, rel, after });
 }
 
-// --- 0. the notes read as written for a game developer ------------------------
+// --- 1. manifests ------------------------------------------------------------
 
-// The zips (and Storyletter's bundled examples) carry these files, which are read as plain text as often as
-// rendered: each paragraph on one line (scripts/unwrap-markdown.mjs).
-{
-  const wrapped = SHIPPED_MARKDOWN.filter((rel) => unwrapMarkdown(readFileSync(resolve(ROOT, rel), "utf8")).joined.length);
-  if (wrapped.length) {
-    console.error(`hard-wrapped Markdown in what ships:\n${wrapped.map((r) => `  - ${r}`).join("\n")}\n  Fix: node scripts/unwrap-markdown.mjs`);
-    process.exit(1);
-  }
-}
-
-
-// The site's What's new page shows each entry's bold lede and the start of its first paragraph, so the section
-// being released needs a short lede and a sentence saying what it means.
-{
-  const refused = [];
-  for (const { changelog: p, key } of released) {
-    const s = read(p);
-    if (s.includes(`## [${plan[key]}]`)) continue; // already bumped: a re-run
-    for (const { entry, problem } of changelogProblems(s, "Unreleased")) refused.push(`  ${p}\n  - ${entry.text.slice(0, 80)}\n      ${problem}`);
-  }
-  if (refused.length) {
-    console.error(`What's new can't show ${refused.length === 1 ? "an entry" : `${refused.length} entries`} as written:\n${refused.join("\n")}`);
-    process.exit(1);
-  }
-}
-
-// --- 1. the manifests ------------------------------------------------------
-
-const setJsonVersion = (version) => (s, rel) => {
-  if (!/"version":\s*"[^"]*"/.test(s)) throw new Error(`${rel}: no "version" field to change`);
-  return s.replace(/"version":\s*"[^"]*"/, `"version": "${version}"`);
-};
-
+const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+const jsVersion = plan.js;
+const js = RUNTIMES.find((r) => r.key === "js");
 if (has("js")) {
-  const version = plan.js;
-  edit("packages/runtime/package.json", setJsonVersion(version));
-  // The play helpers ship inside the JS runtime's zip, pin the runtime exactly, and publish to npm at the SAME
-  // version: the JS runtime is two packages.
-  edit("packages/play-helpers/package.json", setJsonVersion(version));
+  // The floor of the runtime's wide range on each tools package it depends on moves up to the version in this
+  // workspace, the one it was built and tested against. The top is the floor's next major (`<1.0.0`
+  // on a 0.x floor, `<2.0.0` on a 1.x one): what keeps a tools minor from cascade-bumping
+  // the runtime (see RELEASING.md), and what lets a 1.0.0 floor install at all, since a fixed `<1.0.0`
+  // top would have written a range that matches nothing (found in the 1.0 readiness survey). A stale
+  // floor fails nothing here; it breaks a consumer whose lockfile still holds an older package, which
+  // npm keeps because it satisfies the range (2026-10-17: Storylets kept Patter's model 0.6.0 under runtime
+  // 0.26.0's `>=0.4.0`, and the runtime broke on imports that arrived in model 0.14.0).
+  const floors = Object.fromEntries(RUNTIME_FLOORS.map((p) => [p.name, manifestOf(p.dir).version]));
+  // The top of a wide range: the next major above the floor.
+  const top = (floor) => `<${Number(floor.split(".")[0]) + 1}.0.0`;
 
-  // The JS runtime is a WORKSPACE package that its siblings depend on by EXACT version, so bumping it without
-  // refreshing those pins leaves them asking for a version no longer in the tree. npm then concludes the dependency
-  // must be on a registry, and `npm ci` dies with
-  //   404 '@storylet-studio/runtime@0.0.0' is not in this registry
-  // (the version a stale pin asks for was never published). That failure landed in a release run rather than
-  // locally, because an existing node_modules keeps working and only a clean install re-resolves.
-  const name = JSON.parse(read("packages/runtime/package.json")).name;
-  const pin = new RegExp(`("${name.replace("/", "\\/")}":\\s*")[^"]*(")`);
-  for (const p of ["packages/ops/package.json", "packages/play-helpers/package.json", "packages/studio/package.json"]) {
-    edit(p, (s) => (pin.test(s) ? s.replace(pin, `$1${version}$2`) : s));
+  edit(js.manifest, (s, rel) => {
+    s = js.writeManifest(s, jsVersion);
+    for (const [dep, floor] of Object.entries(floors)) {
+      const range = new RegExp(`"${escaped(dep)}": ">=[^ "]+ <\\d+\\.0\\.0"`);
+      if (!range.test(s)) throw new Error(`${rel}: no ">=x <N.0.0" range on ${dep}`);
+      s = s.replace(range, `"${dep}": ">=${floor} ${top(floor)}"`);
+    }
+    return s;
+  });
+
+  // Private workspaces that pin the JS runtime exactly (the app): keep each pin on the runtime's version.
+  const pinOnRuntime = new RegExp(`"${escaped(RUNTIME.name)}": "[^"]+"`);
+  for (const dir of RUNTIME_PINNED_BY) {
+    edit(`${dir}/package.json`, (s) => s.replace(pinOnRuntime, `"${RUNTIME.name}": "${jsVersion}"`));
   }
 
-  // package-lock.json carries its own copy of the two workspace versions and of the exact pins the siblings hold
-  // on the runtime. npm only rewrites it on install, so a bump that stops at the manifests leaves the lock one
-  // release behind until the next unrelated `npm install` drags the correction into somebody else's commit. npm
-  // writes the lock as two-space JSON with a trailing newline, so a parse and stringify round-trip changes nothing
-  // but the fields we set.
-  edit("package-lock.json", (s) => {
+  // A tools package that embeds the runtime takes it by a range whose floor `bump:tools` sets, so a runtime
+  // release leaves a RELEASED one alone: its manifest is on npm and can't change under that version. But when the
+  // tools have been bumped and not yet released (no `tools-v<version>` tag, and npm doesn't have it), that package
+  // hasn't gone out, and it's about to go out beside this runtime: it takes this runtime as its floor, the one
+  // it's being built and tested against.
+  const ranged = RUNTIME_RANGED_BY;
+  let refloor = false;
+  const rangedRange = `>=${jsVersion} ${top(jsVersion)}`;
+  if (ranged) {
+    const rangedVersion = manifestOf(ranged.dir).version;
+    const toolsReleased = execSync(`git tag -l "${tagOfTools(rangedVersion)}"`, { cwd: root, encoding: "utf8" }).trim() !== "";
+    const onNpm = (() => {
+      try { return execSync(`npm view "${ranged.name}@${rangedVersion}" version --prefer-online`, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === rangedVersion; } catch { return false; }
+    })();
+    refloor = !toolsReleased && !onNpm;
+    if (refloor) edit(`${ranged.dir}/package.json`, (s) => s.replace(pinOnRuntime, `"${RUNTIME.name}": "${rangedRange}"`));
+  }
+
+  // package-lock.json carries its own copy of the runtime's version and of the exact pins
+  // the in-repo dependents hold on it. npm only rewrites it on install, so a bump that stops
+  // at the manifests leaves the lock one release behind until the next unrelated
+  // `npm install` drags the correction into somebody else's commit. npm writes the lock as
+  // two-space JSON with a trailing newline, so a parse and stringify round-trip changes
+  // nothing but the fields we set.
+  edit("package-lock.json", (s, rel) => {
     const lock = JSON.parse(s);
-    for (const dir of ["packages/runtime", "packages/play-helpers"]) {
-      if (lock.packages?.[dir]) lock.packages[dir].version = version;
+    const runtime = lock.packages?.[RUNTIME.dir];
+    if (!runtime) throw new Error(`${rel}: no workspace entry for ${RUNTIME.dir}`);
+    runtime.version = jsVersion;
+    for (const [dep, floor] of Object.entries(floors)) {
+      if (runtime.dependencies?.[dep]) runtime.dependencies[dep] = `>=${floor} ${top(floor)}`;
     }
-    for (const dir of ["packages/ops", "packages/play-helpers", "packages/studio"]) {
+    for (const dir of RUNTIME_PINNED_BY) {
       const deps = lock.packages?.[dir]?.dependencies;
-      if (deps && name in deps) deps[name] = version;
+      if (deps && RUNTIME.name in deps) deps[RUNTIME.name] = jsVersion;
     }
+    const rangedDeps = ranged && lock.packages?.[ranged.dir]?.dependencies;
+    if (refloor && rangedDeps && RUNTIME.name in rangedDeps) rangedDeps[RUNTIME.name] = rangedRange;
     return JSON.stringify(lock, null, 2) + "\n";
   });
 }
 
-if (has("unity")) edit("ports/unity/StoryletEngine/package.json", setJsonVersion(plan.unity));
-
-// Unreal carries two: VersionName is the human one the tag is checked against, Version is an integer Epic wants
-// incremented on every release.
-if (has("unreal")) {
-  edit("ports/unreal/StoryletEngine/StoryletEngine.uplugin", (s, rel) => {
-    const current = JSON.parse(s);
-    if (current.VersionName === plan.unreal) return s;
-    const out = s
-      .replace(/"VersionName":\s*"[^"]*"/, `"VersionName": "${plan.unreal}"`)
-      .replace(/"Version":\s*\d+/, `"Version": ${Number(current.Version) + 1}`);
-    if (out === s) throw new Error(`${rel}: nothing changed`);
-    return out;
-  });
+// The engine runtimes: each manifest in its own format (scripts/lib/runtimes.mjs knows them).
+for (const r of released) {
+  if (r.key !== "js") edit(r.manifest, (s) => r.writeManifest(s, plan[r.key]));
 }
 
-// Godot's plugin.cfg is ini, not JSON.
-if (has("godot")) {
-  edit("ports/godot/addons/storyletengine/plugin.cfg", (s, rel) => {
-    if (!/^version=".*"$/m.test(s)) throw new Error(`${rel}: no version= line to change`);
-    return s.replace(/^version=".*"$/m, `version="${plan.godot}"`);
-  });
+// Each released runtime's version constant, the one game code reads. The lockstep check fails when one differs
+// from its manifest.
+for (const r of released) {
+  if (r.constant) edit(r.constant.rel, (s) => writeVersionConstant(s, r.constant, plan[r.key]));
 }
 
-// Each released runtime's version constant, the one game code reads (STORYLET_ENGINE_VERSION,
-// StoryletEngineVersion.Current, storylets::StoryletEngineVersion, StoryletEngineVersion.CURRENT). The lockstep
-// check fails when one differs from its runtime's manifest.
-for (const c of VERSION_CONSTANTS) {
-  if (has(c.runtime)) edit(c.rel, (s) => writeVersionConstant(s, c, plan[c.runtime]));
-}
-
-// --- 2. the changelogs -----------------------------------------------------
+// --- 2. changelogs ------------------------------------------------------------
 
 // Only the runtimes released get a section: a runtime with nothing new keeps its number and writes nothing (the
-// "Nothing new in this runtime" entries of the lockstep years stay as history). Date in the repo's timezone, not
-// UTC: the heading is read by people, and a release cut in the evening should not be dated tomorrow.
-const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+// "No changes in this runtime." entries of 1.0.3, 1.0.4, and 1.1.1 were the lockstep's cost, and stay as history).
 for (const { changelog: rel, key } of released) {
   const version = plan[key];
   edit(rel, (s) => {
-    if (s.includes(`## [${version}]`)) return s; // already bumped: a re-run
+    // The site's What's new page shows each entry's lede and the start of its paragraph, so the section being
+    // released has to read as written for a game developer (patterkit design/changelog-writing.md).
+    const releasing = s.includes(`## [${version}] - Unreleased`) ? version : "Unreleased";
+    const problems = changelogProblems(s, releasing);
+    if (problems.length) {
+      throw new Error(`${rel}: What's new can't show ${problems.length === 1 ? "an entry" : `${problems.length} entries`} as written:\n${problems.map((p) => `  - ${p.entry.text.slice(0, 80)}\n      ${p.problem}`).join("\n")}`);
+    }
+    if (s.includes(`## [${version}] - Unreleased`)) {
+      // The pending section already carries this version: just date it.
+      return s.replace(`## [${version}] - Unreleased`, `## [${version}] - ${today}`);
+    }
+    if (new RegExp(`^## \\[${version.replace(/\./g, "\\.")}\\] - \\d{4}`, "m").test(s)) {
+      throw new Error(`${rel}: ${version} is already released`);
+    }
     const m = s.match(/^## \[Unreleased\]\s*\n([\s\S]*?)(?=^## \[|\s*$(?![\s\S]))/m);
-    if (!m) throw new Error(`${rel}: no "## [Unreleased]" section to date`);
-    if (!m[1].trim()) throw new Error(`${rel}: the Unreleased section is empty - write the changelog first`);
+    if (!m) throw new Error(`${rel}: no "## [Unreleased]" section to promote`);
+    if (!m[1].trim()) {
+      throw new Error(`${rel}: the Unreleased section is empty - write the changelog first`);
+    }
     return s.replace(/^## \[Unreleased\]/m, `## [Unreleased]\n\n## [${version}] - ${today}`);
   });
 }
 
-// --- 3. write + report (all-or-nothing: nothing was written before this point) ---
-
-if (failures.length) {
-  console.error(`bump:play: nothing written.\n${failures.map((f) => `  - ${f}`).join("\n")}`);
-  process.exit(1);
+// The zips carry these files, which are read as plain text as often as rendered: each paragraph on one line.
+const wrapped = SHIPPED_MARKDOWN.filter((rel) => unwrapMarkdown(readFileSync(resolve(root, rel), "utf8")).joined.length);
+if (wrapped.length) {
+  throw new Error(`hard-wrapped Markdown in the release zips:\n${wrapped.map((r) => `  - ${r}`).join("\n")}\n  Fix: node scripts/unwrap-markdown.mjs`);
 }
 
+// --- 3. write + report (all-or-nothing: nothing was written before this point) ---
+
 console.log(`${describePlan(plan)}\n`);
-if (!pending.length) console.log("  nothing to change: already bumped");
-for (const { rel, after } of pending) {
-  writeFileSync(at(rel), after);
-  console.log("  wrote", rel);
+for (const { path, rel, after } of pending) {
+  writeFileSync(path, after);
+  console.log(`  updated ${rel}`);
 }
 if (elsewhere.length) {
   console.log(`\n  Not in this release, with changes since their last tag: ${elsewhere.join(", ")}. Fine if they're not ready.`);
@@ -227,14 +220,17 @@ if (elsewhere.length) {
 const tags = released.map((r) => tagOf(r.key, plan[r.key]));
 console.log(`
 Next steps (review the diffs first; \`npm run release:play\` does all of this):
-  git add <the files above>
+  git add <the files above>            # commit the bump
   git commit -m "${describePlan(plan)}"
   git push
 
 ${tags.map((t) => `  git tag ${t} && git push origin refs/tags/${t}`).join("\n")}
 
-  # ONE AT A TIME, never "git push --tags": GitHub creates no workflow run for tags pushed together beyond the
-  # first few. Each tag is checked against its manifest AND its changelog, so a half-done bump fails at the tag.${has("js") ? `
-  # The runtime and play-helpers reach npm through the Release workflow once this is on main.` : `
+  # ONE AT A TIME, and never "git push --tags". GitHub creates NO workflow run at
+  # all for tags pushed together beyond the first few: on 2026-09-01 all four went
+  # up in one push, fired nothing, and the tag ruleset then forbade the delete that
+  # would have let them be pushed again. Four correct tags, no release, and the
+  # recovery needed a workflow_dispatch added to every pipeline.${has("js") ? `
+  # The play-js tag also publishes ${RUNTIME.name} to npm (release.yml).` : `
   # No JS runtime in this release, so nothing goes to npm.`}
 `);

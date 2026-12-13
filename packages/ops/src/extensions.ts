@@ -10,8 +10,8 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { canonicalStringify, extensionNodes } from "@storylet-studio/compiler";
-import type { SourceExtension, SourceProject } from "@storylet-studio/compiler";
+import { canonicalStringify, extensionNodes } from "@storylet-studio/core";
+import type { SourceExtension, SourceProject } from "@storylet-studio/core";
 import { EXTENSIONS_DIR, EXTENSION_SCHEMA, MANIFEST_EXTENSION, SHARD_EXTENSIONS, UNRESOLVED_KEY } from "@storylet-studio/model";
 import type { ExtensionShard, ProjectExtension } from "@storylet-studio/model";
 import { manifestProblems, parseManifest, renameStages, targetOf } from "@wildwinter/toolkit/extensions";

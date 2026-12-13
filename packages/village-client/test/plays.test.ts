@@ -30,7 +30,7 @@ const dist = join(pkg, "dist");
  *
  *  Through `npm run build`, not by running the script directly, and that is
  *  load-bearing: the build reads the project through `@storylet-studio/ops` and
- *  `@storylet-studio/compiler` as BUILT modules, and this suite runs before the
+ *  `@storylet-studio/core` as BUILT modules, and this suite runs before the
  *  root build does. Calling the file bypassed the package's `prebuild`, which
  *  is what makes those two exist. It passed locally, where their `dist/` was
  *  already there from earlier work, and failed on the first clean CI run - the

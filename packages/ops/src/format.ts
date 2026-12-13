@@ -29,8 +29,8 @@
 // ---------------------------------------------------------------------------
 
 import { join } from "node:path";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
-import type { Issue } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
+import type { Issue } from "@storylet-studio/core";
 import type { LoadedProject } from "./load.js";
 import { MANIFEST_EXTENSION, SHARD_EXTENSIONS, migrateLegacyWorld } from "@storylet-studio/model";
 import { planExtensionUpgrades } from "./extensions.js";

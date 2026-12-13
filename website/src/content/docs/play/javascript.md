@@ -9,13 +9,14 @@ sidebar:
 
 ## Install
 
-Download the JavaScript zip from the [download page](/download/). It includes three things:
+Download the JavaScript zip from the [download page](/download/). It includes one package and a
+drop-in:
 
 - **`@storylet-studio/runtime`** is the interpreter. It's pure, so it embeds anywhere,
   whether a browser, a server, or a test harness.
-- **`@storylet-studio/play-helpers`** is everything that touches the browser or the host,
-  meaning the save-file plumbing, the state logger, the in-page property examiner, and the
-  bundle inspector.
+- **`@storylet-studio/runtime/helpers`**, in the same package, is everything that touches the
+  browser or the host, meaning the save-file plumbing, the state logger, the in-page property
+  examiner, and the bundle inspector. Import it only where you want those.
 - A browser drop-in, `storyletengine.min.js`, is the runtime and the helpers in one
   classic script that defines a `StoryletEngine` global. Two script tags and no build step:
 
@@ -27,14 +28,14 @@ Download the JavaScript zip from the [download page](/download/). It includes th
   </script>
   ```
 
-Each package folder has a `dist/` with `index.js` (ESM), `index.cjs` and `index.d.ts`. Copy
-the folders into your project and import from them with your bundler, or with a plain path
-import. The zip's builds have everything they need built in, so nothing else has to be
-installed. Both are also on npm (`@storylet-studio/runtime`, `@storylet-studio/play-helpers`),
-and the drop-in is on a CDN, straight from the npm package:
+The package folder has a `dist/` with the engine (`index.js`, `index.cjs`, `index.d.ts`) and
+the helpers (`helpers.js`, `helpers.cjs`, `helpers.d.ts`). Copy the folder into your project
+and import from it with your bundler, or with a plain path import. The zip's builds have
+everything they need built in, so nothing else has to be installed. The package is also on npm
+as `@storylet-studio/runtime`, and the drop-in is on a CDN, straight from the npm package:
 
 ```html
-<script src="https://unpkg.com/@storylet-studio/play-helpers/dist/storyletengine.min.js"></script>
+<script src="https://unpkg.com/@storylet-studio/runtime/dist/storyletengine.min.js"></script>
 ```
 
 ```js
@@ -232,12 +233,12 @@ An engine built on its own carries every property value in its envelope, its sel
 scopes included, so the two lines above are the whole run. A host scope you bind to a resolver
 is your game's state, and your game saves it ([why](/play/world-state/)). A game that hands the engine
 its own registry saves that registry once, beside the envelope
-([Running it with Patter](/play/with-patter/#one-registry)). For files, `play-helpers` gives you
+([Running it with Patter](/play/with-patter/#one-registry)). For files, the helpers give you
 the string boundary, which wraps the envelope together with your world values:
 
 ```js
 import { Engine } from "@storylet-studio/runtime";
-import { serializeState, deserializeState, createWorldContainer } from "@storylet-studio/play-helpers";
+import { serializeState, deserializeState, createWorldContainer } from "@storylet-studio/runtime/helpers";
 
 const world = createWorldContainer(bundle);                  // or bind your own resolver
 const engine = new Engine(bundle, { seed: 7, hostScopes: { world: world.resolver } });
@@ -293,7 +294,7 @@ event) => ...)` is the same stream live, and `engine.clearLog()` drops the retai
 ```js
 import {
   createPropertyInspector, createBundleInspector, createStateLogger,
-} from "@storylet-studio/play-helpers";
+} from "@storylet-studio/runtime/helpers";
 
 createPropertyInspector(engine, flow, { container: document.getElementById("state") });
 createBundleInspector(bundle, { container: document.getElementById("bundle") });
@@ -317,7 +318,7 @@ below the second, by semantic-version order. Every runtime has the same pair, an
 
 ## The Board demo
 
-The repository has the JavaScript Board demo, in `packages/play-helpers/demo`. It's the whole
+The repository has the JavaScript Board demo, in `packages/runtime/demo`. It's the whole
 play loop as one clickable page, with every hand a labelled group of card buttons, outcomes
 revealed beneath the open card, a transcript, and both examiners mounted beside the board. Its
 README has the two commands that build and serve it. It isn't in the zip or the npm package.

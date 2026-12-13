@@ -4,6 +4,14 @@ The **JS reference runtime**, one of the four Storylet Engine runtimes. The four
 
 ## [Unreleased]
 
+### Changed
+
+- **The helpers now come with the runtime.** Import them from `@storylet-studio/runtime/helpers` and remove `@storylet-studio/play-helpers`, which isn't published any more. The helpers themselves haven't changed: save and load, the state logger, Live Link, the examiners, and `createWorldContainer` all work as before. The Unity, Unreal, and Godot runtimes already carried theirs inside the plugin.
+  - The `storyletengine.min.js` drop-in is now served from this package: `https://unpkg.com/@storylet-studio/runtime/dist/storyletengine.min.js`. The old address keeps serving the last version it had.
+  - The release zip holds one package folder, `@storylet-studio/runtime`, with the engine and the helpers in it.
+  - Don't keep the old `@storylet-studio/play-helpers` beside a newer runtime: its last version pins runtime 1.1.1, so an install would hold two runtimes.
+  - `@storylet-studio/dialect` is now part of `@storylet-studio/model`, which the runtime already depended on, so an install has one package fewer.
+
 ## [1.1.1] - 2026-11-21
 
 ### Fixed

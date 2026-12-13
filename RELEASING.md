@@ -1,7 +1,7 @@
 # Releasing
 
-One repo, several deliverables, each on its own cadence. The **npm packages** are driven by
-Changesets; everything else is tag-triggered: push a tag, a workflow builds and publishes it.
+One repo, several deliverables, each on its own cadence, and every one of them tag-triggered: a
+command bumps the version, commits, tags, and pushes, and the tag's workflow builds and publishes.
 
 **Read [CONTRIBUTING.md](CONTRIBUTING.md) first** for the repo's shape. This file is for
 whoever is shipping.
@@ -11,14 +11,13 @@ whoever is shipping.
 | Tag | Ships | Workflow | State |
 |---|---|---|---|
 | `vX.Y.Z` | Storyletter, the desktop editor | `storyletter.yml` | built |
-| `cli-vX.Y.Z` | the standalone `storyletengine` binaries (the CLI's npm package is Changesets') | `cli.yml` | built |
-| `play-<engine>-vX.Y.Z` | one of the four Storylet Engine runtimes | `play-<engine>.yml` | built |
+| `tools-vX.Y.Z` | the Storylets tools on npm (`model`, `core`, `with-patter`, `ops`, `cli`) | `release.yml` | built |
+| `cli-vX.Y.Z` | the standalone `storyletengine` binaries | `cli.yml` | built |
+| `play-<engine>-vX.Y.Z` | one of the four Storylet Engine runtimes. `play-js-v*` also publishes `@storylet-studio/runtime` to npm | `play-<engine>.yml` (and `release.yml`) | built |
 | `village-vX.Y.Z` | the Village browser client | `village.yml` | built |
 | `hamlet-vX.Y.Z` | the Hamlet: its project with a playable page, and the Patter Version's web, Godot, Unity and Unreal zips | `hamlet.yml` | built |
 
-**The eight `@storylet-studio/*` npm packages are deliberately not in that table.** They are
-the one deliverable not driven by a tag: Changesets publishes them when it notices a change.
-See "The npm packages" below.
+Older tags of the form `@storylet-studio/<pkg>@<ver>` are from the Changesets days, up to December 2026.
 
 **Bare `v*` tags belong to Storyletter alone, and this is load-bearing rather than tidiness.**
 electron-builder's GitHub publisher can only target a `v<version>` tag, and electron-updater
@@ -34,49 +33,111 @@ npm run release:status
 ```
 
 One read-only summary of every train: each published package's repo version against the registry,
-Storyletter's version and the CLI's, and whether each is tagged, unpushed commits, pending changesets,
-an open "Version Packages" PR, and the last few pipeline runs. Run it before and after anything below.
-It queries npm with `--prefer-online` on purpose: see "Checking a release afterwards".
+Storyletter's version and the CLI's, and whether each is tagged, each runtime's, the tools' version and
+what's written for their next release, unpushed commits, and the last few pipeline runs. Run it before
+and after anything below. It queries npm with `--prefer-online` on purpose: see "Checking a release
+afterwards".
 
-## The usual one: `npm run ship:npm`
+**A green run is not proof that anything was published.** After any release that should reach npm, run
+`release:status` and see the versions there.
 
-**Committed some library work? This is the command.** From a clean tree it pushes, waits for the
-bot to open the Version Packages PR, approves and waits for that PR's parked CI run, shows exactly
-what it would publish, asks once, merges, and waits until the registry actually serves the new
-versions.
+## The Storylets tools: `npm run release:tools`
 
-```sh
-npm run ship:npm               # push -> wait -> show -> ask -> merge -> verify
-npm run ship:npm -- --dry-run  # plan only: pushes nothing, merges nothing
-npm run ship:npm -- --yes      # no prompt
-```
+`@storylet-studio/model`, `@storylet-studio/core`, `@storylet-studio/with-patter`, `@storylet-studio/ops`, and
+`@storylet-studio/cli` share **one version** and release together. They pin each other exactly, so a change to
+one has always meant a new version of the rest; sharing the number says so.
 
-Cut any runtime release (`bump:play` and its tags) BEFORE this: every push to main makes the bot
-re-version the PR, and `ship:npm` follows the moving head rather than merging past it.
+**As you work:** write what changed under `## [Unreleased]` in the CHANGELOG of the package it changes, in the
+family's changelog style (a short bold lede in the reader's words, then what it means).
 
-It does NOT commit, and refuses a dirty tree while listing what is still loose. So the cadence for
-ordinary work is two steps, one of them yours: commit your work with explicit paths, then
-`npm run ship:npm`. If it says no changeset is pending, stop and read that sentence: a change to a
-published package that ships without one publishes nothing at all.
-
-## Publishing a PR that is already open: `npm run release:npm`
-
-The back half on its own, for when the push already happened and a "Version Packages" PR is open:
+**To release:**
 
 ```sh
-npm run release:npm             # shows the bumps, asks, merges, waits, verifies
-npm run release:npm -- --dry-run
-npm run release:npm -- --yes
+npm run release:tools -- patch            # or minor, major, or an explicit 1.3.0
+npm run release:tools -- patch --dry-run  # the bump, shown and then put back; nothing kept or pushed
+npm run release:tools -- patch --cli      # and the standalone CLI executables, from the same commit
 ```
 
-**Merging with YOUR credentials is load-bearing, which is why this is a local script and not a
-workflow step.** A push made with `GITHUB_TOKEN` doesn't trigger further workflow runs, so a
-pipeline that merged its own Version Packages PR would land the bumped manifests on main and never
-publish them. With no PR open it says which state you are in: unpushed commits, changesets on main
-with the workflow still running, or genuinely nothing pending.
+It refuses unless you're on `main` with a clean tree, level with origin. Then it runs `bump:tools`, commits
+"Storylets tools X.Y.Z", tags `tools-vX.Y.Z`, and pushes. The tag starts the **Release** workflow, which
+typechecks, builds, tests, and publishes.
 
-`ship:npm`, `release:npm` and `ship:cli` share `scripts/lib/version-pr.mjs`, and all of them are
-ported from Patter's scripts of the same names: a fix in one family's copy belongs in the other's.
+`bump:tools` by itself (`npm run bump:tools -- patch`) writes the same changes and stops, for a look first:
+
+- the version in the five manifests, and every exact pin on a tools package (theirs on each other, and
+  Storyletter's)
+- the floor of ops's range on `@storylet-studio/runtime`, moved up to the runtime in the workspace
+- the same in `package-lock.json`
+- each CHANGELOG: `## [Unreleased]` becomes `## [X.Y.Z] - <date>`. A package with nothing of its own gets a line
+  saying it has no changes. If none of the five has an entry, the bump is refused.
+
+### What the Release workflow publishes
+
+`.github/workflows/release.yml` runs on a `tools-v*` or a `play-js-v*` tag, and publishes **every package
+whose version npm doesn't have yet**, in dependency order: model, core, runtime, with-patter, ops, cli
+(`scripts/publish-npm.mjs`). Not "what the tag names", on purpose: the tools and the JS runtime depend on each
+other across the two tags, and this way neither can go out against a version of the other that isn't there.
+A run with nothing new says so and passes. A tag that doesn't match the manifests is refused before anything
+publishes.
+
+If a run fails part-way, fix the cause and run the workflow again by hand (Actions, Release, Run workflow, with
+the tag as the ref). It skips what npm already has.
+
+`npm run publish:npm -- --dry-run` runs the same steps locally and publishes nothing.
+
+No GitHub Release is made for a `tools-v*` tag. An empty one would take GitHub's "Latest" badge, which
+Storyletter's updater reads (`scripts/latest-release.test.ts` holds every workflow to that).
+
+### A tools release beside a JS runtime release
+
+When both are going out, the runtime needs the new `model` as its floor and ops needs the new runtime as its
+floor, so bump the tools first and let the runtime's release carry both to npm:
+
+```sh
+npm run bump:tools -- minor          # writes the tools' version; commit it ("Storylets tools X.Y.Z")
+npm run release:play -- patch js     # bumps the runtime against that model, moves ops's floor to it, tags, pushes
+npm run release:tools                # no version: tags the tools version already committed
+```
+
+The `play-js-v*` tag publishes all six packages in order. The `tools-v*` tag that follows finds nothing left to
+publish, and is there so the tools' release has its tag.
+
+## The release-notes guard
+
+A push that changes the source of a tools package is refused when none of the five CHANGELOGs has anything under
+`## [Unreleased]`, by a pre-push hook (`scripts/git-hooks/pre-push`) and again by CI on `main`
+(`scripts/release-guard.mjs`). Without it, source can sit on `main` for weeks with nothing saying it will ever be
+released, while npm serves an older build under the version number the repo shows.
+
+```sh
+npm run release:guard         # check origin/main..HEAD by hand
+```
+
+- Tests, a README, and the CHANGELOG itself don't count as source. A manifest whose **dependencies** change under an
+  unchanged version does: it changes what installs under a version npm already has.
+- A change that ships nothing a user would notice (a comment, a refactor) says so in a commit message, on a line
+  of its own: `No release notes: <why>`.
+- The release commit itself passes: the version moved.
+- `@storylet-studio/runtime` isn't one of the tools. A change to it gets a note from the guard, not a refusal, and
+  releases with the runtime set.
+
+`npm run check:published` compares, for every public package whose version is already on npm, the dependency
+fields npm has with the repo's (`scripts/check-published-manifests.mjs`). A difference means a dependency changed
+with no release since. It exists because of 2026-09-27, when one package's range on `@wildwinter/scoperegistry`
+moved and published and another's didn't, and every install got two copies of the registry. It's a report, not a
+gate: a tag-driven release always publishes a new version, and between releases a difference is normal.
+
+## Where the release scripts live
+
+The scripts that bump, tag, publish, and guard a release are shared with Patter. They have one home,
+`expr/tooling/release`, and are copied into `scripts/` here by expr's `scripts/vendor-ports.mjs`; each copy says so
+on its first line. To change one, edit it in expr, run `node scripts/vendor-ports.mjs` there, and commit both
+repos. The Ports workflow fails on a copy edited in place.
+
+What's particular to this repo is in `release.config.json` at the root: the npm scope, which packages are the
+tools, the order they publish in, the four runtimes and where each keeps its version, Storyletter's folder and
+workflow, and the Markdown files the release zips carry. A new tools package, or a file added to a zip, is an edit
+there, not to a script.
 
 ## Before the first release
 
@@ -90,15 +151,16 @@ failing, so a break there reaches a human by hand instead of going red.
 
 ## Storyletter: `vX.Y.Z`
 
-1. Update `packages/studio/package.json`'s version.
-2. Write the matching section in `packages/studio/CHANGELOG.md`, headed `## [X.Y.Z]`. **The
-   workflow reads this section as the release notes and fails if it is missing**, which is
-   deliberate: a release with no notes isn't finished.
-3. Tag and push:
+1. Write what changed under `## [Unreleased]` in `packages/storyletter/CHANGELOG.md`. **The workflow
+   reads the dated section as the release notes and fails if it is missing**, which is deliberate: a
+   release with no notes isn't finished.
+2. One command does the rest (bump, commit, tag `vX.Y.Z`, push):
 
    ```sh
-   git tag vX.Y.Z && git push origin vX.Y.Z
+   npm run release:app -- X.Y.Z
    ```
+
+   `npm run bump:app -- X.Y.Z` writes the bump and stops, for a look first.
 
 The pipeline runs three jobs:
 
@@ -124,7 +186,7 @@ rather than spending a version on a release nobody received. Delete that run's d
 
 **Rehearsing the pipeline.** A tag with a hyphen, such as `v0.26.1-rehearsal.1`, runs every job
 but `publish`: the ten files land on a draft marked pre-release, which never goes live or takes
-"Latest". Make it on a commit off main that sets the studio's version to match and dates a
+"Latest". Make it on a commit off main that sets Storyletter's version to match and dates a
 changelog section for it, push only the tag, check the draft, then delete the draft and the
 tag. Used to prove the by-id upload on 2026-10-22.
 
@@ -132,15 +194,15 @@ tag. Used to prove the by-id upload on 2026-10-22.
 you entered is not correct"** is electron-builder, not the secrets (2026-09-13, v0.7.0). Up to
 26.16.0 it unlocked its throwaway keychain with the certificate's password instead of the
 keychain's own, which macOS let pass until GitHub's `macos-26` image of 7 September 2026
-started checking; 26.16.1 carries the fix, and the studio pins at or above it. Re-running
+started checking; 26.16.1 carries the fix, and Storyletter pins at or above it. Re-running
 changes nothing: the same secrets signed 0.6.0 a week earlier on the older image.
 
 ## The four runtimes: `play-<engine>-vX.Y.Z`
 
-The four runtimes share MAJOR.MINOR, and each has its own PATCH (Ian, 2026-11-29, as Patterplay). A
+The four runtimes share MAJOR.MINOR, and each has its own PATCH (as Patterplay's do). A
 minor or a major moves all four together, each to X.Y.0; a patch moves only the runtimes it names,
 each to its own next number. So a fix in one engine releases that engine alone, and unless that engine
-is JS, nothing goes to npm. `@storylet-studio/play-helpers` always carries the JS runtime's number.
+is JS, nothing goes to npm. The JS helpers are part of the runtime package, so they carry its number.
 
 ```sh
 npm run release:play -- patch unreal   # the Unreal runtime alone, to its next patch
@@ -168,94 +230,49 @@ the remote and starts nothing (2026-09-06, 0.5.0: the fix was to delete the remo
 them singly). Each workflow refuses a tag whose version disagrees with its manifest or whose
 changelog has no dated section, which is why `bump:play` is the one route.
 
-A JS release also reaches npm, but not from its tag: `changeset publish` ships any public package
-whose version is ahead of the registry, so the runtime and the play helpers go out with the next
-Version Packages merge after the bump. A Unity, Unreal, or Godot release touches npm not at all. Merge that PR after `bump:play`, so the model bump that
-the runtime needs and the runtime itself publish in one run.
+A JS release also reaches npm: its `play-js-v*` tag starts `release.yml` beside `play-js.yml`, and
+`@storylet-studio/runtime` publishes with anything else npm lacks. A Unity, Unreal, or Godot release
+doesn't touch npm.
 
-### The publish check
+## The CLI: `cli-vX.Y.Z`
 
-`npm run release`, which the Release workflow runs to publish, checks npm before `changeset
-publish` (`scripts/check-published-manifests.mjs`, vendored from `expr/tooling`). For every public
-package whose version is already on npm, it compares the dependency fields with the repo's and
-refuses to publish anything while one differs: the fix is a new version for that package (a
-changeset, or `bump:play` for the runtime and the play helpers). It exists because a range can move
-in the repo under a version npm already has, and then npm serves the old range beside packages that
-need the new one (2026-09-27, the registry split). `npm run check:published` runs it by hand, and the
-changeset guard now counts a dependency change under an unchanged version as a change.
-
-## The CLI: npm, then `cli-vX.Y.Z`
-
-A CLI release is really two releases, as Patter's is: the npm package `@storylet-studio/cli`
-(Changesets) and the standalone executables (a `cli-v*` tag). The binaries take their version from
-the manifest the npm side bumps, **so the npm half must land first**: tag early and you ship binaries
-labelled with one version and built from another.
+The standalone executables are built from the `cli` package, so their version is the tools' version, and
+they release from the commit that version was released at. Usually that's one command, with the tools:
 
 ```sh
-npm run ship:cli -- patch      # the whole chain, with one confirmation before it publishes
-npm run ship:cli -- minor --yes
-npm run ship:cli -- patch --dry-run
+npm run release:tools -- patch --cli   # the npm tools and the executables: tags tools-v<ver> and cli-v<ver>
 ```
 
-`ship:cli` writes the changeset, commits, pushes, waits for the "Version Packages" PR, **stops and
-asks**, merges, waits for the registry to serve the new version, pulls, then tags `cli-v<ver>`.
-
-When the CLI moved because `ops` or `compiler` did, Changesets has already bumped it in the same
-Version Packages PR (their pins are exact, as Patter's are), so after `ship:npm` only the tag is
-left:
+Or by themselves, when the tools are already released and only the executables are wanted:
 
 ```sh
 npm run release:cli            # tags cli-v<ver> from @storylet-studio/cli's package.json
 npm run release:cli -- 1.2.0   # or an explicit version
 ```
 
-`cli.yml` refuses a tag that disagrees with the manifest or has no section in the CLI's
-CHANGELOG.md, which Changesets now writes. There is no `bump:cli` any more.
+`cli.yml` refuses a tag that disagrees with the manifest or has no section in the CLI's CHANGELOG.md,
+which `bump:tools` writes.
 
 Two jobs: macOS builds and signs the two Darwin binaries, Ubuntu cross-compiles the Linux and
 Windows ones, and both upload to the release for that tag. The CLI bundle inlines the
 expression engine's source, so both jobs check out `@wildwinter/expr` alongside.
 
-## The npm packages: Changesets
+## The npm packages
 
-Eight packages are published to npm under `@storylet-studio`: `model`, `dialect`, `compiler`,
-`runtime`, `play-helpers`, `with-patter`, `ops` and `cli` (the last three since 2026-11-22, the same
-shape as Patter's). Everything else is `private: true` and in the Changesets `ignore` list:
-`conformance`, `studio`, `hamlet-client` and `village-client`. Storyletter pins `ops` and `compiler`
-exactly, as Patterpad pins Patter's, and Changesets moves those pins when they bump.
-
-**The npm libraries are the one deliverable NOT driven by a tag.** Everything above ships
-because you pushed a tag; the packages ship because Changesets noticed a change. Keeping that
-distinction is the point of the arrangement rather than an accident of it.
-
-### How it works
-
-`release.yml` runs on **every push to main** and hands to `changesets/action`, which does one
-of two things:
-
-- Changesets are pending, so it opens or updates a **"Version Packages" PR** that consumes
-  them, bumps the versions and writes the changelogs.
-- That PR has just been merged, so it builds and publishes the bumped packages.
-
-There is no publish tag and no manual version bump. The obligation on ordinary work is one
-command beside it:
-
-```sh
-npm run changeset      # describe the change and which packages it affects
-```
-
-**A change to a published package that ships without a changeset publishes nothing at all.**
-That is the failure mode to watch for, and it is silent. So is its opposite: an EMPTY changeset
-(`---` `---` and a note) makes the action log "All changesets are empty" and skip the publish
-step as well, so a `bump:play` version already ahead of npm sits unpublished with every run
-green. A `bump:play` release needs no changeset at all. After any release that should reach npm,
-check it with `npm view <package> version`.
+Six packages are published to npm under `@storylet-studio`: `model`, `core`, `with-patter`, `ops`, and
+`cli` (the tools), and `runtime` (the JS runtime). Until December 2026 there were two more, and one had
+another name: `dialect` is now part of `model`, `compiler` is now `core`, and `play-helpers` is part of
+`runtime`, at `@storylet-studio/runtime/helpers`. Everything else is `private: true` and never
+published: `conformance`, `storyletter`, `hamlet-client`, and `village-client`. Storyletter pins the
+tools and the runtime exactly, as Patterpad pins Patter's, and `bump:tools` and `bump:play` move those
+pins.
 
 ### Authentication: no npm token, anywhere
 
-Publish over **npm trusted publishing (OIDC)**. Each package trusts this repo and this specific
-workflow file on npmjs.com, so no secret is stored and provenance is attested automatically.
-The job needs `id-token: write`, and an OIDC-aware npm.
+Publish over **npm trusted publishing (OIDC)**. Each package trusts this repo and
+`.github/workflows/release.yml` on npmjs.com, so no secret is stored and provenance is attested
+automatically. The job needs `id-token: write`, and an OIDC-aware npm. The workflow's file name is
+part of that trust, so don't rename it.
 
 **Pin npm to the 11.x line.** npm 12.0.0 ships a broken provenance path
 (`Cannot find module 'sigstore'`, npm/cli#9722) which aborts every publish once `@latest` rolls
@@ -265,52 +282,30 @@ over to it. Patter hit this.
 
 npm only packs a package's own LICENSE, and the MIT licence asks for its text to travel with each copy,
 so every public package keeps a copy of the root `LICENSE` (as Patter's do).
-`scripts/package-licences.test.ts` keeps the copies identical; a new public package needs one. The
-runtime's and the helpers' copies reach npm with their next `bump:play` release.
+`scripts/package-licences.test.ts` keeps the copies identical; a new public package needs one.
 
-### The runtime pair and a model bump
+### The runtime's ranges
 
-`@storylet-studio/runtime` and `@storylet-studio/play-helpers` depend on `@storylet-studio/model`
-through the wide range `>=0.1.0 <1.0.0`, not a caret, so a model MINOR doesn't cascade a patch
-bump into them: their versions are the four runtimes' version and come only from `npm run
-bump:play`. A caret let the first Version Packages PR (2026-09-04) propose runtime 0.4.1 with an
-empty changelog, which the lockstep forbids. The runtime's dependency on `@storylet-studio/dialect`
-is the wide range `>=0.1.0 <1.0.0` for the same reason: on a 0.x caret every minor is out of range,
-which is how Patter's dialect 0.2.0 tried to bump its runtime off the lockstep (2026-09-24). Patter's
-`packages/runtime` carries the same ranges. Any internal dependency the runtime gains takes a wide
-range too, and the exact pin of the helpers on the runtime is rewritten by `bump:play`.
+`@storylet-studio/runtime` depends on `@storylet-studio/model` through a wide range (a floor, below the
+next major), not an exact pin, so a tools release doesn't force a runtime release: its version is the
+four runtimes' version and comes only from `npm run bump:play`, which moves the floor up to the model
+in the workspace. `ops` takes the runtime the same way, from the one it was built with up to the next
+major, and `bump:tools` and `bump:play` keep that floor current. Patter's `packages/runtime` carries
+the same ranges.
 
-`@wildwinter/scoperegistry` is a **peer dependency** of both, with the wide range `>=0.9.0 <1.0.0`
-(and a dev dependency with the same range for building here), for a different reason: a game running
-this engine and Patter shares ONE registry, so an install must hold exactly one copy. The npm build
-(`dist/`) therefore leaves it external; the zip's build (`dist-zip/`, the same modules with every
-dependency inlined) is what the release zip carries, since nothing in the zip has npm behind it. Runtime 0.8.0 shipped `^0.7.0` while Patter's packages needed 0.8, and a combined
-game got two copies, so its `ScopeRegistry` was not the type this runtime used (fixed in 0.8.1). A 0.x
-caret splits the copies on every additive registry release.
-
-### Three settings that are not optional
-
-- **Allow GitHub Actions to create and approve pull requests**, under Settings > Actions >
-  General > Workflow permissions. The changesets action opens the Version Packages PR, and
-  without this the first changeset fails the Release run with "GitHub Actions is not permitted
-  to create or approve pull requests" (2026-09-04, the model's `writable` changeset).
-
-- **`createGithubReleases: false`** in the changesets action. Its default creates an empty
-  GitHub Release per published package, and those releases take GitHub's "Latest" badge. That
-  badge is what electron-updater reads, so a package release becoming "Latest" leaves Check for
-  Updates fetching a release with no `latest.yml`, which 404s. This is the same hazard the tag
-  families section describes, arriving by a different route. Patterpad broke this way.
-- **An `ignore` list** covering every private package. They are `private: true` so they will
-  never publish, but `ignore` also stops Changesets bumping their versions, and the app, the
-  CLI and the Hamlet are versioned by their own tag families instead.
-
-The live settings are in `.changeset/config.json`.
+`@wildwinter/scoperegistry` is a **peer dependency** of the runtime, with a wide range (and a dev
+dependency with the same range for building here), for a different reason: a game running this engine
+and Patter shares ONE registry, so an install must hold exactly one copy. The npm build (`dist/`)
+therefore leaves it external; the zip's build (`dist-zip/`, the same modules with every dependency
+inlined) is what the release zip carries, since nothing in the zip has npm behind it. Runtime 0.8.0
+shipped `^0.7.0` while Patter's packages needed 0.8, and a combined game got two copies, so its
+`ScopeRegistry` was not the type this runtime used (fixed in 0.8.1).
 
 ### A new public package needs hand-work on the registry
 
 **Trusted publishing must be registered for each package on npmjs.com before its first
-publish**, or its publish step fails to authenticate. So a new package starts `private: true`
-and in the `ignore` list, and goes public only once its registration is in place.
+publish**, or its publish step fails to authenticate. So a new package starts `private: true`,
+and goes public (and into `release.config.json`) only once its registration is in place.
 
 ## Not built yet
 
@@ -324,14 +319,14 @@ These are written down so nobody has to rediscover them.
 - The release exists, is not a draft, and carries every OS's installers.
 - For a `v*` release only: `latest-mac.yml`, `latest.yml` and `latest-linux.yml` are attached.
   Without them Check for Updates can't work.
-- GitHub's "Latest" badge is on the Storyletter release, not on a `cli-v*` one.
+- GitHub's "Latest" badge is on the Storyletter release, not on a `cli-v*` or `play-*` one.
 
-**npm caches package metadata**, so if you ever do publish to the registry, a plain `npm view`
+**npm caches package metadata**, so after a publish a plain `npm view`
 can report the version you just replaced for a few minutes afterwards. Use `--prefer-online`
 when checking by hand. This has twice made a successful publish look like a failed one on the
 Patter side. And it is not only npm's cache: on 2026-09-13 the registry's own package document,
-fetched directly, showed the runtime and the play helpers untouched since the week before for
-more than ten minutes after `changeset publish` had listed both under "Successfully published",
-with their tarballs answering 404, while the model published in the same run was there within
+fetched directly, showed the runtime untouched since the week before for
+more than ten minutes after the publish had reported success,
+with its tarball answering 404, while the model published in the same run was there within
 seconds. The publish was fine. Give the registry a quarter of an hour before reading anything
 into it.

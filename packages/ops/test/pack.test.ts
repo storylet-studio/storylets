@@ -14,7 +14,7 @@ import { UnsafeEntryError, isUnsafeEntry, runUnpack, runUnpackMerge } from "../s
 import { CONFLICT_SIDECAR_EXTENSION, MergeInputError } from "../src/merge.js";
 import { loadProject } from "../src/load.js";
 import { runExport } from "../src/export.js";
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
 
 const exampleDir = fileURLToPath(new URL("../../../examples/saltmarsh.storylets", import.meta.url));
 

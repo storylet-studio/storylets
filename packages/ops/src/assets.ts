@@ -18,7 +18,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { SHARD_EXTENSIONS, backgroundsOf, isSpatial } from "@storylet-studio/model";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import { CONFLICT_SIDECAR_EXTENSION } from "./merge.js";
 
 /** The folder a project keeps its assets in, relative to the project root. */

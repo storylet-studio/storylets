@@ -4,9 +4,9 @@ name: Storylet Engine JS release
 # with the Unity / Unreal / Godot ports and has its own PATCH (bump via `npm run bump:play`). Gated on the
 # full JS suite, which replays the conformance corpus through this runtime - the reference the
 # other three are held against - it attaches one zip carrying exactly what play/javascript.md
-# says it does: the runtime, play-helpers, and a browser drop-in that needs no build step.
-# (Patter's play-js.yml, with its tour demos dropped: ours ships the two packages the docs
-# name instead.)
+# says it does: the runtime with its helpers, and a browser drop-in that needs no build step.
+# (Patter's play-js.yml, with its tour demos dropped.) The same tag also publishes the runtime
+# to npm, through release.yml.
 on:
   push:
     tags: ["play-js-v*"]
@@ -48,11 +48,9 @@ jobs:
         working-directory: storylets
         run: npm test
 
-      - name: Build the runtime, play-helpers and the drop-in
+      - name: Build the runtime, its helpers and the drop-in (npm and zip builds)
         working-directory: storylets
-        run: |
-          npm run -w @storylet-studio/runtime build
-          npm run -w @storylet-studio/play-helpers build
+        run: npm run -w @storylet-studio/runtime build
 
       - name: Assemble the zip
         working-directory: storylets
@@ -61,23 +59,19 @@ jobs:
           pkg="storyletengine-js-${version}"
           out="/tmp/${pkg}"
 
-          # The three things play/javascript.md promises, under the names it uses,
-          # so the folder a reader unzips matches the import they are told to write.
-          # The ZIP library builds (dist-zip/), with their dependencies inlined: nothing in the zip
-          # has npm behind it. The npm packages carry dist/, which leaves them external.
-          mkdir -p "${out}/@storylet-studio/runtime/dist" "${out}/@storylet-studio/play-helpers/dist"
-          cp packages/runtime/dist-zip/index.js packages/runtime/dist-zip/index.cjs \
-             packages/runtime/dist-zip/index.d.ts packages/runtime/dist-zip/index.d.cts \
-             "${out}/@storylet-studio/runtime/dist/"
+          # What play/javascript.md promises, under the name it uses, so the folder a reader
+          # unzips matches the import they are told to write.
+          # The ZIP library build (dist-zip/), with its dependencies inlined: nothing in the zip
+          # has npm behind it. The npm package carries dist/, which leaves them external.
+          # The whole of dist-zip/: the engine (index), its helpers (helpers), and the chunk the two
+          # ESM entries share, so both sit on one copy of the code they have in common.
+          mkdir -p "${out}/@storylet-studio/runtime/dist"
+          cp packages/runtime/dist-zip/* "${out}/@storylet-studio/runtime/dist/"
           cp packages/runtime/package.json packages/runtime/README.md packages/runtime/CHANGELOG.md \
              "${out}/@storylet-studio/runtime/"
-          cp packages/play-helpers/dist-zip/index.js packages/play-helpers/dist-zip/index.cjs \
-             packages/play-helpers/dist-zip/index.d.ts packages/play-helpers/dist-zip/index.d.cts \
-             "${out}/@storylet-studio/play-helpers/dist/"
-          cp packages/play-helpers/package.json "${out}/@storylet-studio/play-helpers/"
 
           # The drop-in, loose at the top where somebody looking for one file finds it.
-          cp packages/play-helpers/dist/storyletengine.min.js packages/play-helpers/dist/storyletengine.min.js.map "${out}/"
+          cp packages/runtime/dist/storyletengine.min.js packages/runtime/dist/storyletengine.min.js.map "${out}/"
           cp LICENSE "${out}/"
 
           ( cd /tmp && zip -rq "${pkg}.zip" "${pkg}" )
@@ -100,7 +94,7 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
           files: |
             ${{ env.JS_ZIP }}
-            storylets/packages/play-helpers/dist/storyletengine.min.js
+            storylets/packages/runtime/dist/storyletengine.min.js
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

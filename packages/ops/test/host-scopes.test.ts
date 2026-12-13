@@ -7,8 +7,8 @@
 
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
-import { projectDialect } from "@storylet-studio/compiler";
-import type { SourceProject } from "@storylet-studio/compiler";
+import { projectDialect } from "@storylet-studio/core";
+import type { SourceProject } from "@storylet-studio/core";
 import { setHostScopeDecls } from "@storylet-studio/model";
 import { analyseInfluence } from "../src/influence.js";
 import { loadProject } from "../src/load.js";

@@ -32,7 +32,7 @@ const need = async (name) => {
   }
 };
 const { loadProject, playableMaps } = await need("@storylet-studio/ops");
-const { compileProject, serialiseBundle } = await need("@storylet-studio/compiler");
+const { compileProject, serialiseBundle } = await need("@storylet-studio/core");
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = resolve(here, "..");

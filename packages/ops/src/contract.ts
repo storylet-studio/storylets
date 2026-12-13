@@ -24,8 +24,8 @@ import {
   contractPropertyPath, contractPropertyType, effectiveGameId, valueAddresses,
 } from "@storylet-studio/model";
 import type { ContractShard, PropertyDecl, PropertyType } from "@storylet-studio/model";
-import { projectHostScopes } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { projectHostScopes } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import { handDeclarations } from "./analysis-common.js";
 
 /**

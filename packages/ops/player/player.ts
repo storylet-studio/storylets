@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// The playable page's script: the Board demo (packages/play-helpers/demo)
+// The playable page's script: the Board demo (packages/runtime/demo)
 // as a player, over a bundle the page carries inline.
 //
 // Same board, same controls in the same order, same transcript grammar as

@@ -16,10 +16,9 @@
     "baseUrl": ".",
     "paths": {
       "@storylet-studio/model": ["packages/model/src/index.ts"],
-      "@storylet-studio/dialect": ["packages/dialect/src/index.ts"],
-      "@storylet-studio/compiler": ["packages/compiler/src/index.ts"],
+      "@storylet-studio/core": ["packages/core/src/index.ts"],
       "@storylet-studio/runtime": ["packages/runtime/src/index.ts"],
-      "@storylet-studio/play-helpers": ["packages/play-helpers/src/index.ts"],
+      "@storylet-studio/runtime/helpers": ["packages/runtime/src/helpers/index.ts"],
       "@storylet-studio/with-patter": ["packages/with-patter/src/index.ts"],
       "@storylet-studio/ops/coverage-order": ["packages/ops/src/coverage-order.ts"],
       "@storylet-studio/ops": ["packages/ops/src/index.ts"],
@@ -31,7 +30,7 @@
     }
   },
   // THE PACKAGE, not a list of the directories a package happens to use. This was
-  // `packages/*/src` + `packages/*/test`, which left `play-helpers/demo` and
+  // `packages/*/src` + `packages/*/test`, which left `runtime/demo` and
   // `cli/tsup.config.ts` outside the program entirely - unchecked unless
   // something inside it imported them, which nothing does. Same trap as the
   // studio's per-window list, one level up (patterkit to-storylets, 2026-08-17).
@@ -40,7 +39,7 @@
   // where `packages/*` is a glob over names one level down and matches no files.
   //
   // What is excluded is generated output and the app. `dist` is build product and
-  // never wants checking as a root; `packages/studio` has its own two programs,
+  // never wants checking as a root; `packages/storyletter` has its own two programs,
   // split by RUNTIME - a DOM file checked again here, with no DOM lib, would fail
   // for a reason that is about this config rather than about the code.
   "include": ["packages"],
@@ -49,5 +48,5 @@
   // imports Patter's SOURCE from a sibling `../patter` checkout, which a plain clone does not
   // have, so it is its own program: `scripts/typecheck-with-patter.mjs` checks it when the
   // sibling is there, exactly as vitest runs it only then.
-  "exclude": ["node_modules", "packages/*/dist", "packages/studio", "packages/runtime/test/with-patter"]
+  "exclude": ["node_modules", "packages/*/dist", "packages/storyletter", "packages/runtime/test/with-patter"]
 }

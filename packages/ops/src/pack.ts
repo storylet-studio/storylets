@@ -20,7 +20,7 @@ import { CONFLICT_SIDECAR_EXTENSION, unresolvedMarkIssues } from "./merge.js";
 import JSZip from "jszip";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
-import { parseSource, walkProjectFiles } from "@storylet-studio/compiler";
+import { parseSource, walkProjectFiles } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS, SOURCE_EXTENSIONS } from "@storylet-studio/model";
 import type { ProjectShard } from "@storylet-studio/model";
 import { ASSETS_DIR, assetUse } from "./assets.js";

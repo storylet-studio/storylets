@@ -7,10 +7,9 @@
     "baseUrl": "../../../..",
     "paths": {
       "@storylet-studio/model": ["packages/model/src/index.ts"],
-      "@storylet-studio/dialect": ["packages/dialect/src/index.ts"],
-      "@storylet-studio/compiler": ["packages/compiler/src/index.ts"],
+      "@storylet-studio/core": ["packages/core/src/index.ts"],
       "@storylet-studio/runtime": ["packages/runtime/src/index.ts"],
-      "@storylet-studio/play-helpers": ["packages/play-helpers/src/index.ts"],
+      "@storylet-studio/runtime/helpers": ["packages/runtime/src/helpers/index.ts"],
       "@storylet-studio/ops": ["packages/ops/src/index.ts"],
       "@storylet-studio/conformance": ["packages/conformance/src/index.ts"],
       "@wildwinter/expr": ["../expr/packages/expr/src/index.ts"],
@@ -18,8 +17,7 @@
       "@wildwinter/scoperegistry": ["../expr/packages/scoperegistry/src/index.ts"],
       "@patterkit/model": ["../patter/packages/model/src/index.ts"],
       "@patterkit/core": ["../patter/packages/core/src/index.ts"],
-      "@patterkit/dialect": ["../patter/packages/dialect/src/index.ts"],
-      "@patterkit/compiler": ["../patter/packages/compiler/src/index.ts"],
+      "@patterkit/runtime/helpers": ["../patter/packages/runtime/src/helpers/index.ts"],
       "@patterkit/runtime": ["../patter/packages/runtime/src/index.ts"]
     }
   },

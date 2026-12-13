@@ -27,8 +27,8 @@
 // the warning names its gameId.
 // ---------------------------------------------------------------------------
 
-import { compileProject } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import type { Bundle, Expression } from "@storylet-studio/model";
 import { bundleHostScopes, effectiveGameId, groupsOfBox } from "@storylet-studio/model";
 import { keyOf, splitKey, writesOf } from "./analysis-common.js";

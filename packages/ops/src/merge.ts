@@ -21,8 +21,8 @@
 // Pure - data in, data out, no I/O, no VCS.
 // ---------------------------------------------------------------------------
 
-import { canonicalStringify, parseSource } from "@storylet-studio/compiler";
-import type { Issue, SourceFile } from "@storylet-studio/compiler";
+import { canonicalStringify, parseSource } from "@storylet-studio/core";
+import type { Issue, SourceFile } from "@storylet-studio/core";
 import {
   BOX_SCHEMA, CONTRACT_SCHEMA, DECK_SCHEMA, EXTENSION_SCHEMA, HANDS_SCHEMA, MANIFEST_EXTENSION, MAP_SCHEMA, NOTES_SCHEMA,
   PROJECTMAP_SCHEMA,

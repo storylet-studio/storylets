@@ -11,7 +11,7 @@
 // shard and forget to Publish, and the demo shows the old content, exactly as
 // a game would.
 //
-// The runtimes: ours is the drop-in the play-helpers package builds
+// The runtimes: ours is the drop-in the runtime package builds
 // (storyletengine.min.js, the runtime AND its helpers on one global); Patter's
 // is patterplay.min.js from its PINNED release, fetched once into vendor/,
 // never from a checkout of ../patter (on a runner that resolves to something
@@ -34,7 +34,7 @@ const out = join(pkg, "dist");
 
 const PATTER_JS_VERSION = "1.0.5";
 const patterMinUrl = `https://github.com/patterkit/patter/releases/download/play-js-v${PATTER_JS_VERSION}/patterplay.min.js`;
-const ourMin = join(root, "packages/play-helpers/dist/storyletengine.min.js");
+const ourMin = join(root, "packages/runtime/dist/storyletengine.min.js");
 /** The Performer, the with-patter package's browser drop-in, built with the libraries. */
 const performerMin = join(root, "packages/with-patter/dist/with-patter.min.js");
 const patterMin = join(pkg, "vendor", `patterplay-${PATTER_JS_VERSION}.min.js`);
@@ -78,7 +78,7 @@ export function dataScript() {
 
 export async function buildHamlet() {
   const { bundle, patterBundle } = loadPublished();
-  if (!existsSync(ourMin)) die(`no ${ourMin}: run \`npm run build\` at the repo root once (the play-helpers package builds the drop-in)`);
+  if (!existsSync(ourMin)) die(`no ${ourMin}: run \`npm run build\` at the repo root once (the runtime package builds the drop-in)`);
   if (!existsSync(performerMin)) die(`no ${performerMin}: run \`npm run build\` at the repo root once (the with-patter package builds the drop-in)`);
   await ensurePatterMin();
   rmSync(out, { recursive: true, force: true });

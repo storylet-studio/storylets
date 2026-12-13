@@ -12,7 +12,7 @@
 // that changes later (a retitle before anything pins it) moves the folder with
 // it, in the editor's own undo step (studio mutate/box-move.ts, storylets#42).
 import { join } from "node:path";
-import { canonicalStringify } from "@storylet-studio/compiler";
+import { canonicalStringify } from "@storylet-studio/core";
 import { SHARD_EXTENSIONS, effectiveGameId, gameIdify } from "@storylet-studio/model";
 import type { BoxShard, DeckShard, HandsShard, TagsShard } from "@storylet-studio/model";
 import type { PlannedWrite } from "./write.js";

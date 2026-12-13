@@ -15,8 +15,8 @@
 // ---------------------------------------------------------------------------
 
 import { describe, expect, it } from "vitest";
-import { parseSource } from "@storylet-studio/compiler";
-import type { SourceBox, SourceProject } from "@storylet-studio/compiler";
+import { parseSource } from "@storylet-studio/core";
+import type { SourceBox, SourceProject } from "@storylet-studio/core";
 import { MAP_SCHEMA, PROJECTMAP_SCHEMA, VIEW_SCHEMA } from "@storylet-studio/model";
 import type { MapShard, ProjectMapShard, TagGroup, ViewPoint, ViewShard } from "@storylet-studio/model";
 import type { PlannedWrite } from "../src/write.js";

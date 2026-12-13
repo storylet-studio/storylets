@@ -53,7 +53,7 @@ below, in [Versions and compatibility](#versions-and-compatibility).
 
 | Runtime | Ships as | Get it |
 |---|---|---|
-| **Storylet Engine JS** | Release zip: `@storylet-studio/runtime`, `@storylet-studio/play-helpers`, and a browser drop-in | [Download](/download/) |
+| **Storylet Engine JS** | Release zip: `@storylet-studio/runtime` (the engine and its helpers) and a browser drop-in | [Download](/download/) |
 | **Storylet Engine Unity** | Release zip: the package folder and a demo project | [Download](/download/) |
 | **Storylet Engine Unreal** | Release zip: the plugin folder and a demo project | [Download](/download/) |
 | **Storylet Engine Godot** | Release zip: the addon folder | [Download](/download/) |
@@ -97,8 +97,7 @@ Who shares a number:
   features, API, and formats, and a feature lands in all four in one minor, or in none. The
   last number counts each runtime's own fixes. A runtime releases a patch only when it has one, so
   Unity 1.1.3 beside Godot 1.1.0 is right, and both are Storylet Engine 1.1. The patch numbers
-  of two runtimes say nothing about each other. `@storylet-studio/play-helpers` carries the
-  JavaScript runtime's number. This is the version your game sees, and the one a tool checks
+  of two runtimes say nothing about each other. This is the version your game sees, and the one a tool checks
   with `versionInRange`.
 - **The libraries** (`@storylet-studio/model`, `dialect` and `with-patter` on npm) have their
   own versions. **Storyletter, the CLI and the Hamlet** have theirs, and they release whenever a

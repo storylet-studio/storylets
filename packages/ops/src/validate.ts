@@ -7,8 +7,8 @@
 import { sidecarIssues, unresolvedMarkIssues } from "./merge.js";
 import { existsSync, readFileSync } from "node:fs";
 import { relative } from "node:path";
-import { bundleIsFresh, canonicalStringify, compileProject, parseSource } from "@storylet-studio/compiler";
-import type { Issue, SourceProject } from "@storylet-studio/compiler";
+import { bundleIsFresh, canonicalStringify, compileProject, parseSource } from "@storylet-studio/core";
+import type { Issue, SourceProject } from "@storylet-studio/core";
 import { backgroundsOf, effectiveGameId, isSpatial, MANIFEST_EXTENSION, polygonOf, SPATIAL } from "@storylet-studio/model";
 import type { Bundle, TagGroup } from "@storylet-studio/model";
 import { ASSETS_DIR, assetPath } from "./assets.js";

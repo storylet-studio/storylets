@@ -23,7 +23,7 @@ import { build } from "esbuild";
 import { loadProject, runExport } from "@storylet-studio/ops";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const WORKSPACE = ["model", "dialect", "compiler", "runtime", "play-helpers", "with-patter", "ops"];
+const WORKSPACE = ["model", "core", "runtime", "with-patter", "ops"];
 
 let tmp: string;
 let entry: string;
@@ -43,9 +43,10 @@ beforeAll(async () => {
     plugins: [{
       name: "workspace-source",
       setup(b) {
-        b.onResolve({ filter: /^@storylet-studio\/[a-z-]+$/ }, (args) => {
-          const name = args.path.slice("@storylet-studio/".length);
-          return WORKSPACE.includes(name) ? { path: join(root, "packages", name, "src", "index.ts") } : undefined;
+        b.onResolve({ filter: /^@storylet-studio\/[a-z-]+(\/helpers)?$/ }, (args) => {
+          const [name, sub] = args.path.slice("@storylet-studio/".length).split("/");
+          if (!WORKSPACE.includes(name!)) return undefined;
+          return { path: join(root, "packages", name!, "src", ...(sub ? [sub, "index.ts"] : ["index.ts"])) };
         });
       },
     }],

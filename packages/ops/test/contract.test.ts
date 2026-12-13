@@ -16,7 +16,7 @@
 import { describe, expect, it } from "vitest";
 import { CONTRACT_SCHEMA } from "@storylet-studio/model";
 import type { ContractShard, FieldDecl, PropertyDecl } from "@storylet-studio/model";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import { contractNotes } from "../src/contract.js";
 import { runValidate } from "../src/validate.js";
 import type { LoadedProject } from "../src/load.js";

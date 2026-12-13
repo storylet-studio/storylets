@@ -24,7 +24,7 @@ import type { BoxKit } from "../src/newbox.js";
 import { runValidate } from "../src/validate.js";
 import { isSpatial, polygonOf } from "@storylet-studio/model";
 import { loadProject } from "../src/load.js";
-import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/compiler";
+import { canonicalStringify, compileProject, parseSource } from "@storylet-studio/core";
 import { Engine } from "@storylet-studio/runtime";
 import type { PlannedWrite } from "../src/write.js";
 

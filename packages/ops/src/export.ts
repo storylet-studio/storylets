@@ -6,8 +6,8 @@
 import { sidecarIssues, unresolvedMarkIssues } from "./merge.js";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join, basename } from "node:path";
-import { compileProject, serialiseBundle } from "@storylet-studio/compiler";
-import type { Issue } from "@storylet-studio/compiler";
+import { compileProject, serialiseBundle } from "@storylet-studio/core";
+import type { Issue } from "@storylet-studio/core";
 import { BUNDLE_EXTENSION, PROJECT_FOLDER_EXTENSION, backgroundsOf, bundleAssetPath } from "@storylet-studio/model";
 import type { Bundle } from "@storylet-studio/model";
 import type { LoadedProject } from "./load.js";

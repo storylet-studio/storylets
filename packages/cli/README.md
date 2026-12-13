@@ -82,9 +82,9 @@ Patter's CLI distribution, carried whole.
   bundled library's notice (`storyletengine licences`). macOS binaries are
   Developer ID signed (hardened runtime + JIT entitlements,
   `entitlements.plist`); Windows ships unsigned by policy.
-- **Release flow**: Changesets versions and publishes the npm package with the others;
-  `npm run ship:cli -- patch` runs the whole chain, and `npm run release:cli` then tags
-  `cli-vX.Y.Z`, which runs
+- **Release flow**: the npm package shares a version with the other tools and goes out with
+  them (`npm run release:tools`); `npm run release:cli` then tags `cli-vX.Y.Z` (or add `--cli`
+  to the tools release to do both), which runs
   [.github/workflows/cli.yml](../../.github/workflows/cli.yml) - macOS builds
   and signs its own binaries, Linux cross-compiles the Linux + Windows set,
   and all five land as GitHub Release assets.

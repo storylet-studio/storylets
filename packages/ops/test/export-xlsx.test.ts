@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import ExcelJS from "exceljs";
 import { loadProject } from "../src/load.js";
 import { runExportXlsx, spreadsheetFileName } from "../src/export-xlsx.js";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 
 const exampleDir = fileURLToPath(new URL("./fixtures/the-hamlet.storylets", import.meta.url));
 

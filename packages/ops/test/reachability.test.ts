@@ -14,9 +14,9 @@
 // wolf is worse than no check. So most of these cases are about staying quiet.
 
 import { describe, expect, it } from "vitest";
-import type { SourceProject } from "@storylet-studio/compiler";
+import type { SourceProject } from "@storylet-studio/core";
 import type { PropertyDecl } from "@storylet-studio/model";
-import { compileProject } from "@storylet-studio/compiler";
+import { compileProject } from "@storylet-studio/core";
 import { reachabilityIssues } from "../src/reachability.js";
 
 interface CardFix {

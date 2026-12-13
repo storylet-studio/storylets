@@ -30,7 +30,7 @@
 
 import { parse, unparse } from "@wildwinter/expr";
 import type { Dialect, ExprNode } from "@wildwinter/expr";
-import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/compiler";
+import type { SourceBox, SourceDeck, SourceProject } from "@storylet-studio/core";
 import { bundleHostScopes } from "@storylet-studio/model";
 import { boxSites, changeTarget, locate } from "./stages.js";
 import type { StageRenameResult, StageTarget } from "./stages.js";

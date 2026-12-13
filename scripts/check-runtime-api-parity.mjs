@@ -53,18 +53,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** The surfaces we hold to parity. */
 const SURFACES = {
   js: {
-    label: "JS (packages/runtime + play-helpers + scoperegistry kernel)",
+    label: "JS (packages/runtime, its helpers, + scoperegistry kernel)",
     files: [
       "packages/runtime/src/engine.ts",
-      "packages/play-helpers/src/world.ts",
+      "packages/runtime/src/helpers/world.ts",
       "packages/runtime/src/describe.ts",
       "packages/runtime/src/version.ts",
-      "packages/play-helpers/src/logger.ts",
-      "packages/play-helpers/src/save.ts",
-      "packages/play-helpers/src/inspector.ts",
-      "packages/play-helpers/src/bundle-inspector.ts",
-      "packages/play-helpers/src/live-link.ts",
-      "packages/play-helpers/src/refresh.ts",
+      "packages/runtime/src/helpers/logger.ts",
+      "packages/runtime/src/helpers/save.ts",
+      "packages/runtime/src/helpers/inspector.ts",
+      "packages/runtime/src/helpers/bundle-inspector.ts",
+      "packages/runtime/src/helpers/live-link.ts",
+      "packages/runtime/src/helpers/refresh.ts",
       "../expr/packages/scoperegistry/src/index.ts",
       // The kernel state logger: diffState and the logger class are declared there and
       // re-exported here, the same way the bag already is.
@@ -325,7 +325,7 @@ const API = [
     godot: { re: '"registry"' }, unreal: { re: "std::shared_ptr<ScopeRegistry> registry;" }, bp: null,
     why: "the game's one registry (one-registry programme, gate 5). A std object shared by pointer crosses no Blueprint pin; C++ games use UStoryletEngine::CreateWithRegistry" },
   { on: "Engine", member: "createWorldContainer", js: "createWorldContainer", unity: null, godot: null, unreal: null, bp: null,
-    why: "the ready-made host container is a JS play-helpers convenience; native hosts bind their own resolver, and the UE wrapper self-backs and round-trips @world through its save file" },
+    why: "the ready-made host container is a JS helpers convenience; native hosts bind their own resolver, and the UE wrapper self-backs and round-trips @world through its save file" },
 
   // --- the flow: the play verbs (schema section 3/5) -------------------------
   { on: "Flow", member: "peek", js: "peek", unity: "Peek", godot: "peek", unreal: "peek", bp: "Peek" },
@@ -473,7 +473,7 @@ const API = [
   // --- the .storyletsave string boundary (in the RUNTIME, never editor-only) -
   { on: "Save", member: "serializeState", js: "serializeState", unity: "SerializeState", godot: "serialize_state", unreal: "StoryletSaveStateToJson", bp: "SerializeState" },
   // FOUR VERBS, in PATTERPLAY's pairing, which is the family template and was
-  // checked rather than assumed (patter play-helpers save.ts and all four of
+  // checked rather than assumed (patter's runtime helpers save.ts and all four of
   // its runtimes, 2026-08-29): saveState / loadState work on the PARSED
   // object, serializeState / deserializeState work on TEXT, and
   // deserializeState therefore takes an engine and RESTORES - it is the text
@@ -566,7 +566,7 @@ const API = [
 
   // --- the debug registry (design 2.5) ---------------------------------------
   { on: "Debug", member: "register", js: null, unity: "Register", godot: "register", unreal: "Register", bp: "RegisterForDebug",
-    why: "JS runs in-process: the session is handed to the inspector directly, no registry needed (recorded in play-helpers/src/inspector.ts header)" },
+    why: "JS runs in-process: the session is handed to the inspector directly, no registry needed (recorded in runtime/src/helpers/inspector.ts header)" },
   { on: "Debug", member: "unregister", js: null, unity: "Unregister", godot: "unregister", unreal: "Unregister", bp: "UnregisterForDebug",
     why: "as debug.register" },
   { on: "Debug", member: "list", js: null, unity: "List", godot: "list", unreal: "List", bp: null,

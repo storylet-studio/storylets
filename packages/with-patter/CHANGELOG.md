@@ -1,5 +1,14 @@
 # @storylet-studio/with-patter
 
+From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`) share one version and release together.
+
+## [Unreleased]
+
+### Changed
+
+- **Built against Patter's merged packages.** Nothing about pairing a project with Patter has changed. An install now brings `@patterkit/runtime` without the old `@patterkit/dialect` beside it.
+- **The Storylets tools now share one version.** A change to one of `model`, `core`, `with-patter`, `ops`, and `cli` has usually meant releasing the others. From 1.2.0 they carry the same number, so you can tell at a glance that a set of them matches.
+
 ## 1.0.0
 
 ### Major Changes

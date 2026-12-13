@@ -13,8 +13,8 @@
 
 import { readFileSync, statSync } from "node:fs";
 import { extname } from "node:path";
-import { compileProject, mapDrawing, serialiseBundle } from "@storylet-studio/compiler";
-import type { Issue, MapDrawing, SourceProject } from "@storylet-studio/compiler";
+import { compileProject, mapDrawing, serialiseBundle } from "@storylet-studio/core";
+import type { Issue, MapDrawing, SourceProject } from "@storylet-studio/core";
 import { effectiveGameId, handBinding, labelPoint } from "@storylet-studio/model";
 import { assetPath } from "./assets.js";
 import { projectFileStem } from "./export-xlsx.js";
@@ -157,7 +157,7 @@ export function playableFileName(source: SourceProject): string {
   return `${projectFileStem(source)}.html`;
 }
 
-/** The demo page's look (packages/play-helpers/demo/index.html), minus the
+/** The demo page's look (packages/runtime/demo/index.html), minus the
  *  examiner columns: self-contained, neutral, readable on a phone. */
 const STYLE = String.raw`
   :root { --ink: #1d1f21; --surface: #fff; --line: #ccc; --muted: #666; --page: #f2f2f0; color-scheme: light; }

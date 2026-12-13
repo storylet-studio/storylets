@@ -1,6 +1,6 @@
 {
   "schema": "storylets/live-link-fixture@1",
-  "bundle": "packages/play-helpers/demo/the-hamlet.storyletsc",
+  "bundle": "packages/runtime/demo/the-hamlet.storyletsc",
   "build": "0no8e6g",
   "project": "The Hamlet",
   "seed": 7,
