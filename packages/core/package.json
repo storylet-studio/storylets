@@ -1,6 +1,6 @@
 {
   "name": "@storylet-studio/core",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "description": "The Storylets authoring core: the compiler (.storylets shards in, a validated .storyletsc bundle out), canonical serialisation, publish-gate validation, the hash32 staleness gate, and id helpers. Was @storylet-studio/compiler.",
   "type": "module",
   "license": "MIT",
@@ -41,7 +41,7 @@
     "build": "tsup src/index.ts --format esm,cjs --dts --clean"
   },
   "dependencies": {
-    "@storylet-studio/model": "1.1.0",
+    "@storylet-studio/model": "1.2.0",
     "@wildwinter/expr": "^1.0.1",
     "@wildwinter/toolkit": "^1.3.0",
     "json5": "^2.2.3"

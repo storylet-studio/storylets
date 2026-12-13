@@ -4,6 +4,8 @@ From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Changed
 
 - **The storylets dialect is now part of this package.** Everything `@storylet-studio/dialect` exported (the dialect itself, its scopes, `NEVER_PLAYED`, and the `StoryletsHost` callbacks) is exported from here under the same names. Change the import to `@storylet-studio/model` and remove `@storylet-studio/dialect`, which isn't published any more.

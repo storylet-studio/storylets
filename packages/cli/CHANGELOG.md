@@ -4,6 +4,8 @@ From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Changed
 
 - **Three fewer packages to install.** The dialect is now part of `@storylet-studio/model`, the compiler is `@storylet-studio/core`, and the JS helpers are part of `@storylet-studio/runtime`, so an install of the CLI brings fewer packages with it. Every command works as before.

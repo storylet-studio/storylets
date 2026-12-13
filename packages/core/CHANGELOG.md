@@ -6,6 +6,8 @@ From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Changed
 
 - **This is the compiler under a new name.** `@storylet-studio/compiler` is now `@storylet-studio/core`, the name Patter uses for the same job. Everything it exported (`compileProject`, `parseSource`, `canonicalStringify`, and the rest) is here unchanged. Change the import to `@storylet-studio/core` and remove `@storylet-studio/compiler`, which isn't published any more.

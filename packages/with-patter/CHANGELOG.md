@@ -4,6 +4,8 @@ From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-13
+
 ### Changed
 
 - **Built against Patter's merged packages.** Nothing about pairing a project with Patter has changed. An install now brings `@patterkit/runtime` without the old `@patterkit/dialect` beside it.
