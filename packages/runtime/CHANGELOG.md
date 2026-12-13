@@ -4,6 +4,10 @@ The **JS reference runtime**, one of the four Storylet Engine runtimes. The four
 
 ## [Unreleased]
 
+### Changed
+
+- **One package fewer to install.** The specificity scorer the runtime uses now comes from `@wildwinter/expr` itself (its `specificity` entry, from expr 1.1.0), so `@wildwinter/expr-specificity` is no longer a dependency. Nothing in how cards are ranked has changed.
+
 ## [1.1.2] - 2026-12-13
 
 ### Changed

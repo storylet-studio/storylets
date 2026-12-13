@@ -18,7 +18,6 @@ const workspacePkgs = [
   "@storylet-studio/with-patter",
   "@wildwinter/expr",
   "@wildwinter/toolkit",
-  "@wildwinter/expr-specificity",
   "@wildwinter/expr-editor",
   // Bundled, as it was when it arrived only through the runtime: the scopes entry point
   // (shared game scopes) is imported here directly now, which made it a dependency.
@@ -41,8 +40,9 @@ const aliases = {
   "@storylet-studio/ops/coverage-order": here("../ops/src/coverage-order.ts"),
   "@storylet-studio/ops": here("../ops/src/index.ts"),
   "@storylet-studio/with-patter": here("../with-patter/src/index.ts"),
+  // The subpath before the package, as below.
+  ...(expr("expr", "specificity") ? { "@wildwinter/expr/specificity": expr("expr", "specificity")! } : {}),
   ...(expr("expr") ? { "@wildwinter/expr": expr("expr")! } : {}),
-  ...(expr("expr-specificity") ? { "@wildwinter/expr-specificity": expr("expr-specificity")! } : {}),
   // The subpath before the package, since an alias matches as a prefix. One copy of the
   // registry for the runtime and the Board's stand-ins, from the sibling source like expr.
   ...(expr("scoperegistry", "scopes") ? { "@wildwinter/scoperegistry/scopes": expr("scoperegistry", "scopes")! } : {}),

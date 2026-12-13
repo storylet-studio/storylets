@@ -23,9 +23,8 @@ says how to reproduce the audit rather than trusting this file.
 
 - **The Godot addon has no third-party dependency.** It is pure GDScript.
 
-- **The JavaScript runtime has no third-party dependency** beyond three small MIT packages by
-  the same author: `@wildwinter/expr`, `@wildwinter/expr-specificity` and
-  `@wildwinter/scoperegistry`.
+- **The JavaScript runtime has no third-party dependency** beyond two small MIT packages by
+  the same author: `@wildwinter/expr` and `@wildwinter/scoperegistry`.
 
 Each of the three engine ports carries a copy of the MIT `LICENSE` inside its own package.
 
@@ -44,8 +43,7 @@ The direct ones worth naming:
 - **ExcelJS** - the spreadsheet export in `@storylet-studio/ops` (MIT).
 - **JSZip** - reading and writing `.storyletpack` archives (see the dual licence below).
 - **`@wildwinter/app-shell`, `@wildwinter/expr`, `@wildwinter/expr-editor`,
-  `@wildwinter/expr-specificity`, `@wildwinter/scoperegistry`,
-  `@wildwinter/simple-vc-lib`** - the shared editor shell, the expression language and the
+  `@wildwinter/scoperegistry`, `@wildwinter/simple-vc-lib`** - the shared editor shell, the expression language and the
   version-control layer, all MIT and by the same author.
 
 Three entries in that tree are not plain MIT and are recorded here deliberately:

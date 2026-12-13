@@ -81,7 +81,7 @@
 
 import { deserialiseAst, evaluate, valueFits } from "@wildwinter/expr";
 import type { EvalContext, ExprNode, ScalarValue, ScopeResolver } from "@wildwinter/expr";
-import { matchedSpecificity } from "@wildwinter/expr-specificity";
+import { matchedSpecificity } from "@wildwinter/expr/specificity";
 import { storyletsDialect, NEVER_PLAYED } from "@storylet-studio/model";
 
 /** The play-history indexes' key for one (box, group, tag) triple.
@@ -636,7 +636,7 @@ const EMPTY_SCOPE: PropertyBag = Object.freeze(Object.create(null) as PropertyBa
 // `truthy` admitted strings and lists as well. That was drift from writing the
 // two engines at different times, not a considered difference: the two share a
 // property registry, so the same value read from the same registry answered a
-// condition differently depending on which engine asked. expr-specificity calls
+// condition differently depending on which engine asked. expr's specificity scorer calls
 // truthiness host-bound, and it is, but "host-bound" is licence for a host to
 // choose, not licence for two hosts in one family to disagree by accident.
 function conditionPasses(v: ScalarValue): boolean {

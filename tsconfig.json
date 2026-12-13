@@ -23,8 +23,8 @@
       "@storylet-studio/ops/coverage-order": ["packages/ops/src/coverage-order.ts"],
       "@storylet-studio/ops": ["packages/ops/src/index.ts"],
       "@storylet-studio/conformance": ["packages/conformance/src/index.ts"],
+      "@wildwinter/expr/specificity": ["../expr/packages/expr/src/specificity.ts"],
       "@wildwinter/expr": ["../expr/packages/expr/src/index.ts"],
-      "@wildwinter/expr-specificity": ["../expr/packages/expr-specificity/src/index.ts"],
       "@wildwinter/scoperegistry": ["../expr/packages/scoperegistry/src/index.ts"],
       "@wildwinter/scoperegistry/scopes": ["../expr/packages/scoperegistry/src/scopes.ts"]
     }

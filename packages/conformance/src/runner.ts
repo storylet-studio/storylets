@@ -9,7 +9,7 @@
 
 import { deserialiseAst, evaluate } from "@wildwinter/expr";
 import type { EvalContext, ScalarValue } from "@wildwinter/expr";
-import { matchedSpecificity } from "@wildwinter/expr-specificity";
+import { matchedSpecificity } from "@wildwinter/expr/specificity";
 import { storyletsDialect } from "@storylet-studio/model";
 import { Engine, Flow, effectiveFields, extensionDecls, extensionsOf, fieldDecls, makePrng, versionInRange } from "@storylet-studio/runtime";
 import type { DurableSave, HostScope, PlayError } from "@storylet-studio/runtime";

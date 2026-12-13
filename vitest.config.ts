@@ -38,8 +38,9 @@ export default defineConfig({
       "@storylet-studio/ops/coverage-order": fileURLToPath(new URL("./packages/ops/src/coverage-order.ts", import.meta.url)),
       "@storylet-studio/ops": fileURLToPath(new URL("./packages/ops/src/index.ts", import.meta.url)),
       "@storylet-studio/conformance": fileURLToPath(new URL("./packages/conformance/src/index.ts", import.meta.url)),
+      // The subpath BEFORE the package, as for scoperegistry below.
+      ...(expr("expr", "specificity") ? { "@wildwinter/expr/specificity": expr("expr", "specificity")! } : {}),
       ...(expr("expr") ? { "@wildwinter/expr": expr("expr")! } : {}),
-      ...(expr("expr-specificity") ? { "@wildwinter/expr-specificity": expr("expr-specificity")! } : {}),
       // The subpath BEFORE the package: an alias matches as a prefix, so the package's key would
       // otherwise turn `@wildwinter/scoperegistry/scopes` into `.../index.ts/scopes`.
       ...(expr("scoperegistry", "scopes") ? { "@wildwinter/scoperegistry/scopes": expr("scoperegistry", "scopes")! } : {}),
