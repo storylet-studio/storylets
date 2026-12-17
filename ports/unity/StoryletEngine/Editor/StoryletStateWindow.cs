@@ -1,20 +1,18 @@
-// Window > Storylet Engine > Runtime State - the property examiner / editor
-// (engine-runtimes.md section 2, piece 4): watch AND edit a live session's
-// properties, filter them by name/path, save / load the whole run to a
-// .storyletsave file, and read the board. Register sessions from your game
-// with StoryletDebug.Register(engine, "label"); the window asks each engine
-// for its open flows.
+// Window > Storylet Engine > Runtime State: the property examiner and editor.
+// Watch AND edit a live run's properties, filter them by name or path, save and
+// load the whole run to a .storyletsave file, and read the board. Register
+// engines from your game with StoryletDebug.Register(engine, "label"); the
+// window asks each engine for its open flows.
 //
 // The value refresh runs at ~4 Hz and skips the focused control: text and
 // number editors are Delayed fields, which hold their own edit buffer while
 // focused, so a repaint never clobbers half-typed input; edits commit through
 // Flow.SetProperty (a silent host write under the firing rule).
 //
-// The log panel (design 2.3: the session's retained log surfaced in every
-// examiner; the old port's Unreal log panel is the high-water mark): the
-// lines of Flow.Log() behind per-kind filters (a peek files under Deal -
-// both are asks), with Autoscroll, Copy and Clear. Empty until the session
-// is created with the log option (EngineOptions.Log).
+// The log panel, as every runtime's examiner has one: the lines of Flow.Log()
+// behind per-kind filters (a peek files under Deal, since both are asks), with
+// Autoscroll, Copy and Clear. Empty until the engine is created with the log
+// option (EngineOptions.Log).
 
 using System;
 using System.Collections.Generic;
@@ -42,11 +40,11 @@ namespace StoryletStudio.StoryletEngine.Editor
         // Engine for the run log, so both keep their own scroll and position.
         //
         // PRUNED at the end of every OnGUI to the owners actually drawn. These
-        // hold STRONG references, and until 2026-08-29 nothing ever removed an
-        // entry: pressing Restart in the demo ten times, or taking ten live
-        // refreshes, left this window holding all ten dead engines, their
-        // flows and their bundles - which quietly defeated the whole point of
-        // StoryletDebug keying its registry weakly. Weak keys would need a
+        // hold STRONG references, so without pruning, pressing Restart in the
+        // demo ten times, or taking ten live refreshes, would leave this window
+        // holding all ten dead engines, their flows and their bundles, which
+        // would quietly defeat the whole point of StoryletDebug keying its
+        // registry weakly. Weak keys would need a
         // ConditionalWeakTable and a boxed value per entry; pruning is simpler
         // and obviously right, because the window redraws from the live
         // registry and anything absent from a frame is gone.
@@ -180,7 +178,7 @@ namespace StoryletStudio.StoryletEngine.Editor
             EditorGUILayout.LabelField("Live Link", $"{state} ({link.Url})");
         }
 
-        // -- Save / Load (in every examiner, the parity rule) --------------------
+        // -- Save / Load (in every runtime's examiner) ----------------------------
 
         private void DrawSaveLoad(Engine engine)
         {
@@ -222,8 +220,8 @@ namespace StoryletStudio.StoryletEngine.Editor
             int shown = 0;
             foreach (var row in rows)
             {
-                // The property filter (name/path substring, case-blind - the
-                // parity member Unreal renders as an SSearchBox).
+                // The property filter (name or path substring, ignoring case),
+                // as every runtime's state panel has one.
                 if (_filter.Length > 0 && row.Path.IndexOf(_filter, StringComparison.OrdinalIgnoreCase) < 0)
                 {
                     continue;
@@ -286,9 +284,7 @@ namespace StoryletStudio.StoryletEngine.Editor
                 case PropertyTypes.Quality:
                 {
                     // A quality edits as a dropdown of its STAGE LADDER, closed exactly
-                    // like an enum's values. ListProperties has carried Stages for this
-                    // all along; until 2026-09-01 nothing read it and a quality fell to
-                    // the read-only label below.
+                    // like an enum's values, from the Stages ListProperties carries.
                     var opts = (row.Type == PropertyTypes.Quality ? row.Stages : row.Values)
                                ?? new List<string>();
                     if (opts.Count == 0)
@@ -322,7 +318,7 @@ namespace StoryletStudio.StoryletEngine.Editor
             }
         }
 
-        // -- The log panel (design 2.3) ---------------------------------------------
+        // -- The log panel ------------------------------------------------------------
 
         /// <summary>Which filter bucket an entry files under; a peek files
         /// under "deal" (both are asks).</summary>
@@ -406,9 +402,9 @@ namespace StoryletStudio.StoryletEngine.Editor
         }
 
         /// <summary>The RUN's log: every flow's events in one order, each naming
-        /// its flow. It sits with the engine because that is whose it is - a
-        /// flow's own log cannot show a story action in another flow moving
-        /// shared state (design/shared-scarcity.md 8.2).</summary>
+        /// its flow. It sits with the engine because that's whose it is: a
+        /// flow's own log can't show a story action in another flow moving
+        /// shared state.</summary>
         private void DrawRunLog(Engine engine)
         {
             var lines = engine.Log()
@@ -457,7 +453,7 @@ namespace StoryletStudio.StoryletEngine.Editor
             }
             if (GUILayout.Button("Clear", GUILayout.Width(60)))
             {
-                // Cosmetic - no game state changes; Seq keeps counting.
+                // Cosmetic: no game state changes; Seq keeps counting.
                 clear();
                 visible.Clear();
             }

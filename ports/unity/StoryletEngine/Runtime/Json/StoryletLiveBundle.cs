@@ -1,4 +1,4 @@
-// Live refresh - the game-side applier (the C# parity of
+// Live refresh: the game-side applier (the C# counterpart of
 // @storylet-studio/runtime/helpers' applyLiveBundle). The editor pushes
 // {t:"bundle", build, data} over the Live Link; the game drains it on ITS OWN
 // thread (StoryletLiveLink.TryReceive, e.g. from Update()) and applies it

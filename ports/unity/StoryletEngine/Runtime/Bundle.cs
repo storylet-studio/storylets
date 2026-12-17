@@ -24,10 +24,9 @@ namespace StoryletStudio.StoryletEngine
     public static class Model
     {
         /// <summary>The bundle schema this build of the format writes: @2 since
-        /// host scopes (2026-10-28), the bundle whose game scopes are
-        /// Bundle.ScopeRegistry and which has no `world` block. @1 was the
-        /// project map's (design/project-map-contract.md 2.4), the bundle that
-        /// can carry Bundle.Map and Box.UsesMap.
+        /// host scopes, the bundle whose game scopes are Bundle.ScopeRegistry
+        /// and which has no `world` block. @1 was the project map's, the bundle
+        /// that can carry Bundle.Map and Box.UsesMap.
         ///
         /// @2 is a new number because the `world` block is GONE, not added to:
         /// a runtime that reads only @1 would reach for `world.properties` and
@@ -50,8 +49,7 @@ namespace StoryletStudio.StoryletEngine
         public const string BUNDLE_SCHEMA_V0 = "storylets/bundle@0";
         /// <summary>Every bundle schema a runtime accepts.</summary>
         public static readonly IReadOnlyList<string> BUNDLE_SCHEMAS = new[] { BUNDLE_SCHEMA_V0, BUNDLE_SCHEMA_V1, BUNDLE_SCHEMA };
-        /// <summary>The engine's save envelope, version 3 (the hands-on
-        /// review, 2026-10, foundation 7): version 2's shape (the one-registry
+        /// <summary>The engine's save envelope, version 3: version 2's shape (the one-registry
         /// model: property values are the game's ScopeRegistry's, so the
         /// envelope holds what is NOT a property, plus the registry's values
         /// under Registry when the engine made its own registry), with a
@@ -69,26 +67,25 @@ namespace StoryletStudio.StoryletEngine
         public const string SAVE_SCHEMA_V1 = "storylets/save@1";
         /// <summary>The .storyletsave FILE's schema: the HOST's wrapper (the
         /// engine's envelope plus, when the host keeps one, its @world
-        /// container - design/flows.md). The engine never reads or writes the
-        /// world half.</summary>
+        /// container). The engine never reads or writes the world half.</summary>
         public const string SAVEFILE_SCHEMA = "storylets/savefile@1";
-        /// <summary>The schema tag every durable half carries (ruling H,
-        /// 2026-10-06), so the shape can change later and a runtime can tell
+        /// <summary>The schema tag every durable half carries, so the shape can
+        /// change later and a runtime can tell
         /// which one it was given. See DurableSave.</summary>
         public const string DURABLE_SCHEMA = "storylets/durable@1";
 
-        /// <summary>The reserved tag group (schema 2.4): present in every box
+        /// <summary>The reserved tag group: present in every box
         /// without declaration, its tags the box's hand ids. Every hand implicitly
         /// binds it to its own name; a homed card is available only to its hand.</summary>
         public const string PLACE_GROUP = "place";
 
         // \z, not $: a .NET `$` also matches before a final newline, so
-        // "@hand.zone\n" would parse as a reference here and not in JS, whose
+        // "@hand.zone\n" would parse as a reference here and not in JavaScript, whose
         // `$` is the very end. The same holds for every grammar regex below.
         private static readonly Regex HoleRef = new Regex(@"^@(hand|world|story)\.([a-z][a-z0-9_-]*)\z");
 
         /// <summary>Is this `chosen` / binding value MEANT as a property
-        /// reference rather than a tag id (design/engine-server.md 4.6)? The
+        /// reference rather than a tag id? The
         /// leading "@" alone, deliberately: a value that starts with one and
         /// does not parse is a mistyped reference, not an odd tag id.</summary>
         public static bool IsHoleRef(string value)
@@ -143,12 +140,12 @@ namespace StoryletStudio.StoryletEngine
             return ulong.Parse(key, System.Globalization.CultureInfo.InvariantCulture) <= 4294967294UL;
         }
 
-        /// <summary>Keys in the order a JS object holds them (ruling E,
-        /// 2026-10-06): array-index keys first, ascending, then the rest in
-        /// insertion order. The contract wherever the reference writes an
-        /// object a host or a save reads in order: a save's flows, the
+        /// <summary>Keys in the order a JavaScript object holds them:
+        /// array-index keys first, ascending, then the rest in insertion order.
+        /// Every runtime uses it wherever it writes an object a game or a save
+        /// reads in order: a save's flows, the
         /// registry section built from them, the order flows reopen after a
-        /// load, and the DealMany and Board results. Any JS reading a save
+        /// load, and the DealMany and Board results. Any JavaScript reading a save
         /// sees it this way anyway, because JSON.parse reorders.</summary>
         internal static List<string> JsKeyOrder(IEnumerable<string> keys)
         {
@@ -190,12 +187,12 @@ namespace StoryletStudio.StoryletEngine
             return fromTitle != "" ? fromTitle : entity.Id;
         }
 
-        // --- reading the project map (design/project-map-contract.md 5, Q12) ---
+        // --- reading the project map ------------------------------------------------
         //
         // The questions every reader of a bundle asks once a group may live
         // outside the box that uses it, answered once here, because the engine,
-        // DescribeBundle and the inspector each looked a bound group up in the
-        // hand's own box and silently lost the project one. Pure field access.
+        // because looking a bound group up in the hand's own box silently loses
+        // the project's. Pure field access.
 
         /// <summary>The tag groups a box sees, by NAME as well as by id: its own
         /// groups, then the project map's group when the box has opted in. The
@@ -285,12 +282,12 @@ namespace StoryletStudio.StoryletEngine
     /// the TS types line up structurally.</summary>
     public sealed class PropertyDecl : ScopeDeclaration
     {
-        /// <summary>The sharing axis (design/flows.md): one value across all
+        /// <summary>The sharing axis: one value across all
         /// flows, or a copy per flow. Null = the scope default (@story shared;
         /// box, deck, hand and tag properties per-flow). Never valid on a
         /// @world declaration (the compiler refuses it).</summary>
         public bool? Shared;
-        /// <summary>The durability axis (design/engine-server.md 4.2), valid
+        /// <summary>The durability axis, valid
         /// wherever Shared is and orthogonal to it: Shared says whose value this
         /// is WITHIN a run, Durable says whether it survives the run at all. A
         /// durable shared property is the installation's memory, a durable
@@ -300,12 +297,12 @@ namespace StoryletStudio.StoryletEngine
         /// Flow.SaveDurable and OpenFlowOptions.Durable for a per-flow one.
         /// Never valid on a @world declaration (the compiler refuses it).</summary>
         public bool? Durable;
-        // Writable (host scopes only: false is the story's promise not to write it,
-        // Reboot.md 10; absent = writable) is the KERNEL's field and is declared
-        // once, on ScopeDeclaration. Re-declaring it here HID the base one: the
-        // loader filled this copy, PropertyBag.Set read the other, and a
-        // read-only declaration refused nothing at all. The compiler said so
-        // (CS0108) for as long as the field existed. Deleted 2026-09-05.
+        // Writable (host scopes only: false is the story's promise not to write
+        // it; absent is writable) is the registry's field and is declared once,
+        // on ScopeDeclaration. Don't declare it again here: that would HIDE the
+        // base one (CS0108), so the loader would fill this copy, PropertyBag.Set
+        // would read the other, and a read-only declaration would refuse
+        // nothing at all.
         public string Purpose;
     }
 
@@ -317,7 +314,7 @@ namespace StoryletStudio.StoryletEngine
         public string Purpose;
     }
 
-    /// <summary>Cooldown policy, in turns (schema 3.4): "always" | "never" | N.</summary>
+    /// <summary>Cooldown policy, in turns: "always", "never" or N.</summary>
     public sealed class RedrawPolicy
     {
         public static readonly RedrawPolicy Always = new RedrawPolicy();
@@ -338,7 +335,7 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>Gating; availability is always evaluated against current state.</summary>
         public Expression Condition;
         /// <summary>Target ("@scope.name") -> expression; all right-hand sides
-        /// evaluate against pre-play state (schema 3.7).</summary>
+        /// evaluate against the state before the play.</summary>
         public OrderedMap<string, Expression> Changes = new OrderedMap<string, Expression>();
         /// <summary>Template data, as Card.Fields is: field name -> value,
         /// declared by the box's OutcomeFields, validated at publish, and handed
@@ -366,11 +363,10 @@ namespace StoryletStudio.StoryletEngine
         public Expression PriorityExpr;
         public RedrawPolicy Redraw = RedrawPolicy.Always;
         /// <summary>Tags: tag group id -> tag ids. An absent group is a wildcard,
-        /// except the reserved home group, whose default inverts (schema 2.4).</summary>
+        /// except the reserved home group, whose default inverts.</summary>
         public OrderedMap<string, List<string>> Tags;
         /// <summary>How often this card comes up beside cards of equal rank: a
-        /// positive number, default 1 (the hands-on review, 2026-10: weights in
-        /// place of Copies). Priority, then specificity, still decide between
+        /// positive number, default 1. Priority, then specificity, still decide between
         /// ranks; within a run of equal cards a card of weight 2 is drawn ahead
         /// twice as often as one of weight 1. A run whose weights are all equal
         /// shuffles exactly as it always has.</summary>
@@ -383,18 +379,17 @@ namespace StoryletStudio.StoryletEngine
         /// Copies.</summary>
         public string AcrossHands;
         /// <summary>Deprecated: read when AcrossHands is absent, for a bundle
-        /// from before it. How many hands may hold this card at once (schema
-        /// 3.5), integer >= 1, default 1.</summary>
+        /// from before it. How many hands may hold this card at once, integer
+        /// >= 1, default 1.</summary>
         public double? Copies;
-        /// <summary>Scarce across flows (design/shared-scarcity.md); absent
+        /// <summary>Scarce across flows; absent
         /// takes the deck's flag, set here it overrides the deck.</summary>
         public bool? Shared;
         /// <summary>How many hands ACROSS EVERY FLOW may hold this at once.
         /// Read only when shared; defaults to the per-flow limit (one hand, or
         /// Copies).</summary>
         public double? SharedCopies;
-        /// <summary>Does this card's redraw:never spend survive the run
-        /// (design/engine-server.md 4.2)? Absent takes the deck's flag, set here
+        /// <summary>Does this card's redraw:never spend survive the run? Absent takes the deck's flag, set here
         /// it overrides the deck, as Shared does. Only "never" crosses the run
         /// boundary: a finite cooldown is an absolute turn of a box clock, and
         /// the clock restarts with the run. It only decides what the durable
@@ -421,10 +416,10 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>The deck gate, evaluated once per draw in the draw's environment.</summary>
         public Expression Condition;
         /// <summary>This pile is scarce across flows: every card in it is
-        /// shared unless the card says otherwise (design/shared-scarcity.md).</summary>
+        /// shared unless the card says otherwise.</summary>
         public bool? Shared;
         /// <summary>Every redraw:never card in this pile is spent past the end
-        /// of the run unless the card says otherwise (4.2): see Card.Durable.</summary>
+        /// of the run unless the card says otherwise: see Card.Durable.</summary>
         public bool? Durable;
         public List<PropertyDecl> Properties = new List<PropertyDecl>();
         /// <summary>Storylet extension values: extension id -> field -> value,
@@ -448,7 +443,7 @@ namespace StoryletStudio.StoryletEngine
         public OrderedMap<string, OrderedMap<string, object>> Extensions;
     }
 
-    /// <summary>A named axis for cross-cutting cards (schema 2.4). Tags are
+    /// <summary>A named axis for cross-cutting cards. Tags are
     /// declared, not freeform.</summary>
     public sealed class TagGroup : IIdentified
     {
@@ -457,8 +452,8 @@ namespace StoryletStudio.StoryletEngine
         string IIdentified.Title => null;
         public string Purpose;
         /// <summary>A @world or @story property reference whose value names a tag
-        /// in this group by gameId: the group binds itself from state at every ask
-        /// (design/where-and-selectors.md Part B). Null for an ordinary group.</summary>
+        /// in this group by gameId: the group binds itself from state at every
+        /// ask. Null for an ordinary group.</summary>
         public string BoundBy;
         /// <summary>True: a card that omits this group is unavailable wherever the
         /// group is bound, instead of wildcarding in.</summary>
@@ -471,7 +466,7 @@ namespace StoryletStudio.StoryletEngine
         public List<Tag> Tags = new List<Tag>();
     }
 
-    /// <summary>A declared kind of hand (schema 2.6): live-inherited, author-side
+    /// <summary>A declared kind of hand: live-inherited, author-side
     /// only, never called from game code. One condition governs every instance.</summary>
     public sealed class HandTemplate : IIdentified
     {
@@ -497,7 +492,7 @@ namespace StoryletStudio.StoryletEngine
         public OrderedMap<string, OrderedMap<string, object>> Extensions;
     }
 
-    /// <summary>A standalone hand's inline rule (schema 2.6): owned by the hand.</summary>
+    /// <summary>A standalone hand's inline rule, owned by the hand.</summary>
     public sealed class HandRule
     {
         public OrderedMap<string, string> Bindings;
@@ -506,7 +501,7 @@ namespace StoryletStudio.StoryletEngine
         public double? Slots;
     }
 
-    /// <summary>A hand (schema 2.6): a template instance (template + chosen) or a
+    /// <summary>A hand: a template instance (template and chosen tags) or a
     /// standalone hand (rule). Exactly one of Template / Rule. Fully concrete:
     /// deal is name-only.</summary>
     public sealed class Hand : IIdentified
@@ -538,14 +533,15 @@ namespace StoryletStudio.StoryletEngine
 
     public sealed class RankingPolicy
     {
-        /// <summary>The only per-box ranking policy (Reboot 2.2).</summary>
+        /// <summary>The only per-box ranking policy: whether a more specific
+        /// card outranks a less specific one of equal priority.</summary>
         public bool Specificity = true;
     }
 
     /// <summary>A box whose clock the GAME moves, so a play advances nothing.
-    /// With Seconds it is a TIMED box, one turn every Seconds of the run
-    /// (design/engine-server.md 4.8); without, a calendar or any clock the game
-    /// ticks on its own beat (the hands-on review, 2026-10).</summary>
+    /// With Seconds it's a TIMED box, one turn every Seconds of the run;
+    /// without, a calendar or any clock the game ticks on its own
+    /// beat.</summary>
     public sealed class TurnUnit
     {
         public double? Seconds;
@@ -561,7 +557,7 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>Non-null on a box whose clock the GAME moves: a play in it
         /// advances nothing by default, and the host ticks it with AdvanceTurns.
         /// With Seconds it is a TIMED box, counting real time, one turn every
-        /// Seconds of the run (design/engine-server.md 4.8), and a card's redraw
+        /// Seconds of the run, and a card's redraw
         /// of N reads as N x Seconds; without, a calendar or any clock the game
         /// ticks on its own beat. Null is the ordinary box, whose turn is a
         /// play. The number is inert to the runtime.</summary>
@@ -573,8 +569,7 @@ namespace StoryletStudio.StoryletEngine
         /// byte for byte what it was.</summary>
         public List<FieldDecl> OutcomeFields = new List<FieldDecl>();
         public List<PropertyDecl> Properties = new List<PropertyDecl>();
-        /// <summary>The box has opted in to the PROJECT MAP
-        /// (design/project-map-contract.md 1.2, 2.2): its hands may bind the
+        /// <summary>The box has opted in to the PROJECT MAP: its hands may bind the
         /// map's zone group and its cards may be tagged with it, and it sees the
         /// group's name beside its own groups' names. False is "not on the map",
         /// and a box that is not may not reference the group at all: the engine
@@ -604,7 +599,7 @@ namespace StoryletStudio.StoryletEngine
     {
         public string Project;
         public string Version;
-        /// <summary>hash32 over the canonical source shards (schema 2.8).</summary>
+        /// <summary>hash32 over the canonical source shards.</summary>
         public string Hash;
     }
 
@@ -700,8 +695,7 @@ namespace StoryletStudio.StoryletEngine
         public List<MapPoint> Polygon = new List<MapPoint>();
     }
 
-    /// <summary>Where a placed hand stands on a map, by hand gameId
-    /// (design/engine-server.md 4.3). Sorted by that gameId in the bundle.</summary>
+    /// <summary>Where a placed hand stands on a map, by hand gameId. Sorted by that gameId in the bundle.</summary>
     public sealed class MapSite
     {
         /// <summary>The hand standing here, by gameId.</summary>
@@ -731,7 +725,7 @@ namespace StoryletStudio.StoryletEngine
     }
 
     /// <summary>
-    /// The PROJECT MAP (design/project-map-contract.md 2.1): at most one per
+    /// The PROJECT MAP: at most one per
     /// project, above the boxes. Two halves, on purpose.
     ///
     /// Group is SEMANTIC and always ships when the project declares a map: the
@@ -847,8 +841,8 @@ namespace StoryletStudio.StoryletEngine
     }
 
     /// <summary>The per-scope property partitions one side of the sharing
-    /// flag holds: a save carries one for the shared values and one per flow
-    /// (design/flows.md). NO World member, in either: @world is the game's
+    /// flag holds: a save carries one for the shared values and one per
+    /// flow. NO World member, in either: @world is the game's
     /// own state, resolved through the world resolver and saved by whoever
     /// owns it.</summary>
     public sealed class PropsPartition
@@ -861,7 +855,7 @@ namespace StoryletStudio.StoryletEngine
         public OrderedMap<string, OrderedMap<string, ExprValue>> Value = new OrderedMap<string, OrderedMap<string, ExprValue>>();
     }
 
-    /// <summary>One flow's blob inside the envelope (schema 4), and the blob
+    /// <summary>One flow's blob inside the envelope, and the blob
     /// SaveFlow parks.</summary>
     public sealed class FlowSave
     {
@@ -870,11 +864,11 @@ namespace StoryletStudio.StoryletEngine
         /// properties are the registry's. Present in every flow of a version 1
         /// envelope.</summary>
         public PropsPartition Props;
-        /// <summary>Per-box turn counters, keyed by box Game ID (schema 3.4; by
-        /// box id before version 3) - per flow: there is deliberately no global
+        /// <summary>Per-box turn counters, keyed by box Game ID (by box id
+        /// before version 3), per flow: there's deliberately no global
         /// turn.</summary>
         public OrderedMap<string, double> Turns = new OrderedMap<string, double>();
-        /// <summary>mulberry32 state, uint32 (schema 3.3), per flow.</summary>
+        /// <summary>The flow's mulberry32 generator state, uint32.</summary>
         public uint Prng;
         /// <summary>Absolute next-eligible turn (of the card's box's clock) per
         /// card Game ID (card id before version 3); MAX_SAFE_INTEGER =
@@ -882,14 +876,14 @@ namespace StoryletStudio.StoryletEngine
         public OrderedMap<string, double> Cooldowns = new OrderedMap<string, double>();
         /// <summary>Hand contents (card Game IDs, in dealt order), keyed by hand
         /// Game ID (internal ids before version 3). The claims ledger is
-        /// derived from this (schema 3.5).</summary>
+        /// worked out from this.</summary>
         public OrderedMap<string, List<string>> Board = new OrderedMap<string, List<string>>();
         public List<PlayRecord> PlayLog = new List<PlayRecord>();
     }
 
     /// <summary>The engine's half of a save: what every flow shares. The cards a
-    /// shared redraw:never has taken out of the world for good
-    /// (design/shared-scarcity.md), and, in a version 1 envelope only, the
+    /// shared redraw:never has taken out of the world for good, and, in a
+    /// version 1 envelope only, the
     /// shared property partitions. Claims are NOT here: they are derived from
     /// the live boards, and each flow's board rides its own blob.</summary>
     public sealed class SharedSave
@@ -903,7 +897,7 @@ namespace StoryletStudio.StoryletEngine
     }
 
     /// <summary>The whole engine, one envelope: the shared blob once, then
-    /// every live flow keyed by its id - Patter's shape (one shared blob + N
+    /// every live flow keyed by its id, in Patter's shape (one shared blob + N
     /// flow blobs; multi-flow and save/load are the same feature).
     ///
     /// Version 3 (storylets/save@3) holds what is NOT a property (boards,
@@ -936,7 +930,7 @@ namespace StoryletStudio.StoryletEngine
         public OrderedMap<string, FlowSave> Flows = new OrderedMap<string, FlowSave>();
     }
 
-    // --- the load report (design/engine-server.md 4.9) -------------------------
+    // --- the load report --------------------------------------------------------
     //
     // LoadGame is forgiving by design: a card the bundle no longer has drops off
     // the board, a property the save does not carry keeps its default, and a
@@ -947,8 +941,8 @@ namespace StoryletStudio.StoryletEngine
     // computes it and applies it, and PreviewFlowRestore answers the same
     // questions for one flow.
     //
-    // Identities are GAME IDS. An entity the edit DELETED - a vanished card, a
-    // vanished hand - is named by the key the save itself carries, which is its
+    // Identities are GAME IDS. An entity the edit DELETED (a vanished card, a
+    // vanished hand) is named by the key the save itself carries, which is its
     // Game ID from save version 3 (an internal id in an older save). There is
     // nothing else to name it by.
 
@@ -957,7 +951,7 @@ namespace StoryletStudio.StoryletEngine
     /// The rest are a deal's eviction reasons, the same as an EvictEvent's: a
     /// load whose envelope carries the property values checks every held card
     /// as a deal would, once the values are in place, and drops what no longer
-    /// qualifies (the hands-on review, 2026-10, foundation 7).</summary>
+    /// qualifies.</summary>
     public static class EvictionReasons
     {
         public const string Vanished = "vanished";
@@ -1050,13 +1044,12 @@ namespace StoryletStudio.StoryletEngine
     /// Copies of the bundle's own maps, for handing to a host. A view's fields
     /// (and an extension field's structured default) are the bundle's, shared by
     /// every deal and every engine on it, so a game that changed what it was
-    /// handed would change it for all of them (the hands-on review, 2026-10,
-    /// foundation 6). An ExprValue is immutable, so fields need only a new map; a
+    /// handed would change it for all of them. An ExprValue is immutable, so fields need only a new map; a
     /// structured default is a JSON tree, so it copies deep. Null stays null, so
     /// a view with none costs nothing; an empty map is still a new one, since a
     /// host may add to it. Extension values are NOT copied: they are the
-    /// extension runtime's data, read-only by contract, and can be large (a
-    /// family ruling, 2026-10-28, as Patter's).
+    /// extension runtime's data, read-only by contract, and can be large, as
+    /// Patter's are.
     /// </summary>
     internal static class Handed
     {
@@ -1098,8 +1091,8 @@ namespace StoryletStudio.StoryletEngine
     /// outcome's) over exactly as the bundle wrote them: sparse, so "the card
     /// sets nothing" stays distinct from "the card sets the default". These fill
     /// in the declared defaults when a host wants the whole picture. Patter's
-    /// GameDataHelpers by the same rule (patterkit design/family-parity-2026-10.md
-    /// item 7); every Storylet Engine runtime carries the same helpers.
+    /// GameDataHelpers by the same rule; every Storylet Engine runtime carries
+    /// the same helpers.
     /// ExtensionsOf reads the values of a node no view carries (a deck, a hand,
     /// a tag) by the address a game already uses.
     /// </summary>
@@ -1144,8 +1137,7 @@ namespace StoryletStudio.StoryletEngine
 
         // -- Storylet extension values ------------------------------------------
         //
-        // The same rule (patterkit design/proposals/patter-storylet-extensions.md,
-        // "At runtime"): values raw on the node, declarations with every default
+        // The same rule as Patter's: values raw on the node, declarations with every default
         // resolved in the bundle, and the same two helpers fill them in, given
         // ExtensionDecls. Values are the neutral JSON tree, so a JSON null is a
         // real value: a field set to null stays null, as a null default does.
@@ -1161,7 +1153,7 @@ namespace StoryletStudio.StoryletEngine
                 if (f.Name != name) continue;
                 // The declaration's default is the bundle's, shared by every
                 // node that leaves the field out: a structured one is handed out
-                // as a copy (the hands-on review, 2026-10, foundation 6).
+                // as a copy.
                 value = Handed.Deep(f.Default);
                 return f.HasDefault;
             }
@@ -1209,7 +1201,7 @@ namespace StoryletStudio.StoryletEngine
         /// "card/outcome"; tagGroup and tag as "box/name", or the bare name for
         /// the project map's. The result is a fresh map; the values in it are the
         /// bundle's own, READ-ONLY and uncopied, as the engine's views hand them
-        /// out (a family ruling, 2026-10-28).
+        /// out.
         /// </summary>
         public static OrderedMap<string, OrderedMap<string, object>> ExtensionsOf(Bundle bundle, string kind, string address = "")
         {

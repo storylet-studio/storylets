@@ -15,7 +15,7 @@ namespace StoryletStudio.StoryletEngine
     /// the capability is an EvalError, never a crash.</summary>
     public sealed class StoryletsHost
     {
-        /// <summary>One PRNG draw in [0, 1) - the session mulberry32 (schema 3.3).</summary>
+        /// <summary>One random draw in [0, 1), from the flow's mulberry32 generator.</summary>
         public Func<double> NextRandom;
         /// <summary>Plays of the card (gameId) from the play log.</summary>
         public Func<string, double> CountPlayed;
@@ -150,11 +150,10 @@ namespace StoryletStudio.StoryletEngine
                         }
                     }
                     // Sorted so a SAVE is deterministic: the same flags reached by different
-                    // routes serialise to the same bytes, which keeps save diffs and cross-
-                    // runtime byte comparisons stable. It is no longer what makes equality work
-                    // - flags compare as a SET since 2026-09-01 - so this is now about the
-                    // stored form only, and Patterplay not sorting is a difference that costs
-                    // nothing.
+                    // routes serialise to the same bytes, which keeps save diffs and byte
+                    // comparisons across runtimes stable. Equality doesn't depend on it (flags
+                    // compare as a SET), so this is about the stored form only, and Patterplay
+                    // not sorting is a difference that costs nothing.
                     result.Sort(StringComparer.Ordinal);
                     return ExprValue.Flags(result);
                 },

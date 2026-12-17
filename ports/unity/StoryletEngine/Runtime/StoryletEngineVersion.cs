@@ -16,7 +16,7 @@ namespace StoryletStudio.StoryletEngine
         /// edit it by hand.</summary>
         public const string Current = "1.1.1";
 
-        // The JS reference's pattern, with [0-9] for \d (.NET's \d takes any Unicode digit) and \z for $ (.NET's $
+        // The JavaScript runtime's pattern, with [0-9] for \d (.NET's \d takes any Unicode digit) and \z for $ (.NET's $
         // also matches before a final newline).
         private static readonly Regex Semver = new Regex(
             @"^([0-9]+)\.([0-9]+)\.([0-9]+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\z",

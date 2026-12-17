@@ -1,13 +1,12 @@
-// The bundle inspector, Unity idiom (design/engine-runtimes.md 2, piece 6):
-// a [CustomEditor] on the imported .storyletsc asset, so selecting a bundle in
+// The bundle inspector, Unity idiom: a [CustomEditor] on the imported .storyletsc asset, so selecting a bundle in
 // the Project window answers "what may my game code call?" without running the
 // game or opening Storyletter.
 //
 // Read-only by construction: the rows come from BundleInspector.DescribeBundle
 // (no session, no state), and nothing here writes to the asset. Identity
-// first, then collapsible sections - Hands (the Deal() surface), Tags by box
+// first, then collapsible sections: Hands (the Deal() surface), Tags by box
 // (the Peek() criteria surface), Properties (declared), the Project map when
-// the bundle has one, Counts - with the
+// the bundle has one, and Counts, with the
 // LoadError surfaced prominently above everything when the bundle failed to
 // compile. The raw JSON stays behind a closed foldout: it is the artefact, not
 // the answer.
@@ -147,7 +146,7 @@ namespace StoryletStudio.StoryletEngine.Editor
         }
 
         /// <summary>"type = default", plus enum/flags options where declared,
-        /// plus "(durable)" where the value outlives a run (4.2). Nothing is
+        /// plus "(durable)" where the value outlives a run. Nothing is
         /// added for the ordinary run-scoped property.</summary>
         internal static string PropertyLabel(PropertySummary p)
         {
@@ -191,14 +190,13 @@ namespace StoryletStudio.StoryletEngine.Editor
             foreach (var box in description.Boxes)
             {
                 var c = box.Counts;
-                // A timed box says its unit here (design/engine-server.md 4.8),
-                // because this is the line an integrator reads to find out what
+                // A timed box says its unit here, because this is the line an integrator reads to find out what
                 // their host has to tick, as is a box whose clock the game
                 // moves on its own beat. Nothing is added for an ordinary box.
                 string timed = box.TurnSeconds.HasValue
                     ? ", turn = " + box.TurnSeconds.Value.ToString("R", CultureInfo.InvariantCulture) + "s"
                     : box.GameClock ? ", turn moved by the game" : "";
-                // Durable cards (4.2), only when there are any: what a server
+                // Durable cards, only when there are any: what a server
                 // has to lift over a run boundary.
                 string durable = box.DurableCards > 0 ? $", durable cards {box.DurableCards}" : "";
                 EditorGUILayout.LabelField("  " + box.GameId,
@@ -241,7 +239,7 @@ namespace StoryletStudio.StoryletEngine.Editor
         }
 
         /// <summary>A movable hole is the one thing about a hand its name
-        /// cannot say: write that property and the hand moves (4.6).</summary>
+        /// cannot say: write that property and the hand moves.</summary>
         private static string Moves(HandSummary hand)
         {
             if (hand.Movable == null || hand.Movable.Count == 0) return "";

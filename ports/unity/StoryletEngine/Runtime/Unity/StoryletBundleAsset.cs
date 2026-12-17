@@ -1,11 +1,10 @@
 // A compiled .storyletsc imported into Unity as an asset (produced by the
 // ScriptedImporter). Persists the raw bundle JSON verbatim and rebuilds the
-// compiled form lazily via the Json loader - never re-serialised (the bundle
-// asset path, engine-runtimes.md section 2). Separate from the pure runtime
+// compiled form lazily via the Json loader, never re-serialised. Separate from the pure runtime
 // (this references UnityEngine), so the core stays engine-free.
 //
 // A broken bundle still imports: the asset always exists, with the parse
-// failure readable on LoadError (the old StoryworldImporter pattern).
+// failure readable on LoadError.
 
 using System;
 using UnityEngine;
@@ -71,7 +70,7 @@ namespace StoryletStudio.StoryletEngine
         }
 
         /// <summary>Construct a play-ready ENGINE on this bundle (all play
-        /// happens on a Flow from OpenFlow - design/flows.md).
+        /// happens on a Flow from OpenFlow).
         ///
         /// <paramref name="seed"/> is a shorthand for EngineOptions.Seed and wins
         /// over it only when given. It used to default to 0 and always be

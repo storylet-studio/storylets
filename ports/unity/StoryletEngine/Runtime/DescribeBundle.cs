@@ -1,20 +1,17 @@
-// DescribeBundle - the bundle inspector's runtime half (design/engine-runtimes.md
-// section 2, piece 6). Port of packages/runtime/src/describe.ts.
+// DescribeBundle: the bundle inspector's runtime half. Port of packages/runtime/src/describe.ts.
 //
-// A BUNDLE-level API, deliberately NOT a session method: it answers the
-// integrator's question - "I dropped a .storyletsc into my project, what may
-// my game code call?" - from the imported asset alone, with no session, no
-// state and no game running. That makes the boundary rule (design 4) visible:
-// hands are what Deal() takes, tag groups + tags are what Peek() criteria are
-// drawn from, declared properties are what expressions read and a host may
-// set. Card lists are deliberately absent: cards are the engine's business,
-// counts are the orientation an integrator needs.
+// A BUNDLE-level API, deliberately NOT a flow method: it answers the integrator's question ("I dropped a
+// .storyletsc into my project, what may my game code call?") from the imported asset alone, with no flow, no
+// state and no game running. That shows where the game's side ends and the engine's begins: hands are what
+// Deal() takes, tag groups and tags are what Peek() criteria are drawn from, and declared properties are what
+// expressions read and a game may set. Card lists are deliberately absent: cards are the engine's business,
+// and counts are the orientation an integrator needs.
 //
 // Everything is in bundle order, so the description is deterministic and two
 // runtimes render the same rows in the same sequence. The property scopes are
 // the static twin of Flow.ListProperties(): the same stores, in the same
 // order, before anything is instantiated (a hand instance carries its
-// template's declarations, exactly as the session's hand bags do).
+// template's declarations, exactly as a flow's hand bags do).
 
 using System.Collections.Generic;
 using Wildwinter.Expr;
@@ -28,19 +25,18 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>The bundle schema tag ("storylets/bundle@1", or "@0" from
         /// before the project map).</summary>
         public string Schema;
-        /// <summary>content.project - the project name a save must agree with.</summary>
+        /// <summary>content.project: the project name a save must agree with.</summary>
         public string Project;
-        /// <summary>content.version - the authored bundle version.</summary>
+        /// <summary>content.version: the authored bundle version.</summary>
         public string Version;
-        /// <summary>content.hash - hash32 over the canonical source shards.</summary>
+        /// <summary>content.hash: hash32 over the canonical source shards.</summary>
         public string Hash;
         /// <summary>"full" | "stripped": whether authoring metadata survived.</summary>
         public string Metadata;
     }
 
     /// <summary>One hole this hand fills from a property rather than with a
-    /// tag: the hand MOVES when that property is written
-    /// (design/engine-server.md 4.6). Group is the tag group's gameId, From
+    /// tag: the hand MOVES when that property is written. Group is the tag group's gameId, From
     /// the reference exactly as authored.</summary>
     public sealed class MovableHole
     {
@@ -67,7 +63,7 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>The holes filled from a property, in bundle order; EMPTY
         /// when the hand has none, which is the ordinary case. It is the one
         /// thing about a hand its name cannot say: writing that property moves
-        /// the hand, and SetProperty is the whole verb (4.6).</summary>
+        /// the hand, and SetProperty is the whole verb.</summary>
         public List<MovableHole> Movable = new List<MovableHole>();
 
         /// <summary>The slot cap as the inspectors show it ("unbounded" for the
@@ -100,14 +96,14 @@ namespace StoryletStudio.StoryletEngine
         public string GameId;
         /// <summary>Null when the box has no title.</summary>
         public string Title;
-        /// <summary>The box is on the project map (design/project-map-contract.md
-        /// 3.7): it may name the map's group in peek criteria beside its own
+        /// <summary>The box is on the project map: it may name the map's group in peek criteria beside its own
         /// TagGroups, which list the box's OWN groups only. False is "not on the
         /// map".</summary>
         public bool UsesMap;
-        /// <summary>The only per-box ranking policy (Reboot 2.2).</summary>
+        /// <summary>The only per-box ranking policy: whether a more specific
+        /// card outranks a less specific one of equal priority.</summary>
         public bool RankingSpecificity;
-        /// <summary>Set on a TIMED box (design/engine-server.md 4.8): how long one
+        /// <summary>Set on a TIMED box: how long one
         /// of its turns lasts. An integrator reading a bundle needs it to know
         /// which boxes their host must tick, and how often. Null is the ordinary
         /// box.</summary>
@@ -118,8 +114,7 @@ namespace StoryletStudio.StoryletEngine
         /// it is the game's own beat (a calendar). False is the ordinary box,
         /// whose clock a play moves.</summary>
         public bool GameClock;
-        /// <summary>How many cards in this box are DURABLE (design/engine-server.md
-        /// 4.2): their redraw:never spend outlives the run, so a server has to
+        /// <summary>How many cards in this box are DURABLE: their redraw:never spend outlives the run, so a server has to
         /// lift and restore it. Zero on the ordinary box.</summary>
         public int DurableCards;
         public List<TagGroupSummary> TagGroups = new List<TagGroupSummary>();
@@ -136,7 +131,7 @@ namespace StoryletStudio.StoryletEngine
         public ExprValue Default;
         /// <summary>Enum / flags options, where declared (null otherwise).</summary>
         public List<string> Values;
-        /// <summary>Declared DURABLE (design/engine-server.md 4.2): the value
+        /// <summary>Declared DURABLE: the value
         /// survives a run, and a server lifts and restores it across one. False
         /// is the ordinary run-scoped property.</summary>
         public bool Durable;
@@ -144,8 +139,7 @@ namespace StoryletStudio.StoryletEngine
     }
 
     /// <summary>The scope kinds a declaration block can belong to. Tag
-    /// declarations compose into @hand for any ask that binds the tag
-    /// (schema 3.6). Host is a host scope other than @world (`@player`), its
+    /// declarations compose into @hand for any ask that binds the tag. Host is a host scope other than @world (`@player`), its
     /// token the Owner.</summary>
     public static class PropertyScopeKinds
     {
@@ -176,7 +170,7 @@ namespace StoryletStudio.StoryletEngine
         public List<PropertySummary> Properties = new List<PropertySummary>();
     }
 
-    /// <summary>Whole-bundle counts: orientation, never card lists (Reboot 2.1).</summary>
+    /// <summary>Whole-bundle counts: orientation, never card lists.</summary>
     public sealed class BundleTotals
     {
         public int Boxes;
@@ -187,7 +181,7 @@ namespace StoryletStudio.StoryletEngine
         public int TagGroups;
     }
 
-    /// <summary>The project map (design/project-map-contract.md 3.7): its
+    /// <summary>The project map: its
     /// group, which boxes are on it, and how much geometry the bundle carries.
     /// Counts rather than the geometry itself: an inspector answers "what is in
     /// here", and a host that wants the polygons reads Bundle.Map.Geometry
@@ -206,8 +200,8 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>Drawn zones in the carried geometry.</summary>
         public int Zones;
         public int Backgrounds;
-        /// <summary>Box gameId -> placed hands standing on the map
-        /// (design/engine-server.md 4.3): where the kiosks are. Only boxes with
+        /// <summary>Box gameId -> placed hands standing on the map: where the
+        /// kiosks are. Only boxes with
         /// a site have a key.</summary>
         public OrderedMap<string, int> Sites = new OrderedMap<string, int>();
     }
@@ -237,8 +231,8 @@ namespace StoryletStudio.StoryletEngine
     public static class BundleInspector
     {
         /// <summary>Describe a compiled bundle: the callable surface of an
-        /// imported asset, no session required (design 2, piece 6). Bundle order
-        /// throughout; the same shape every runtime returns.</summary>
+        /// imported asset, no session required. Bundle order throughout; the
+        /// same shape every runtime returns.</summary>
         public static BundleDescription DescribeBundle(Bundle bundle)
         {
             var d = new BundleDescription();
@@ -252,138 +246,23 @@ namespace StoryletStudio.StoryletEngine
                 Hash = bundle.Content?.Hash,
                 Metadata = bundle.Metadata,
             };
-            var hosts = Model.BundleHostScopes(bundle);
-            if (!hosts.Exists(h => h.Token == "world"))
-            {
-                d.Properties.Add(new PropertyScopeSummary { Scope = PropertyScopeKinds.World });
-            }
-            foreach (var host in hosts)
-            {
-                var summary = new PropertyScopeSummary
-                {
-                    Scope = host.Token == "world" ? PropertyScopeKinds.World : PropertyScopeKinds.Host,
-                    Owner = host.Token == "world" ? "" : host.Token,
-                    Opaque = host.Declarations == null,
-                };
-                if (host.Declarations != null)
-                {
-                    foreach (var decl in host.Declarations)
-                    {
-                        summary.Properties.Add(new PropertySummary
-                        {
-                            Name = decl.Name, Type = decl.Type, Default = decl.DefaultOrTypeDefault(),
-                            Values = decl.Values, Purpose = decl.Purpose,
-                        });
-                    }
-                }
-                d.Properties.Add(summary);
-            }
-            d.Properties.Add(new PropertyScopeSummary
-            {
-                Scope = PropertyScopeKinds.Story,
-                Properties = Summarise(bundle.Story?.Properties),
-            });
             foreach (var box in bundle.Boxes)
             {
-                string boxGameId = Model.EffectiveGameId(box);
-                int cards = 0;
-                // Durable cards (4.2): the card's own flag, else its deck's -
-                // the same inheritance Shared has.
-                int durableCards = 0;
-                foreach (var deck in box.Decks)
-                {
-                    cards += deck.Cards.Count;
-                    foreach (var card in deck.Cards)
-                    {
-                        if ((card.Durable ?? deck.Durable) == true) durableCards++;
-                    }
-                }
-
-                var summary = new BoxSummary
-                {
-                    GameId = boxGameId,
-                    Title = box.Title,
-                    UsesMap = box.UsesMap,
-                    RankingSpecificity = box.Ranking != null && box.Ranking.Specificity,
-                    TurnSeconds = box.Turn?.Seconds,
-                    GameClock = box.Turn != null,
-                    DurableCards = durableCards,
-                    Counts = new BoxCounts
-                    {
-                        Decks = box.Decks.Count,
-                        Cards = cards,
-                        Hands = box.Hands.Count,
-                        Templates = box.HandTemplates.Count,
-                        TagGroups = box.TagGroups.Count,
-                    },
-                };
-                foreach (var group in box.TagGroups)
-                {
-                    var g = new TagGroupSummary { GameId = Model.EffectiveGameId(group) };
-                    foreach (var tag in group.Tags) g.Tags.Add(Model.EffectiveGameId(tag));
-                    summary.TagGroups.Add(g);
-                }
-                d.Boxes.Add(summary);
-
                 d.Totals.Boxes++;
                 d.Totals.Decks += box.Decks.Count;
-                d.Totals.Cards += cards;
+                d.Totals.Cards += CardCount(box);
                 d.Totals.Hands += box.Hands.Count;
                 d.Totals.Templates += box.HandTemplates.Count;
                 d.Totals.TagGroups += box.TagGroups.Count;
-
-                foreach (var hand in box.Hands)
-                {
-                    var template = TemplateOf(hand, box);
-                    d.Hands.Add(new HandSummary
-                    {
-                        GameId = Model.EffectiveGameId(hand),
-                        Title = hand.Title,
-                        Box = boxGameId,
-                        Slots = HandSlots(hand, template),
-                        Template = template != null ? Model.EffectiveGameId(template) : null,
-                        Movable = MovableHoles(bundle, hand, box),
-                    });
-                }
-
-                // The property scopes, in the session's store order: box,
-                // decks, hands, tags. Empty declaration blocks are dropped
-                // (nothing to read or set).
-                Push(d, PropertyScopeKinds.Box, boxGameId, boxGameId, null, box.Properties);
-                foreach (var deck in box.Decks)
-                {
-                    Push(d, PropertyScopeKinds.Deck, Model.EffectiveGameId(deck), boxGameId, null, deck.Properties);
-                }
-                foreach (var hand in box.Hands)
-                {
-                    Push(d, PropertyScopeKinds.Hand, Model.EffectiveGameId(hand), boxGameId, null,
-                        HandDecls(hand, box));
-                }
-                foreach (var group in box.TagGroups)
-                {
-                    string groupGameId = Model.EffectiveGameId(group);
-                    foreach (var tag in group.Tags)
-                    {
-                        Push(d, PropertyScopeKinds.Tag, Model.EffectiveGameId(tag), boxGameId, groupGameId,
-                            tag.Properties);
-                    }
-                }
+                d.Boxes.Add(BoxSummaryOf(box));
+                foreach (var hand in box.Hands) d.Hands.Add(HandSummaryOf(bundle, hand, box));
             }
-
-            // The project map's zones, ONCE and after every box, whichever boxes
-            // use them: the same order the engine's value bags are built in. A
-            // tag scope with no box, because a zone belongs to none.
+            d.Properties = PropertyScopes(bundle);
             var map = bundle.Map;
             if (map?.Group != null)
             {
-                string group = Model.EffectiveGameId(map.Group);
-                foreach (var tag in map.Group.Tags)
-                {
-                    Push(d, PropertyScopeKinds.Tag, Model.EffectiveGameId(tag), null, group, tag.Properties);
-                }
                 d.Totals.TagGroups += 1;
-
-                var summary = new MapSummary { Group = group };
+                var summary = new MapSummary { Group = Model.EffectiveGameId(map.Group) };
                 foreach (var tag in map.Group.Tags) summary.Tags.Add(Model.EffectiveGameId(tag));
                 foreach (var box in bundle.Boxes)
                 {
@@ -404,11 +283,147 @@ namespace StoryletStudio.StoryletEngine
             return d;
         }
 
-        private static void Push(BundleDescription d, string scope, string owner, string box, string group,
+        private static int CardCount(Box box)
+        {
+            int cards = 0;
+            foreach (var deck in box.Decks) cards += deck.Cards.Count;
+            return cards;
+        }
+
+        private static BoxSummary BoxSummaryOf(Box box)
+        {
+            // A durable card is one whose own flag, else its deck's, says so:
+            // the same inheritance Shared has.
+            int durableCards = 0;
+            foreach (var deck in box.Decks)
+            {
+                foreach (var card in deck.Cards)
+                {
+                    if ((card.Durable ?? deck.Durable) == true) durableCards++;
+                }
+            }
+            var summary = new BoxSummary
+            {
+                GameId = Model.EffectiveGameId(box),
+                Title = box.Title,
+                UsesMap = box.UsesMap,
+                RankingSpecificity = box.Ranking != null && box.Ranking.Specificity,
+                TurnSeconds = box.Turn?.Seconds,
+                GameClock = box.Turn != null,
+                DurableCards = durableCards,
+                Counts = new BoxCounts
+                {
+                    Decks = box.Decks.Count,
+                    Cards = CardCount(box),
+                    Hands = box.Hands.Count,
+                    Templates = box.HandTemplates.Count,
+                    TagGroups = box.TagGroups.Count,
+                },
+            };
+            foreach (var group in box.TagGroups)
+            {
+                var g = new TagGroupSummary { GameId = Model.EffectiveGameId(group) };
+                foreach (var tag in group.Tags) g.Tags.Add(Model.EffectiveGameId(tag));
+                summary.TagGroups.Add(g);
+            }
+            return summary;
+        }
+
+        private static HandSummary HandSummaryOf(Bundle bundle, Hand hand, Box box)
+        {
+            var template = TemplateOf(hand, box);
+            return new HandSummary
+            {
+                GameId = Model.EffectiveGameId(hand),
+                Title = hand.Title,
+                Box = Model.EffectiveGameId(box),
+                Slots = HandSlots(hand, template),
+                Template = template != null ? Model.EffectiveGameId(template) : null,
+                Movable = MovableHoles(bundle, hand, box),
+            };
+        }
+
+        /// <summary>Every declaration block, in the order a flow lists its
+        /// properties: the host scopes (with an empty @world when the bundle
+        /// declares none), story, then each box's own, its decks', its hands'
+        /// and its tags', then the project map's zones, once and after every
+        /// box, as the engine builds their bags. A zone is a tag scope with no
+        /// box, because it belongs to none. Empty blocks are left out, except
+        /// the host scopes and story.</summary>
+        private static List<PropertyScopeSummary> PropertyScopes(Bundle bundle)
+        {
+            var scopes = new List<PropertyScopeSummary>();
+            var hosts = Model.BundleHostScopes(bundle);
+            if (!hosts.Exists(h => h.Token == "world"))
+            {
+                scopes.Add(new PropertyScopeSummary { Scope = PropertyScopeKinds.World });
+            }
+            foreach (var host in hosts)
+            {
+                var summary = new PropertyScopeSummary
+                {
+                    Scope = host.Token == "world" ? PropertyScopeKinds.World : PropertyScopeKinds.Host,
+                    Owner = host.Token == "world" ? "" : host.Token,
+                    Opaque = host.Declarations == null,
+                };
+                if (host.Declarations != null)
+                {
+                    foreach (var decl in host.Declarations)
+                    {
+                        summary.Properties.Add(new PropertySummary
+                        {
+                            Name = decl.Name, Type = decl.Type, Default = decl.DefaultOrTypeDefault(),
+                            Values = decl.Values, Purpose = decl.Purpose,
+                        });
+                    }
+                }
+                scopes.Add(summary);
+            }
+            scopes.Add(new PropertyScopeSummary
+            {
+                Scope = PropertyScopeKinds.Story,
+                Properties = Summarise(bundle.Story?.Properties),
+            });
+            foreach (var box in bundle.Boxes)
+            {
+                string boxGameId = Model.EffectiveGameId(box);
+                Push(scopes, PropertyScopeKinds.Box, boxGameId, boxGameId, null, box.Properties);
+                foreach (var deck in box.Decks)
+                {
+                    Push(scopes, PropertyScopeKinds.Deck, Model.EffectiveGameId(deck), boxGameId, null, deck.Properties);
+                }
+                foreach (var hand in box.Hands)
+                {
+                    Push(scopes, PropertyScopeKinds.Hand, Model.EffectiveGameId(hand), boxGameId, null,
+                        HandDecls(hand, box));
+                }
+                foreach (var group in box.TagGroups)
+                {
+                    string groupGameId = Model.EffectiveGameId(group);
+                    foreach (var tag in group.Tags)
+                    {
+                        Push(scopes, PropertyScopeKinds.Tag, Model.EffectiveGameId(tag), boxGameId, groupGameId,
+                            tag.Properties);
+                    }
+                }
+            }
+            var map = bundle.Map;
+            if (map?.Group != null)
+            {
+                string group = Model.EffectiveGameId(map.Group);
+                foreach (var tag in map.Group.Tags)
+                {
+                    Push(scopes, PropertyScopeKinds.Tag, Model.EffectiveGameId(tag), null, group, tag.Properties);
+                }
+            }
+            return scopes;
+        }
+
+        private static void Push(List<PropertyScopeSummary> scopes, string scope, string owner, string box, string group,
             List<PropertyDecl> decls)
         {
             if (decls == null || decls.Count == 0) return;
-            d.Properties.Add(new PropertyScopeSummary
+            scopes.Add(new PropertyScopeSummary
             {
                 Scope = scope,
                 Owner = owner,
@@ -448,8 +463,8 @@ namespace StoryletStudio.StoryletEngine
         }
 
         /// <summary>A hand's declared @hand state: a template instance inherits
-        /// its template's declarations, a standalone hand declares its own
-        /// (schema 2.6) - the same rule the session's hand bags are built on.</summary>
+        /// its template's declarations, a standalone hand declares its own:
+        /// the same rule a flow's hand bags are built on.</summary>
         private static List<PropertyDecl> HandDecls(Hand hand, Box box)
         {
             var template = TemplateOf(hand, box);
@@ -459,10 +474,10 @@ namespace StoryletStudio.StoryletEngine
 
         /// <summary>The hand's movable holes, in the bundle's own key order:
         /// every Chosen / rule-binding value that is a property reference
-        /// rather than a tag (4.6). The group is looked up where the engine
+        /// rather than a tag. The group is looked up where the engine
         /// looks it up: the box's own groups and, for a box on the project map,
         /// the map's group, so the roaming character whose hole names a zone is
-        /// reported rather than lost (design/project-map-contract.md 3.7). A
+        /// reported rather than lost. A
         /// group id neither place holds is a bundle the engine refuses or cannot
         /// bind, and is skipped rather than reported under its raw id: the
         /// description speaks gameIds throughout.</summary>

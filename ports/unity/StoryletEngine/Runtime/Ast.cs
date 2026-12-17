@@ -1,8 +1,8 @@
-// AST - the in-memory expression tree and its serialised tagged-tuple form.
+// AST: the in-memory expression tree and its serialised tagged-tuple form.
 // Port of @wildwinter/expr's ast.ts: the in-memory ExprNode hierarchy plus the
 // deserialiser for the compact tagged-array format compiled bundles carry
 // ({ src, ast } envelopes; corpus expression cases carry bare ASTs). No port
-// ships a parser - expressions arrive pre-compiled.
+// ships a parser: expressions arrive pre-compiled.
 //
 // This layer is dialect-agnostic: scope tokens and function names are plain
 // strings here; meaning is supplied by a Dialect (see Expression.cs).

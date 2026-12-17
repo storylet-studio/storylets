@@ -37,7 +37,7 @@ namespace StoryletStudio.StoryletEngine
         /// <summary>Any JSON document as the core's neutral tree (objects as
         /// OrderedMap&lt;string, object&gt; in document order, arrays as
         /// List&lt;object&gt;, scalars as bool / double / string, JSON null as
-        /// null) - the shape ScopeRegistry.ReadScopeRegistrySpec consumes.</summary>
+        /// null): the shape ScopeRegistry.ReadScopeRegistrySpec consumes.</summary>
         public static object ToJsonTree(JToken token) => ToTree(token, ast: false);
 
         /// <summary>A tagged-tuple AST (JSON array) as the neutral object tree the
@@ -110,16 +110,15 @@ namespace StoryletStudio.StoryletEngine
 
         /// <summary>Parse a compiled bundle already read as JSON. Anything but
         /// an object (`null`, a list, a string) is refused as not a bundle at
-        /// all, as the engine refuses a null Bundle (the hands-on review,
-        /// 2026-10, foundation 5).</summary>
+        /// all, as the engine refuses a null Bundle.</summary>
         public static Bundle Parse(JToken token)
         {
             if (token is JObject b) return Parse(b);
             throw new StoryletError($"not a Storylets bundle: expected an object, got {Describe(token)}");
         }
 
-        /// <summary>What a refused input was, for the message, in the JS
-        /// reference's words: `null`, `an array`, `a string`.</summary>
+        /// <summary>What a refused input was, for the message, in the words
+        /// every runtime uses: `null`, `an array`, `a string`.</summary>
         internal static string Describe(JToken token)
         {
             switch (token?.Type ?? JTokenType.Null)
@@ -143,9 +142,8 @@ namespace StoryletStudio.StoryletEngine
             var bundle = new Bundle
             {
                 // Carried as written, absent included: whether this runtime
-                // can read it is the engine's question at construction
-                // (design/project-map-contract.md 2.4, D4), not the loader's
-                // to paper over with a default.
+                // can read it is the engine's question at construction, not
+                // the loader's to paper over with a default.
                 Schema = b.Value<string>("schema"),
                 Metadata = b.Value<string>("metadata") ?? "full",
             };
@@ -200,7 +198,7 @@ namespace StoryletStudio.StoryletEngine
             return bundle;
         }
 
-        /// <summary>The project map (design/project-map-contract.md 2.1): the
+        /// <summary>The project map: the
         /// zone group, which the engine reads, and the geometry, which it never
         /// does and which ships only when the build asked for it.</summary>
         private static ProjectMap ParseProjectMap(JObject o)
@@ -276,8 +274,7 @@ namespace StoryletStudio.StoryletEngine
                 Title = o.Value<string>("title"),
                 Purpose = o.Value<string>("purpose"),
             };
-            // On the project map (design/project-map-contract.md 2.2). Absent
-            // is "not on the map".
+            // On the project map. Absent is "not on the map".
             box.UsesMap = o["usesMap"]?.Type == JTokenType.Boolean && o.Value<bool>("usesMap");
             var ranking = o["ranking"] as JObject;
             if (ranking != null) box.Ranking.Specificity = ranking.Value<bool>("specificity");
@@ -484,7 +481,7 @@ namespace StoryletStudio.StoryletEngine
                     Slots = ParseSlots(rule["slots"]),
                 };
             }
-            // A count or "unbounded", as on a template or a rule (1.1.0).
+            // A count or "unbounded", as on a template or a rule.
             if (o["slots"] != null) hand.Slots = ParseSlots(o["slots"]);
             if (o["properties"] is JArray props) hand.Properties = ParsePropertyDecls(props);
             hand.Extensions = ParseNodeExtensions(o["extensions"]);
@@ -581,7 +578,7 @@ namespace StoryletStudio.StoryletEngine
                     }
                 }
                 if (e["project"] is JObject project) ext.Project = (OrderedMap<string, object>)StoryletJson.ToJsonTree(project);
-                // An old bundle's "settings" (removed 2026-10-20) are ignored.
+                // An old bundle's "settings" are no longer used, and are ignored.
                 extensions.Set(pair.Key, ext);
             }
             return extensions;

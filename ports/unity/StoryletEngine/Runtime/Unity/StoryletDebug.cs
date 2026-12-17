@@ -1,7 +1,7 @@
-// The debug registry (engine-runtimes.md section 2, piece 5): a tiny static
+// The debug registry: a tiny static
 // registry the editor "Runtime State" window reads, so the examiner finds
 // every live engine without plumbing. In your game, call
-// StoryletDebug.Register(engine, "label") - one entry per ENGINE. The window
+// StoryletDebug.Register(engine, "label"), one entry per ENGINE. The window
 // asks the engine for its open flows, so flows opened and closed later show
 // up and disappear on their own, and nothing has to be registered twice.
 // This is the shape Patterplay's PatterDebug has in all three ports.

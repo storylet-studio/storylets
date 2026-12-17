@@ -1,8 +1,7 @@
 // A ScriptedImporter: drop a compiled .storyletsc into a Unity project and it
-// imports as a StoryletBundleAsset. A broken bundle STILL imports - the error
-// is logged via ctx and readable on the asset's LoadError - so the file always
-// shows up in the Project view with something to click on (the old
-// StoryworldImporter pattern, engine-runtimes.md section 2).
+// imports as a StoryletBundleAsset. A broken bundle STILL imports (the error
+// is logged via ctx and readable on the asset's LoadError), so the file always
+// shows up in the Project view with something to click on.
 
 using System;
 using System.IO;

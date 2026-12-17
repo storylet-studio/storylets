@@ -1,11 +1,9 @@
-// Save-file plumbing over the .storyletsave file (storylets/savefile@1): the
-// HOST's file - the engine's envelope (storylets/save@3; storylets/save@2 and
-// storylets/save@1 still read) plus, when the host keeps one, its @world container. Mirrors
-// @storylet-studio/runtime/helpers' save.ts: "host saves its container once,
-// each engine saves its own envelope" (design/flows.md) folded into one file
-// for the single-host case. These helpers are the string boundary - a
-// foreign or malformed blob throws rather than corrupting a run. Pure (no
-// UnityEngine), so the dotnet TestHost compiles and exercises this layer too.
+// Save-file plumbing over the .storyletsave file (storylets/savefile@1): the GAME's file, holding the
+// engine's envelope (storylets/save@3; storylets/save@2 and storylets/save@1 still read) and, when the game
+// keeps one, its @world container. Mirrors the runtime helpers' save.ts: the game saves its container once and
+// each engine saves its own envelope, folded here into one file for a game with one engine. These helpers are
+// the string boundary: a foreign or malformed blob throws rather than corrupting a run. Pure (no UnityEngine),
+// so the dotnet TestHost compiles and exercises this layer too.
 
 using System;
 using System.Collections.Generic;
@@ -18,7 +16,7 @@ namespace StoryletStudio.StoryletEngine
 {
     /// <summary>A parsed .storyletsave file: the engine's envelope plus the
     /// host's @world values (null when the file carries none). The ENGINE
-    /// never reads or writes World - the host applies it to its container.</summary>
+    /// never reads or writes World: the host applies it to its container.</summary>
     public sealed class SaveFile
     {
         public SaveEnvelope Engine;
@@ -68,9 +66,8 @@ namespace StoryletStudio.StoryletEngine
         ///
         /// Four verbs, in Patterplay's pairing (Patter's runtime helpers save.ts and
         /// all four of its runtimes): SaveState / LoadState work on the PARSED
-        /// object, SerializeState / DeserializeState on TEXT. This port matched
-        /// the JS reference, and the reference did not match the family, until
-        /// 2026-08-29; Godot and Unreal already had the family shape.</summary>
+        /// object, SerializeState / DeserializeState on TEXT, on every
+        /// runtime.</summary>
         public static SaveFile SaveState(Engine engine, OrderedMap<string, ExprValue> world = null)
         {
             return new SaveFile { Engine = engine.SaveGame(), World = world };
@@ -88,10 +85,9 @@ namespace StoryletStudio.StoryletEngine
         /// it, apply the returned values before loading for the same check.
         ///
         /// <paramref name="onReport"/>, when given, receives the LoadReport the
-        /// load produced (what the build dropped, defaulted or evicted), which
-        /// this helper used to drop: the JS reference's `{ onReport }`. Optional,
-        /// so the return value stays the @world values and existing calls are
-        /// unchanged.</summary>
+        /// load produced (what the build dropped, defaulted or evicted), as the
+        /// JavaScript helper's `{ onReport }` does. Optional, so the return
+        /// value stays the @world values.</summary>
         public static OrderedMap<string, ExprValue> LoadState(Engine engine, SaveFile file, Action<LoadReport> onReport = null, IWorldContainer world = null)
         {
             if (file == null || file.Engine == null)
@@ -302,12 +298,13 @@ namespace StoryletStudio.StoryletEngine
             return c;
         }
 
-        // --- durable halves <-> JObject (the TS DurableSave wire shape) ----------
+        // --- durable halves to and from JObject ----------------------------------
 
         /// <summary>A durable half (Engine.SaveDurable or Flow.SaveDurable) as
-        /// JSON, in the reference's key order: schema, content, values, spent.
-        /// <c>ToJson(half).ToString(Formatting.None)</c> is the text the JS
-        /// reference's JSON.stringify writes for the same half, byte for byte,
+        /// JSON, in the key order every runtime writes: schema, content, values,
+        /// spent. <c>ToJson(half).ToString(Formatting.None)</c> is the text the
+        /// JavaScript runtime's JSON.stringify writes for the same half, byte
+        /// for byte,
         /// which is how a game keeps one between runs.</summary>
         public static JObject ToJson(DurableSave half)
         {
@@ -351,7 +348,7 @@ namespace StoryletStudio.StoryletEngine
         }
 
         /// <summary>A JSON token as JavaScript's String() prints it, null when
-        /// absent (the refusal then says "undefined"): the text the reference's
+        /// absent (the refusal then says "undefined"): the text every runtime's
         /// durable refusals quote for a schema or project that is not a
         /// string.</summary>
         private static string JsText(JToken token)
@@ -408,8 +405,8 @@ namespace StoryletStudio.StoryletEngine
             return kind;
         }
 
-        /// <summary>The engine's shared half: the properties plus the spent set
-        /// (design/shared-scarcity.md).</summary>
+        /// <summary>The engine's shared half: the properties plus the spent
+        /// one-shots.</summary>
         private static JObject SharedToken(SharedSave shared)
         {
             var spent = new JArray();
@@ -486,7 +483,7 @@ namespace StoryletStudio.StoryletEngine
 
         /// <summary>An envelope already read as JSON. Anything but an object
         /// is refused as not a save at all, as LoadGame refuses a null
-        /// envelope (the hands-on review, 2026-10, foundation 5).</summary>
+        /// envelope.</summary>
         public static SaveEnvelope FromJson(JToken token)
         {
             if (token is JObject o) return FromJson(o);

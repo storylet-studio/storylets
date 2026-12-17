@@ -1,5 +1,4 @@
-// StoryletLiveLink - the game-side client for Storyletter's Live Link
-// (design/live-link.md). Joins a running game to the editor over a loopback
+// StoryletLiveLink: the game-side client for Storyletter's Live Link. Joins a running game to the editor over a loopback
 // WebSocket. Two things travel on it: the flow's trace stream and board
 // snapshots go UP, so the editor's Board can show the game's run instead of its
 // own (observe-only: the editor never drives the game); freshly compiled
@@ -30,10 +29,9 @@
 //                                                           - after hello, and after every deal /
 //                                                             play / evict / turns event
 //   bundle: { t:"bundle", v:1, build, data }                - EDITOR -> game: the full .storyletsc JSON
-// Identity in frames is by gameId, the trace event's own included since design
-// change 4.4 took the runtime's whole trace to gameIds: this client no longer
-// maps anything, it forwards what the engine emitted, in the reference's key
-// order, so the shared fixture (packages/conformance/live-link/) can hold it
+// Identity in frames is by gameId, the trace event's own included, since the
+// runtime's whole trace speaks gameIds: this client maps nothing, it forwards
+// what the engine emitted, in the key order every runtime writes, so the shared fixture (packages/conformance/live-link/) can hold it
 // byte for byte.
 //
 // It never throws into your game, and if the editor isn't listening every call
@@ -120,13 +118,13 @@ namespace StoryletStudio.StoryletEngine
         // The hello's contents, SNAPSHOT on the game thread.
         //
         // HelloJson runs on the socket's worker thread (RunAsync, straight
-        // after ConnectAsync) and used to walk Engine.Flows() and
-        // Flow.ListBoxes() from there, while the game thread might be inside
-        // OpenFlow mutating the very collection it was enumerating. The result
-        // was an InvalidOperationException swallowed by RunAsync's catch, then
-        // OnSocketClosed in the finally - so the link died silently at startup,
-        // intermittently, in Unity only. The other three ports never read the
-        // engine off-thread. Found by the pre-release audit, 2026-08-29.
+        // after ConnectAsync). Walking Engine.Flows() and Flow.ListBoxes() from
+        // there would race the game thread, which may be inside OpenFlow
+        // changing the very collection being enumerated: an
+        // InvalidOperationException swallowed by RunAsync's catch, then
+        // OnSocketClosed in the finally, so the link would die silently at
+        // startup, now and then. The other three ports never read the engine
+        // off-thread.
         //
         // Both lists are written only from SnapshotForHello, called from Attach
         // and SyncFlows, both of which run on the game thread; and read only
