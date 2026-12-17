@@ -1,5 +1,4 @@
-// FStoryletLiveLink - the game-side client for Storyletter's Live Link
-// (design/live-link.md). Joins a running game to the editor over a loopback
+// FStoryletLiveLink: the game-side client for Storyletter's Live Link. Joins a running game to the editor over a loopback
 // WebSocket: the attached engine's trace stream and board snapshots go UP,
 // so the editor's Board shows the game's run instead of its own (OBSERVE-ONLY:
 // the game stays in control, the editor is a passive mirror); freshly compiled
@@ -67,7 +66,7 @@ public:
 		const FString& Url = TEXT("ws://127.0.0.1:4472"));
 	~FStoryletLiveLink();
 
-	/** Start forwarding this ENGINE's trace - every flow's events, each frame
+	/** Start forwarding this ENGINE's trace: every flow's events, each frame
 	 *  naming the flow it came from (one engine at a time: an earlier one is
 	 *  detached first). Sends a board snapshot per open flow straight away,
 	 *  queued behind the hello if the socket is not open yet. The engine
@@ -89,12 +88,11 @@ public:
 	/** Where the link is: "connecting" until a socket opens and while it
 	 *  retries, "connected" while one is open, "closed" once Close() was
 	 *  called, the editor replaced this game with another (close code 4000),
-	 *  or there is no WebSocket here at all - the same
+	 *  or there is no WebSocket here at all: the same
 	 *  three Unity's LiveLinkState carries and Godot's link_state() returns.
 	 *  For the Runtime State panel, so a host can tell "the editor is not
-	 *  listening" from "I never attached" (2026-08-29: Unity's examiner showed
-	 *  this and the other two did not, so the same panel answered a different
-	 *  question in each engine). */
+	 *  listening" from "I never attached", and the same panel answers the same
+	 *  question in every engine. */
 	FString LinkState() const;
 
 	/** The editor URL this link talks to. */

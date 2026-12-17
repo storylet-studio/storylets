@@ -20,14 +20,13 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FStoryletWorldChanged,
 
 /** A GAME-owned host scope's container (@world, or any scope the project
  *  declares, @player say), bound to an engine by token at
- *  UStoryletEngine::Create's HostScopes (design/flows.md: a bound host scope
- *  is foreign; the engine reads and writes it through the host and never
+ *  UStoryletEngine::Create's HostScopes (a bound host scope is foreign; the engine reads and writes it through the host and never
  *  carries it in a save). Without one the engine self-backs the scope from its
  *  declared defaults, which is fine for a run that never leaves the engine;
  *  bind one when the game, Patterplay and the story share values, as the
  *  Hamlet demo does with @world. Patterplay's UPatterWorld.
  *
- *  Two read-only ideas meet here and stay distinct (design/Reboot.md 10):
+ *  Two read-only ideas meet here and stay distinct:
  *  a `writable: false` declaration is the STORY's promise, checked by the
  *  compiler and refused by the engine; SetReadOnly here is the GAME's policy,
  *  refusing a story write with a thrown error that the wrapper's guarded calls

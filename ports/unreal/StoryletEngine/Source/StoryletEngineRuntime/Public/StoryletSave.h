@@ -1,12 +1,12 @@
 // Blueprint/C++ save helper: the whole run as a tagged .storyletsave JSON
 // string, and back. A thin veneer over the std core's Storylets/Save.h so
-// Blueprint-only games can save and load without touching C++ - the parity of
+// Blueprint-only games can save and load without touching C++: the parity of
 // Patterplay's UPatterSave, Unity's StoryletSave, Godot's StoryletSave and
 // the runtime helpers' save.ts.
 //
 // The file is the HOST's (storylets/savefile@1): the engine's envelope
 // (storylets/save@3; @1 and @2 still load) plus its @world values, because a bound
-// @world is the game's own state and never rides the envelope (design/flows.md).
+// @world is the game's own state and never rides the envelope.
 // Every live flow is in there, keyed by name. An engine on its own registry
 // carries every property value in the envelope; an engine on the game's
 // registry (UStoryletEngine::CreateWithRegistry) leaves them to the game,
@@ -47,8 +47,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine|Save")
 	static bool DeserializeStateWithReport(UStoryletEngine* Engine, const FString& Json, FStoryletLoadReport& OutReport);
 
-	/** What DeserializeState would change, without changing any of it
-	 *  (design/engine-server.md 4.9): the cards a content update would knock
+	/** What DeserializeState would change, without changing any of it: the cards a content update would knock
 	 *  off the board, the properties it would drop, default or reset, and
 	 *  whether the save's build is this one. False (a default report, and a
 	 *  log) when the blob is refused, which is the same refusal the load

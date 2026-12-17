@@ -155,6 +155,9 @@ const SURFACES = {
     label: "Unreal (std C++ core + runtime/editor modules)",
     files: [
       "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Engine.h",
+      // Engine.h is the umbrella: the Flow class and the public types live beside it.
+      "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Flow.h",
+      "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Types.h",
       "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Save.h",
       "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/DescribeBundle.h",
       "ports/unreal/StoryletEngine/Source/StoryletEngineRuntime/Public/Storylets/Version.h",

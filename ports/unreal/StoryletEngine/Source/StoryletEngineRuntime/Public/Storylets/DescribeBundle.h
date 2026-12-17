@@ -1,20 +1,16 @@
-// describeBundle - the bundle inspector's runtime half (design/engine-runtimes.md
-// section 2, piece 6). Port of packages/runtime/src/describe.ts.
+// describeBundle: the runtime half of the bundle inspector. Mirrors the JS runtime's describe.ts.
 //
-// A BUNDLE-level API, deliberately NOT a session method: it answers the
-// integrator's question - "I dropped a .storyletsc into my project, what may
-// my game code call?" - from the imported asset alone, with no session, no
-// state and no game running. That makes the boundary rule (design 4) visible:
-// hands are what deal() takes, tag groups + tags are what peek() criteria are
-// drawn from, declared properties are what expressions read and a host may
-// set. Card lists are deliberately absent: cards are the engine's business,
-// counts are the orientation an integrator needs.
+// A BUNDLE-level API, deliberately NOT a flow method: it answers the integrator's question ("I dropped a
+// .storyletsc into my project, what may my game code call?") from the imported asset alone, with no engine,
+// no state and no game running. That makes the boundary between game and engine visible: hands are what
+// deal() takes, tag groups and tags are what peek() criteria are drawn from, and declared properties are
+// what expressions read and a host may set. Card lists are deliberately absent: cards are the engine's
+// business, and counts are the orientation an integrator needs.
 //
-// Everything is in bundle order, so the description is deterministic and two
-// runtimes render the same rows in the same sequence. The property scopes are
-// the static twin of Session::listProperties(): the same stores, in the same
-// order, before anything is instantiated (a hand instance carries its
-// template's declarations, exactly as the session's hand bags do).
+// Everything is in bundle order, so the description is deterministic and every runtime renders the same
+// rows in the same sequence. The property scopes are the static twin of Flow::listProperties(): the same
+// stores, in the same order, before anything is made (a hand instance carries its template's declarations,
+// as a flow's hand bags do).
 //
 // std-only, no UE includes: the UE layer converts to Blueprint structs at the
 // UObject boundary (StoryletBundle.h / StoryletTypes.h).
@@ -37,26 +33,26 @@ namespace storylets
         /** The bundle schema tag ("storylets/bundle@1", or "@0" from before
          *  the project map). */
         std::string schema;
-        /** content.project - the project name a save must agree with. */
+        /** content.project: the project name a save must agree with. */
         std::string project;
-        /** content.version - the authored bundle version. */
+        /** content.version: the authored bundle version. */
         std::string version;
-        /** content.hash - hash32 over the canonical source shards (schema 2.8). */
+        /** content.hash: hash32 over the canonical source shards. */
         std::string hash;
         /** "full" | "stripped": whether authoring metadata (titles) survived. */
         std::string metadata;
     };
 
-    /** One hand: the deal() surface. gameId is the name deal() is called with. */
     /** One hole this hand fills from a property rather than with a tag: the
-     *  hand MOVES when that property is written (design/engine-server.md 4.6).
-     *  `group` is the tag group's gameId, `from` the reference as authored. */
+     *  hand MOVES when that property is written. `group` is the tag group's
+     *  gameId, `from` the reference as authored. */
     struct MovableHole
     {
         std::string group;
         std::string from;
     };
 
+    /** One hand: the deal() surface. gameId is the name deal() is called with. */
     struct HandSummary
     {
         std::string gameId;
@@ -70,9 +66,9 @@ namespace storylets
         /** The hand template's gameId; empty for a standalone (inline-rule) hand. */
         std::string templateGameId;
         /** The holes filled from a property, in bundle order; EMPTY when the
-         *  hand has none, which is the ordinary case. It is the one thing about
-         *  a hand its name cannot say: writing that property moves the hand,
-         *  and setProperty is the whole verb (4.6). */
+         *  hand has none, which is the ordinary case. It's the one thing about a
+         *  hand its name can't say: writing that property moves the hand, and
+         *  setProperty is the whole verb. */
         std::vector<MovableHole> movable;
     };
 
@@ -100,23 +96,22 @@ namespace storylets
         std::string gameId;
         /** Empty when the box has no title. */
         std::string title;
-        /** The box is on the project map (design/project-map-contract.md
-         *  3.7): it may name the map's group in peek criteria beside its own
-         *  tagGroups, which list the box's OWN groups only. */
+        /** The box is on the project map: it may name the map's group in peek
+         *  criteria beside its own tagGroups, which list the box's OWN groups
+         *  only. */
         bool usesMap = false;
-        /** The only per-box ranking policy (Reboot 2.2). */
+        /** The only per-box ranking policy. */
         bool rankingSpecificity = true;
         /** The GAME moves this box's clock, so a play advances nothing: an
          *  integrator reading a bundle needs it to know which boxes their host
          *  must tick. False is the ordinary box, whose clock a play moves. */
         bool gameClock = false;
-        /** Set on a TIMED box (design/engine-server.md 4.8): how long one of its
-         *  turns lasts, so how often the host ticks it. Empty on the ordinary
+        /** Set on a TIMED box: how long one of its turns lasts, so how often
+         *  the host ticks it. Empty on the ordinary
          *  box and on a game clock with no seconds (the game's own beat). */
         std::optional<double> turnSeconds;
-        /** How many cards in this box are DURABLE (design/engine-server.md
-         *  4.2): their `redraw: never` spend outlives the run, so a server has
-         *  to lift and restore it. Zero on the ordinary box. */
+        /** How many cards in this box are DURABLE: their `redraw: never` spend
+         *  outlives the run, so a server has to lift and restore it. Zero on the ordinary box. */
         int durableCards = 0;
         std::vector<TagGroupSummary> tagGroups;
         BoxCounts counts;
@@ -131,15 +126,15 @@ namespace storylets
         StoryletValue defaultValue;
         /** Enum / flags options, where declared. */
         std::vector<std::string> values;
-        /** Declared DURABLE (design/engine-server.md 4.2): the value survives a
-         *  run, and a server lifts and restores it across one. False is the
+        /** Declared DURABLE: the value survives a run, and a server lifts and
+         *  restores it across one. False is the
          *  ordinary run-scoped property. */
         bool durable = false;
         std::string purpose;
     };
 
     /** The scope kinds a declaration block can belong to. Tag declarations
-     *  compose into @hand for any ask that binds the tag (schema 3.6). `host`
+     *  compose into @hand for any ask that binds the tag. `host`
      *  is a host scope other than @world (`@player`), its token the owner. */
     namespace scopekind
     {
@@ -171,7 +166,7 @@ namespace storylets
         std::vector<PropertySummary> properties;
     };
 
-    /** Whole-bundle counts: orientation, never card lists (Reboot 2.1). */
+    /** Whole-bundle counts: orientation, never card lists. */
     struct BundleTotals
     {
         int boxes = 0;
@@ -182,13 +177,13 @@ namespace storylets
         int tagGroups = 0;
     };
 
-    /** The project map (design/project-map-contract.md 3.7): its group,
-     *  which boxes are on it, and how much geometry the bundle carries.
+    /** The project map: its group, which boxes are on it, and how much
+     *  geometry the bundle carries.
      *
      *  Counts rather than the geometry itself: an inspector answers "what is
      *  in here", and a host that wants the polygons reads
      *  Bundle::map->geometry directly. The geometry counts are zero when the
-     *  build did not ask for geometry (`export.map`); the group is there
+     *  build didn't ask for geometry (`export.map`); the group is there
      *  regardless, because hands and cards reference it. */
     struct MapSummary
     {
@@ -202,12 +197,11 @@ namespace storylets
         int zones = 0;
         int backgrounds = 0;
         /** Box gameId -> placed hands standing on the map: where the kiosks
-         *  are (design/engine-server.md 4.3). Only boxes with a site have a key. */
+         *  are. Only boxes with a site have a key. */
         OrderedMap<std::string, int> sites;
     };
 
     /** What a bundle offers a host, read from the asset alone. */
-
     struct BundleDescription
     {
         BundleIdentity identity;
@@ -245,7 +239,7 @@ namespace storylets
     }
 
     /** "name: type = default", plus enum/flags options where declared, plus
-     *  "(durable)" where the value outlives a run (4.2). Nothing is added for
+     *  "(durable)" where the value outlives a run. Nothing is added for
      *  the ordinary run-scoped property. */
     inline std::string PropertyLabel(const PropertySummary& p)
     {
@@ -294,8 +288,8 @@ namespace storylets
         }
 
         /** A hand's declared @hand state: a template instance inherits its
-         *  template's declarations, a standalone hand declares its own
-         *  (schema 2.6) - the same rule the session's hand bags are built on. */
+         *  template's declarations, a standalone hand declares its own: the
+         *  rule a flow's hand bags are built on. */
         inline const std::vector<PropertyDecl>& HandDecls(const Hand& hand, const Box& box)
         {
             static const std::vector<PropertyDecl> none;
@@ -308,13 +302,13 @@ namespace storylets
         }
 
         /** The hand's movable holes, in the bundle's own key order: every
-         *  `chosen` / rule-binding value that is a property reference rather
-         *  than a tag (4.6). The group is looked up where the engine looks it
-         *  up: the box's own groups and, for a box on the project map, the
-         *  map's group, so the roaming character whose hole names a zone is
-         *  reported rather than lost (design/project-map-contract.md 3.7). A
-         *  group id neither place holds is a bundle the engine refuses or
-         *  cannot bind, and is skipped rather than reported under its raw id:
+         *  `chosen` or rule-binding value that's a property reference rather
+         *  than a tag. The group is looked up where the engine looks it up: the
+         *  box's own groups and, for a box on the project map, the map's group,
+         *  so the roaming character whose hole names a zone is reported rather
+         *  than lost. A group id neither place holds is a bundle the engine
+         *  refuses or can't bind, and is skipped rather than reported under its
+         *  raw id:
          *  the description speaks gameIds throughout. */
         inline std::vector<MovableHole> MovableHoles(const Bundle& bundle, const Hand& hand, const Box& box)
         {
@@ -337,8 +331,7 @@ namespace storylets
             return holes;
         }
 
-        /** The effective slot cap, resolved the way the session resolves
-         *  capacity: the hand's override, else the template's or rule's, else
+        /** The effective slot cap, resolved the way a flow resolves capacity: the hand's override, else the template's or rule's, else
          *  unbounded. */
         inline double HandSlots(const Hand& hand, const HandTemplate* templatePtr)
         {
@@ -355,7 +348,7 @@ namespace storylets
             return declared.has_value() ? *declared : std::numeric_limits<double>::infinity();
         }
 
-        inline void Push(BundleDescription& d, const char* scope, const std::string& owner,
+        inline void Push(std::vector<PropertyScopeSummary>& out, const char* scope, const std::string& owner,
             const std::string& box, const std::string& group, const std::vector<PropertyDecl>& decls)
         {
             if (decls.empty()) return;
@@ -365,66 +358,41 @@ namespace storylets
             s.box = box;
             s.group = group;
             s.properties = Summarise(decls);
-            d.properties.push_back(std::move(s));
+            out.push_back(std::move(s));
         }
-    }
 
-    /** Describe a compiled bundle: the callable surface of an imported asset,
-     *  no session required (design 2, piece 6). Bundle order throughout; the
-     *  same shape every runtime returns. */
-    inline BundleDescription describeBundle(const Bundle& bundle)
-    {
-        BundleDescription d;
-        d.identity.schema = bundle.schema;
-        d.identity.project = bundle.content.project;
-        d.identity.version = bundle.content.version;
-        d.identity.hash = bundle.content.hash;
-        d.identity.metadata = bundle.metadata;
-
-        if (!FindHostScope(bundle, "world"))
+        inline int CardCount(const Box& box)
         {
-            PropertyScopeSummary world;
-            world.scope = scopekind::World;
-            d.properties.push_back(std::move(world));
-        }
-        for (const HostScopeSpec& spec : bundle.hostScopes)
-        {
-            PropertyScopeSummary host;
-            host.scope = spec.token == "world" ? scopekind::World : scopekind::Host;
-            if (spec.token != "world") host.owner = spec.token;
-            host.opaque = spec.opaque;
-            host.properties = describedetail::Summarise(spec.declarations);
-            d.properties.push_back(std::move(host));
-        }
-        PropertyScopeSummary story;
-        story.scope = scopekind::Story;
-        story.properties = describedetail::Summarise(bundle.story.properties);
-        d.properties.push_back(std::move(story));
-
-        for (const Box& box : bundle.boxes)
-        {
-            const std::string boxGameId = EffectiveGameId(box);
             int cards = 0;
-            // Durable cards (4.2): the card's own flag, else its deck's - the
-            // same inheritance `shared` has.
-            int durableCards = 0;
+            for (const Deck& deck : box.decks) cards += static_cast<int>(deck.cards.size());
+            return cards;
+        }
+
+        /** Durable cards: the card's own flag, else its deck's, the same
+         *  inheritance `shared` has. */
+        inline int DurableCardCount(const Box& box)
+        {
+            int durable = 0;
             for (const Deck& deck : box.decks)
             {
-                cards += static_cast<int>(deck.cards.size());
                 for (const Card& card : deck.cards)
                 {
-                    if (card.durable.value_or(deck.durable.value_or(false))) durableCards += 1;
+                    if (card.durable.value_or(deck.durable.value_or(false))) durable += 1;
                 }
             }
+            return durable;
+        }
 
+        inline BoxSummary BoxSummaryOf(const Box& box)
+        {
             BoxSummary summary;
-            summary.gameId = boxGameId;
+            summary.gameId = EffectiveGameId(box);
             summary.title = box.title;
             summary.usesMap = box.usesMap;
             summary.rankingSpecificity = box.ranking.specificity;
             summary.gameClock = box.gameClock;
             summary.turnSeconds = box.turnSeconds;
-            summary.durableCards = durableCards;
+            summary.durableCards = DurableCardCount(box);
             for (const TagGroup& group : box.tagGroups)
             {
                 TagGroupSummary g;
@@ -433,69 +401,86 @@ namespace storylets
                 summary.tagGroups.push_back(std::move(g));
             }
             summary.counts.decks = static_cast<int>(box.decks.size());
-            summary.counts.cards = cards;
+            summary.counts.cards = CardCount(box);
             summary.counts.hands = static_cast<int>(box.hands.size());
             summary.counts.templates = static_cast<int>(box.handTemplates.size());
             summary.counts.tagGroups = static_cast<int>(box.tagGroups.size());
-            d.boxes.push_back(std::move(summary));
-
-            d.totals.boxes += 1;
-            d.totals.decks += static_cast<int>(box.decks.size());
-            d.totals.cards += cards;
-            d.totals.hands += static_cast<int>(box.hands.size());
-            d.totals.templates += static_cast<int>(box.handTemplates.size());
-            d.totals.tagGroups += static_cast<int>(box.tagGroups.size());
-
-            for (const Hand& hand : box.hands)
-            {
-                const HandTemplate* templatePtr = describedetail::TemplateOf(hand, box);
-                HandSummary h;
-                h.gameId = EffectiveGameId(hand);
-                h.title = hand.title;
-                h.box = boxGameId;
-                h.slots = describedetail::HandSlots(hand, templatePtr);
-                if (templatePtr) h.templateGameId = EffectiveGameId(*templatePtr);
-                h.movable = describedetail::MovableHoles(bundle, hand, box);
-                d.hands.push_back(std::move(h));
-            }
-
-            // The property scopes, in the session's store order: box, decks,
-            // hands, tags. Empty declaration blocks are dropped (nothing to
-            // read or set).
-            describedetail::Push(d, scopekind::Box, boxGameId, boxGameId, "", box.properties);
-            for (const Deck& deck : box.decks)
-            {
-                describedetail::Push(d, scopekind::Deck, EffectiveGameId(deck), boxGameId, "", deck.properties);
-            }
-            for (const Hand& hand : box.hands)
-            {
-                describedetail::Push(d, scopekind::Hand, EffectiveGameId(hand), boxGameId, "",
-                    describedetail::HandDecls(hand, box));
-            }
-            for (const TagGroup& group : box.tagGroups)
-            {
-                const std::string groupGameId = EffectiveGameId(group);
-                for (const Tag& tag : group.tags)
-                {
-                    describedetail::Push(d, scopekind::Tag, EffectiveGameId(tag), boxGameId, groupGameId,
-                        tag.properties);
-                }
-            }
+            return summary;
         }
 
-        // The project map's zones, ONCE and after every box, whichever boxes
-        // use them: the same order the engine's value bags are built in. A tag
-        // scope with no box, because a zone belongs to none.
-        if (bundle.map.has_value())
+        inline HandSummary HandSummaryOf(const Bundle& bundle, const Hand& hand, const Box& box)
         {
-            const ProjectMap& map = *bundle.map;
+            const HandTemplate* templatePtr = TemplateOf(hand, box);
+            HandSummary h;
+            h.gameId = EffectiveGameId(hand);
+            h.title = hand.title;
+            h.box = EffectiveGameId(box);
+            h.slots = HandSlots(hand, templatePtr);
+            if (templatePtr) h.templateGameId = EffectiveGameId(*templatePtr);
+            h.movable = MovableHoles(bundle, hand, box);
+            return h;
+        }
+
+        /** Every declaration block, in the order a flow lists its properties:
+         *  the host scopes (with an empty @world when the bundle declares
+         *  none), story, then each box's own, its decks', its hands' and its
+         *  tags', then the project map's zones, once and after every box, as
+         *  the engine builds their bags. A zone is a tag scope with no box,
+         *  because it belongs to none. Empty blocks are left out, except the
+         *  host scopes and story. */
+        inline std::vector<PropertyScopeSummary> PropertyScopes(const Bundle& bundle)
+        {
+            std::vector<PropertyScopeSummary> out;
+            if (!FindHostScope(bundle, "world"))
+            {
+                PropertyScopeSummary world;
+                world.scope = scopekind::World;
+                out.push_back(std::move(world));
+            }
+            for (const HostScopeSpec& spec : bundle.hostScopes)
+            {
+                PropertyScopeSummary host;
+                host.scope = spec.token == "world" ? scopekind::World : scopekind::Host;
+                if (spec.token != "world") host.owner = spec.token;
+                host.opaque = spec.opaque;
+                host.properties = Summarise(spec.declarations);
+                out.push_back(std::move(host));
+            }
+            PropertyScopeSummary story;
+            story.scope = scopekind::Story;
+            story.properties = Summarise(bundle.story.properties);
+            out.push_back(std::move(story));
+            for (const Box& box : bundle.boxes)
+            {
+                const std::string boxGameId = EffectiveGameId(box);
+                Push(out, scopekind::Box, boxGameId, boxGameId, "", box.properties);
+                for (const Deck& deck : box.decks) Push(out, scopekind::Deck, EffectiveGameId(deck), boxGameId, "", deck.properties);
+                for (const Hand& hand : box.hands) Push(out, scopekind::Hand, EffectiveGameId(hand), boxGameId, "", HandDecls(hand, box));
+                for (const TagGroup& group : box.tagGroups)
+                {
+                    const std::string groupGameId = EffectiveGameId(group);
+                    for (const Tag& tag : group.tags)
+                    {
+                        Push(out, scopekind::Tag, EffectiveGameId(tag), boxGameId, groupGameId, tag.properties);
+                    }
+                }
+            }
+            if (bundle.map.has_value())
+            {
+                const std::string group = EffectiveGameId(bundle.map->group);
+                for (const Tag& tag : bundle.map->group.tags)
+                {
+                    Push(out, scopekind::Tag, EffectiveGameId(tag), "", group, tag.properties);
+                }
+            }
+            return out;
+        }
+
+        inline MapSummary MapSummaryOf(const Bundle& bundle, const ProjectMap& map)
+        {
             MapSummary summary;
             summary.group = EffectiveGameId(map.group);
-            for (const Tag& tag : map.group.tags)
-            {
-                summary.tags.push_back(EffectiveGameId(tag));
-                describedetail::Push(d, scopekind::Tag, EffectiveGameId(tag), "", summary.group, tag.properties);
-            }
+            for (const Tag& tag : map.group.tags) summary.tags.push_back(EffectiveGameId(tag));
             for (const Box& box : bundle.boxes)
             {
                 if (box.usesMap) summary.boxes.push_back(EffectiveGameId(box));
@@ -509,8 +494,37 @@ namespace storylets
                     summary.sites.set(pair.first, static_cast<int>(pair.second.size()));
                 }
             }
+            return summary;
+        }
+    }
+
+    /** Describe a compiled bundle: the callable surface of an imported asset,
+     *  with no engine needed. Bundle order throughout; the same shape every
+     *  runtime returns. */
+    inline BundleDescription describeBundle(const Bundle& bundle)
+    {
+        BundleDescription d;
+        d.identity.schema = bundle.schema;
+        d.identity.project = bundle.content.project;
+        d.identity.version = bundle.content.version;
+        d.identity.hash = bundle.content.hash;
+        d.identity.metadata = bundle.metadata;
+        for (const Box& box : bundle.boxes)
+        {
+            d.totals.boxes += 1;
+            d.totals.decks += static_cast<int>(box.decks.size());
+            d.totals.cards += describedetail::CardCount(box);
+            d.totals.hands += static_cast<int>(box.hands.size());
+            d.totals.templates += static_cast<int>(box.handTemplates.size());
+            d.totals.tagGroups += static_cast<int>(box.tagGroups.size());
+            d.boxes.push_back(describedetail::BoxSummaryOf(box));
+            for (const Hand& hand : box.hands) d.hands.push_back(describedetail::HandSummaryOf(bundle, hand, box));
+        }
+        d.properties = describedetail::PropertyScopes(bundle);
+        if (bundle.map.has_value())
+        {
             d.totals.tagGroups += 1;
-            d.map = std::move(summary);
+            d.map = describedetail::MapSummaryOf(bundle, *bundle.map);
         }
         return d;
     }

@@ -60,9 +60,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Storylet Engine")
 	FString GetBuildId() const;
 
-	/** The bundle inspector's runtime half (design/engine-runtimes.md 2, piece
-	 *  6): what a host may call, read from this asset alone - no session, no
-	 *  state, no game running. Identity, the Deal() surface (hands), the Peek()
+	/** The bundle inspector's runtime half: what a host may call, read from
+	 *  this asset alone, with no engine, no state and no game running. Identity, the Deal() surface (hands), the Peek()
 	 *  criteria surface (tag groups + tags), the declared property scopes, and
 	 *  counts for orientation. An empty description when uncompiled (check
 	 *  LoadError). Blueprint-callable because integrators are the audience: the

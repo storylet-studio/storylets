@@ -27,9 +27,9 @@ enum class EStoryletPropertyType : uint8
 	String,
 	Enum,
 	Flags,
-	/** A quality: a closed, ORDERED ladder of stages. Absent until 2026-09-01, so
-	 *  PropertyTypeFrom's fallback turned every quality into a Boolean and the
-	 *  Inspector drew it as a writable checkbox. */
+	/** A quality: a closed, ORDERED ladder of stages. Without it,
+	 *  PropertyTypeFrom's fallback would turn every quality into a Boolean and
+	 *  the Inspector would draw it as a writable checkbox. */
 	Quality
 };
 
@@ -44,12 +44,12 @@ struct FStoryletEngineOptions
 {
 	GENERATED_BODY()
 
-	/** The default seed for each flow's PRNG (schema 3.3; 0 is the
+	/** The default seed for each flow's PRNG (0 is the
 	 *  cross-runtime default). OpenFlowSeeded overrides it for one flow. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Storylet Engine")
 	int32 Seed = 0;
 
-	/** Keep each flow's event log, read back through a flow's Log() (schema 5):
+	/** Keep each flow's event log, read back through a flow's Log():
 	 *  every trace event, sequence-stamped, capped at 1000 entries. Off by
 	 *  default: a shipped game pays nothing for a debugging aid it never reads. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Storylet Engine")
@@ -88,7 +88,7 @@ struct FStoryletValue
 
 /** One card-template field on a dealt card: name plus value ("stringified
  *  pairs" via Value.Display; the typed payload rides along). The engine never
- *  interprets fields - they are data for the host. */
+ *  interprets fields: they're data for the host. */
 USTRUCT(BlueprintType)
 struct FStoryletFieldEntry
 {
@@ -170,7 +170,7 @@ struct FStoryletExtensionValues
 };
 
 /** A card view in a dealt hand or a peeked list. Carries NO outcome
- *  availability - ask Outcomes() for current truth (schema 5). */
+ *  availability: ask Outcomes() for current truth. */
 USTRUCT(BlueprintType)
 struct FStoryletDealtCard
 {
@@ -273,7 +273,7 @@ struct FStoryletBoxView
 	TArray<FStoryletExtensionValues> Extensions;
 };
 
-/** The retained-log entry kinds (the trace verbs of schema 5). */
+/** The retained-log entry kinds (the trace's verbs). */
 UENUM(BlueprintType)
 enum class EStoryletLogKind : uint8
 {
@@ -289,13 +289,13 @@ enum class EStoryletLogKind : uint8
 };
 
 /** One card's verdict in a deal or a peek: why it did or did not make the
- *  ask, in availability order (schema 3.1). The trace's per-card row. */
+ *  ask, in availability order. The trace's per-card row. */
 USTRUCT(BlueprintType)
 struct FStoryletTraceCard
 {
 	GENERATED_BODY()
 
-	/** The card's GAMEID (design/engine-server.md 4.4); the other runtimes
+	/** The card's GAMEID; the other runtimes
 	 *  call it `id`, but on a Blueprint pin Id is the internal id. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString GameId;
@@ -330,7 +330,7 @@ struct FStoryletTraceCard
  *
  *  The event is the other runtimes' trace event as flat fields: only the
  *  fields the Kind names are filled, the rest stay empty. Identity is by
- *  gameId throughout (design/engine-server.md 4.4). A write's value and the
+ *  gameId throughout. A write's value and the
  *  value it replaced cross as JSON text, not as a value struct, for the
  *  reason the property surface is typed only (StoryletEngine.h). */
 USTRUCT(BlueprintType)
@@ -340,7 +340,7 @@ struct FStoryletLogEntry
 
 	/** The flow this happened in. Empty on a flow's own log, where it would
 	 *  only repeat the panel's own heading; filled on the ENGINE's run log,
-	 *  where it is the whole point (design/shared-scarcity.md 8.2). */
+	 *  where it's the whole point. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Flow;
 
@@ -392,7 +392,7 @@ struct FStoryletLogEntry
 
 	/** Write: the resolved store location, in the address grammar
 	 *  GetProperty* takes, the owner segment its gameId (a routed @hand write
-	 *  shows where it actually went, schema 3.6). */
+	 *  shows where it actually went). */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Path;
 
@@ -423,7 +423,7 @@ struct FStoryletLogEntry
 
 /** One property-examiner row: path-addressed (GetProperty* / SetProperty*
  *  take the same Path), with the current value and declared default as
- *  display strings plus bIsDefault - Patter's reset-button pattern (the
+ *  display strings plus bIsDefault: Patter's reset-button pattern (the
  *  button disables while the value sits at its default). */
 USTRUCT(BlueprintType)
 struct FStoryletPropertyView
@@ -431,7 +431,7 @@ struct FStoryletPropertyView
 	GENERATED_BODY()
 
 	/** "story.gold", "world.x", "box.village.heat", "value.docks.danger", ...
-	 *  The owner segment is the owner's gameId (design change 4.4); its
+	 *  The owner segment is the owner's gameId; its
 	 *  internal id is accepted for this release and raises a diagnostic. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Path;
@@ -467,7 +467,7 @@ struct FStoryletPropertyView
 	bool bIsDefault = false;
 };
 
-// --- the bundle inspector (design/engine-runtimes.md 2, piece 6) -------------
+// --- the bundle inspector -------------------------------------------------------
 //
 // The bundle-level description, flattened for Blueprint. Read-only by
 // construction: this is the shape that shipped, not live state, so a value
@@ -487,7 +487,7 @@ struct FStoryletBundleIdentity
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Schema;
 
-	/** content.project - the project name a save must agree with. */
+	/** content.project: the project name a save must agree with. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Project;
 
@@ -504,7 +504,7 @@ struct FStoryletBundleIdentity
 };
 
 /** One hole a hand fills from a property rather than with a tag: the hand
- *  MOVES when that property is written (design/engine-server.md 4.6). */
+ *  MOVES when that property is written. */
 USTRUCT(BlueprintType)
 struct FStoryletMovableHole
 {
@@ -550,7 +550,7 @@ struct FStoryletHandSummary
 
 	/** The holes filled from a property; EMPTY when the hand has none, which
 	 *  is the ordinary case. Writing that property moves the hand, and
-	 *  SetProperty is the whole verb (4.6). */
+	 *  SetProperty is the whole verb. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	TArray<FStoryletMovableHole> Movable;
 };
@@ -595,7 +595,7 @@ struct FStoryletCounts
 };
 
 /** One box: identity, its ranking policy, its tag groups, and counts (Boxes
- *  stays 0 on a per-box Counts - a box does not contain boxes). */
+ *  stays 0 on a per-box Counts: a box doesn't contain boxes). */
 USTRUCT(BlueprintType)
 struct FStoryletBoxSummary
 {
@@ -607,24 +607,23 @@ struct FStoryletBoxSummary
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Title;
 
-	/** The box is on the project map (design/project-map-contract.md 3.7): it
+	/** The box is on the project map: it
 	 *  may name the map's group in Peek() criteria beside its own TagGroups,
 	 *  which list the box's OWN groups only. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	bool bUsesMap = false;
 
-	/** The only per-box ranking policy (Reboot 2.2). */
+	/** The only per-box ranking policy. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	bool bRankingSpecificity = true;
 
 	/** The GAME moves this box's clock, so a play in it advances nothing and
 	 *  the host must tick it with AdvanceTurns. False on an ordinary box,
-	 *  whose clock a play moves (the hands-on review, 2026-10: the three-way
-	 *  box clock). */
+	 *  whose clock a play moves. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	bool bGameClock = false;
 
-	/** How long one turn of a TIMED box lasts (design/engine-server.md 4.8),
+	/** How long one turn of a TIMED box lasts,
 	 *  which is what tells a host how often it must tick this box. Zero on an
 	 *  ordinary box and on a game clock with no seconds (a calendar, the
 	 *  game's own beat): the compiler refuses a timed box under one second,
@@ -632,7 +631,7 @@ struct FStoryletBoxSummary
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	double TurnSeconds = 0;
 
-	/** How many cards in this box are DURABLE (design/engine-server.md 4.2):
+	/** How many cards in this box are DURABLE:
 	 *  their `redraw: never` spend outlives the run, so a server has to lift
 	 *  and restore it. Zero on the ordinary box. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
@@ -664,7 +663,7 @@ struct FStoryletPropertySummary
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	TArray<FString> Values;
 
-	/** Declared DURABLE (design/engine-server.md 4.2): the value survives a
+	/** Declared DURABLE: the value survives a
 	 *  run, and a server lifts and restores it across one. False is the
 	 *  ordinary run-scoped property. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
@@ -673,13 +672,13 @@ struct FStoryletPropertySummary
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Purpose;
 
-	/** "name: type = default [options]" - the line the inspectors render. */
+	/** "name: type = default [options]": the line the inspectors render. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Label;
 };
 
 /** The scopes a declaration block can belong to. Tag declarations compose into
- *  @hand for any ask that binds the tag (schema 3.6). Host is a host scope other
+ *  @hand for any ask that binds the tag. Host is a host scope other
  *  than @world (@player, say), its token the Owner. */
 UENUM(BlueprintType)
 enum class EStoryletScopeKind : uint8
@@ -721,14 +720,14 @@ struct FStoryletPropertyScope
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	TArray<FStoryletPropertySummary> Properties;
 
-	/** "world", "box village", "tag docks (zone)" - the section heading the
+	/** "world", "box village", "tag docks (zone)": the section heading the
 	 *  inspectors render. */
 	UPROPERTY(BlueprintReadOnly, Category = "Storylet Engine")
 	FString Label;
 };
 
 /** How many placed hands one box has standing on the project map: where its
- *  kiosks are (design/engine-server.md 4.3). */
+ *  kiosks are. */
 USTRUCT(BlueprintType)
 struct FStoryletMapSites
 {
@@ -742,7 +741,7 @@ struct FStoryletMapSites
 	int32 Sites = 0;
 };
 
-/** The project map (design/project-map-contract.md 3.7): its group, which boxes
+/** The project map: its group, which boxes
  *  are on it, and how much geometry the bundle carries. Counts rather than the
  *  geometry: an inspector answers "what is in here", and a host that wants the
  *  polygons reads the parsed bundle directly. The geometry counts are zero when
@@ -777,8 +776,8 @@ struct FStoryletMapSummary
 	TArray<FStoryletMapSites> Sites;
 };
 
-/** What a bundle offers a host, read from the asset alone: no session, no
- *  state, no game running (design 2, piece 6). Bundle order throughout. */
+/** What a bundle offers a host, read from the asset alone: no engine, no
+ *  state, no game running. Bundle order throughout. */
 USTRUCT(BlueprintType)
 struct FStoryletBundleDescription
 {
@@ -847,7 +846,7 @@ struct FStoryletPlayError
 	FString Message;
 };
 
-// --- the load report (design/engine-server.md 4.9) ------------------------------
+// --- the load report ---------------------------------------------------------------
 //
 // What a load, a flow restore, a durable load or a live swap did that was not a
 // plain restore, field for field the core's storylets::LoadReport and the JS

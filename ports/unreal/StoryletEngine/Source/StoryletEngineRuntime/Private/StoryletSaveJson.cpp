@@ -1,7 +1,7 @@
 // The UE side of the .storyletsave string boundary: an FString shim over the
 // core's Storylets/Save.h, which does the actual writing and reading in pure
 // std (the parity members serializeState / deserializeState / loadState, the same names
-// every runtime carries). Nothing about the format lives here - that would put
+// every runtime carries). Nothing about the format lives here: that would put
 // a code path in front of Unreal the clang TestHost can never exercise, which
 // is exactly how two faults in this file reached a UE build.
 
@@ -19,7 +19,7 @@ FString StoryletSaveStateToJson(const storylets::Engine& Engine)
 {
 	// The file carries the engine's current @world values (read through the
 	// bound container when there is one, else the self-backed bag) and a load
-	// applies them back - "host saves its container once" (design/flows.md).
+	// applies them back: the host saves its container once.
 	storylets::OrderedMap<std::string, storylets::StoryletValue> World;
 	for (const storylets::PropertyRow& Row : Engine.listProperties())
 	{

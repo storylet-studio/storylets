@@ -157,7 +157,7 @@ bool FStoryletEngineSmokeTest::RunTest(const FString& Parameters)
 
 	UStoryletEngine* Engine = UStoryletEngine::CreateWithOptions(Bundle, FStoryletEngineOptions{ 1, true }, {});
 	if (!TestNotNull(TEXT("engine creates"), Engine)) return false;
-	// All play happens on a flow (design/flows.md); there is no default one.
+	// All play happens on a flow; there is no default one.
 	UStoryletFlow* MainFlow = Engine->OpenFlow(TEXT("main"));
 	if (!TestNotNull(TEXT("flow opens"), MainFlow)) return false;
 	TestFalse(TEXT("a fresh flow is open"), MainFlow->IsClosed());
@@ -289,7 +289,7 @@ bool FStoryletEngineSmokeTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("gold row listed"), bFoundGold);
 	}
 
-	// The flow surface at the UObject boundary (design/flows.md): a second
+	// The flow surface at the UObject boundary: a second
 	// parallel play over the same engine, sharing what is declared shared and
 	// nothing else. The behaviour itself is pinned by the corpus; this is the
 	// Blueprint-visible shape of it.
@@ -345,7 +345,7 @@ bool FStoryletEngineSmokeTest::RunTest(const FString& Parameters)
 
 	UStoryletEngine* RestoredEngine = UStoryletEngine::Create(Bundle, {});
 	if (!TestNotNull(TEXT("second engine creates"), RestoredEngine)) return false;
-	// A wrapper taken BEFORE the load must survive it, re-bound by name - the
+	// A wrapper taken BEFORE the load must survive it, re-bound by name: the
 	// contract a Blueprint variable holding a flow depends on.
 	UStoryletFlow* Restored = RestoredEngine->OpenFlow(TEXT("main"));
 	if (!TestTrue(TEXT("load succeeds"), UStoryletSave::DeserializeState(RestoredEngine, SaveJson)))
@@ -373,7 +373,7 @@ bool FStoryletEngineSmokeTest::RunTest(const FString& Parameters)
 			Restored->GetPropertyNumber(TEXT("story.gold")), 5.0);
 	}
 
-	// The Live Link seams (design/live-link.md): the wrapper-level trace
+	// The Live Link seams: the wrapper-level trace
 	// subscription, the std client's frame order over a recording sink, and
 	// ApplyLiveBundle swapping in place with the subscription surviving. The
 	// frames themselves are held to the shared fixture by the clang TestHost;

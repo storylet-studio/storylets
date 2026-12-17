@@ -1,5 +1,4 @@
-// Storylet extension values at the Blueprint boundary (patterkit
-// design/proposals/patter-storylet-extensions.md, "At runtime"). The corpus's
+// Storylet extension values at the Blueprint boundary. The corpus's
 // two extension cases are the behaviour gate, replayed by the clang TestHost
 // over the same core; this test exercises the crossing: values riding a dealt
 // card, an outcome and a box view as JSON text, the defaults filled in through

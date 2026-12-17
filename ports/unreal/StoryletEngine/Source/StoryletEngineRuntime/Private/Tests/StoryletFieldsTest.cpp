@@ -1,5 +1,4 @@
-// Field and stage helpers at the Blueprint boundary (patterkit
-// design/family-parity-2026-10.md item 7, patter-qualities.md section 3). The
+// Field and stage helpers at the Blueprint boundary, as Patter has them. The
 // corpus's card-field case is the behaviour gate, replayed by the clang
 // TestHost over the same core; this test exercises the crossing: a dealt
 // card's raw fields filled in through the bundle asset, a quality field's

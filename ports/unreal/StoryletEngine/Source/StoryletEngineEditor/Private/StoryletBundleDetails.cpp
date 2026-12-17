@@ -15,7 +15,7 @@
 namespace
 {
 	/** A timed box's unit without a trailing ".0", the way the other three
-	 *  inspectors print it (design/engine-server.md 4.8). */
+	 *  inspectors print it. */
 	FString SecondsLabel(double Seconds)
 	{
 		const double Rounded = FMath::RoundToDouble(Seconds);
@@ -61,11 +61,11 @@ void FStoryletBundleDetails::CustomizeDetails(IDetailLayoutBuilder& DetailBuilde
 
 	// A broken bundle still imports: say so first, and loudly.
 	// A bundle that did not compile says so, WHATEVER the reason. Testing
-	// LoadError alone was not enough: an asset that never parsed can carry an
-	// empty one, and this then fell through to DescribeBundle(), which returns a
-	// default-constructed description - so the Inspector showed blank fields
-	// rather than a fault. Patterplay's copy of this file already distinguished
-	// the two; ours did not, which is the drift this pair is prone to.
+	// LoadError alone isn't enough: an asset that never parsed can carry an
+	// empty one, and this would then fall through to DescribeBundle(), which
+	// returns a default-constructed description, so the Inspector would show
+	// blank fields rather than a fault. Patterplay's copy of this file makes
+	// the same distinction; keep the two in step.
 	if (!Bundle->IsCompiled() || !Bundle->LoadError.IsEmpty())
 	{
 		const FString Why = Bundle->LoadError.IsEmpty()
@@ -114,7 +114,7 @@ void FStoryletBundleDetails::CustomizeDetails(IDetailLayoutBuilder& DetailBuilde
 			Line += FString::Printf(TEXT(", template %s"), *Hand.Template);
 		}
 		// A movable hole is the one thing about a hand its name cannot say:
-		// write that property and the hand moves (4.6).
+		// write that property and the hand moves.
 		if (Hand.Movable.Num() > 0)
 		{
 			TArray<FString> Parts;
@@ -210,7 +210,7 @@ void FStoryletBundleDetails::CustomizeDetails(IDetailLayoutBuilder& DetailBuilde
 		const FString Timed = Box.TurnSeconds > 0
 			? FString::Printf(TEXT(", turn = %ss"), *SecondsLabel(Box.TurnSeconds))
 			: Box.bGameClock ? FString(TEXT(", turn = the game's clock")) : FString();
-		// Durable cards (design/engine-server.md 4.2), only when there are any:
+		// Durable cards, only when there are any:
 		// what a server has to lift over a run boundary.
 		const FString Durable = Box.DurableCards > 0
 			? FString::Printf(TEXT(", durable cards %d"), Box.DurableCards)

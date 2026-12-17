@@ -1,7 +1,7 @@
 // The runtime's error types, and the value type's Storylet Engine names.
 //
 // The value type is the SHARED KERNEL's, vendored from expr/ports/unreal to Expr/ beside this:
-// wildwinter::expr::ExprValue, one type in every product since 2026-09-24, so a game can hand
+// wildwinter::expr::ExprValue, one type in every product, so a game can hand
 // ONE registry to the Storylet Engine and Patterplay. StoryletValue and StoryletKind stay as
 // aliases, so `storylets::StoryletValue` and its accessors read exactly as they did.
 //

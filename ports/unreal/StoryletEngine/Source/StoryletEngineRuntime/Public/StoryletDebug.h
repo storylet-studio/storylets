@@ -27,8 +27,8 @@ public:
 	/** The game's Live Link to Storyletter, if it registered one, so the state
 	 *  panel can show where the link is. One per process: a game talks to one
 	 *  editor. Parity with Unity's StoryletDebug.Link and Godot's
-	 *  StoryletDebug.link (2026-08-29 - Unity had this and the other two did
-	 *  not, so the same panel answered a different question in each engine). */
+	 *  StoryletDebug.link, so the same panel answers the same question in
+	 *  every engine. */
 	static TSharedPtr<class FStoryletLiveLink> GetLink();
 	static void RegisterLink(const TSharedPtr<class FStoryletLiveLink>& Link);
 	static void UnregisterLink(const TSharedPtr<class FStoryletLiveLink>& Link);

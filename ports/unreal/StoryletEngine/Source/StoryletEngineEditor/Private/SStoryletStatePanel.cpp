@@ -75,9 +75,8 @@ namespace
 }
 
 // ---------------------------------------------------------------------------
-// SStoryletFlowLog - one retained log (design 2.3: the log
-// panel in every examiner; the old port's SStoryletEngineLogPanel is the
-// high-water mark). Per-kind filters, Autoscroll, Copy (the visible,
+// SStoryletFlowLog: one retained log (the log panel every examiner has).
+// Per-kind filters, Autoscroll, Copy (the visible,
 // filtered lines) and Clear; a virtualised SListView body; a poll picks up
 // new entries by count + last Seq, so steady state is cheap.
 // ---------------------------------------------------------------------------
@@ -88,8 +87,7 @@ public:
 	// Exactly one of Session / Engine is set: a flow draws its own log, the
 	// engine draws the RUN's log (every flow's events in one order, each line
 	// naming its flow). A flow's own log cannot show a story action in another
-	// flow moving shared state, which is why both exist
-	// (design/shared-scarcity.md 8.2).
+	// flow moving shared state, which is why both exist.
 	SLATE_BEGIN_ARGS(SStoryletFlowLog) {}
 		SLATE_ARGUMENT(TWeakObjectPtr<UStoryletFlow>, Session)
 		SLATE_ARGUMENT(TWeakObjectPtr<UStoryletEngine>, Engine)
@@ -524,7 +522,7 @@ void SStoryletStatePanel::Rebuild()
 
 		// One section per open flow: a flow IS the playthrough, so its
 		// properties (the merged view), clocks, board and log are what a
-		// debugger wants to see - and a game with several flows gets each.
+		// debugger wants to see, and a game with several flows gets each.
 		TArray<UStoryletFlow*> OpenFlows = Engine->Flows();
 		if (OpenFlows.Num() == 0)
 		{
@@ -701,9 +699,9 @@ TSharedRef<SWidget> SStoryletStatePanel::BuildRow(
 	case EStoryletPropertyType::Quality:
 	{
 		// A quality edits as a dropdown of its STAGE LADDER, closed exactly like an
-		// enum's values. Until 2026-09-01 there was no Quality in the Blueprint enum
-		// at all, so PropertyTypeFrom's fallback made every quality a Boolean and this
-		// panel drew a writable checkbox for an ordered ladder of names.
+		// enum's values. Without Quality in the Blueprint enum, PropertyTypeFrom's
+		// fallback would make every quality a Boolean and this panel would draw a
+		// writable checkbox for an ordered ladder of names.
 		TSharedRef<TArray<TSharedPtr<FString>>> Options = MakeShared<TArray<TSharedPtr<FString>>>();
 		const TArray<FString>& Choices =
 			Row.Type == EStoryletPropertyType::Quality ? Row.Stages : Row.Values;

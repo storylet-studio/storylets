@@ -1,9 +1,9 @@
-// AST - the in-memory expression tree and its serialised tagged-tuple form.
+// AST: the in-memory expression tree and its serialised tagged-tuple form.
 // Port of @wildwinter/expr's ast.ts: one tagged node struct (the Patterplay
 // C++ idiom; the reference's class-per-node hierarchy collapses onto a tag
 // enum) plus the deserialiser for the compact tagged-array format compiled
 // bundles carry ({ src, ast } envelopes; corpus expression cases carry bare
-// ASTs). No port ships a parser - expressions arrive pre-compiled.
+// ASTs). No port ships a parser: expressions arrive pre-compiled.
 //
 //   ["b",v] ["n",v] ["s",v] ["sv",scope,name] ["u",op,operand]
 //   ["bin",op,left,right] ["call",name,...args] ["fd",sign,name]

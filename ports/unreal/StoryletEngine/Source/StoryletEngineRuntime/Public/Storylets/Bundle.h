@@ -24,9 +24,8 @@
 namespace storylets
 {
     /** The bundle schema this build of the format writes: @2 since host
-     *  scopes (2026-10-28), the bundle whose game scopes are `scopeRegistry`
-     *  and which has no `world` block. @1 was the project map's
-     *  (design/project-map-contract.md 2.4), the bundle that can carry `map`
+     *  scopes, the bundle whose game scopes are `scopeRegistry` and which has
+     *  no `world` block. @1 was the project map's, the bundle that can carry `map`
      *  and `Box::usesMap`. @2 is a new number because the `world` block is
      *  GONE: a runtime that reads only @1 refuses it by name rather than
      *  misreading it.
@@ -60,8 +59,7 @@ namespace storylets
     }
 
     /** The engine's save envelope, version 3: version 2's shape (the
-     *  one-registry model) keyed by GAME ID (the hands-on review, 2026-10,
-     *  foundation 7). A flow's turns, cooldowns and board, and the shared
+     *  one-registry model) keyed by GAME ID. A flow's turns, cooldowns and board, and the shared
      *  spent cards, name boxes, cards and hands by Game ID, as the play log
      *  always did, so a card deleted and made again under the same Game ID
      *  keeps its cooldown and its place as well as its play count. Property
@@ -87,8 +85,8 @@ namespace storylets
      *  partitions move into the registry as it loads. */
     inline const char* const SAVE_SCHEMA_V1 = "storylets/save@1";
     /** The .storyletsave FILE's schema: the HOST's wrapper (the engine's
-     *  envelope plus, when the host keeps one, its @world container -
-     *  design/flows.md). The engine never reads or writes the world half. */
+     *  envelope plus, when the host keeps one, its @world container). The
+     *  engine never reads or writes the world half. */
     inline const char* const SAVEFILE_SCHEMA = "storylets/savefile@1";
 
     /** Is this a save envelope schema this runtime reads (@1, @2 or @3)? */
@@ -104,13 +102,13 @@ namespace storylets
             + SAVE_SCHEMA_V2 + " and " + SAVE_SCHEMA + ")";
     }
 
-    /** The reserved tag group (schema 2.4): present in every box without
+    /** The reserved tag group: present in every box without
      *  declaration, its tags the box's hand ids. Every hand implicitly binds
      *  it to its own name; a homed card is available only to its hand. */
     inline const char* const PLACE_GROUP = "place";
 
     /** Is this `chosen` / binding value MEANT as a property reference rather
-     *  than a tag id (design/engine-server.md 4.6)? The leading '@' alone,
+     *  than a tag id? The leading '@' alone,
      *  deliberately: a value that starts with one and does not parse is a
      *  mistyped reference, not an odd tag id. */
     inline bool IsHoleRef(const std::string& value)
@@ -121,8 +119,8 @@ namespace storylets
     /** Parse a hole reference into scope and name; false when the value is not
      *  one. Spelled out rather than <regex>, which the std core deliberately
      *  avoids, and the NAME is checked as well as the scope word: JS applies
-     *  ^@(hand|world|story)\.([a-z][a-z0-9_-]*)$ and the four runtimes have to
-     *  refuse the same strings (the boundBy divergence of 2026-08-29). */
+     *  ^@(hand|world|story)\.([a-z][a-z0-9_-]*)$ and every runtime has to
+     *  refuse the same strings. */
     inline bool ParseHoleRef(const std::string& ref, std::string& scope, std::string& name)
     {
         const size_t dot = ref.find('.');
@@ -229,27 +227,26 @@ namespace storylets
      *  types line up structurally. */
     struct PropertyDecl : ScopeDeclaration
     {
-        /** The sharing axis (design/flows.md): one value across all flows,
+        /** The sharing axis: one value across all flows,
          *  or a copy per flow. Absent = the scope default (@story shared;
          *  box, deck, hand and tag properties per-flow). Never valid on a
          *  @world declaration (the compiler refuses it). */
         std::optional<bool> shared;
-        /** The durability axis (design/engine-server.md 4.2), valid wherever
+        /** The durability axis, valid wherever
          *  `shared` is and orthogonal to it: `shared` says whose value this is
          *  WITHIN a run, `durable` says whether it survives the run at all.
          *  The engine partitions by `shared` alone; `durable` decides only
-         *  what a durable half carries (ruling H): Engine::saveDurable /
+         *  what a durable half carries: Engine::saveDurable and
          *  loadDurable for a shared one, Flow::saveDurable and openFlow's
          *  `durable` for a per-flow one. Never valid on a @world declaration
          *  (the compiler refuses it). */
         std::optional<bool> durable;
-        // `writable` (false is the story's promise not to write it, Reboot.md 10;
-        // absent = writable) is the KERNEL's field, declared once, on
-        // ScopeDeclaration. Re-declaring it here HID the base one: the loader
-        // filled this copy, PropertyBag::set read the other, and a read-only
-        // @story (or other owned) declaration refused nothing. C# lost the same
-        // shadow on 2026-09-05 (CS0108 said so); clang says nothing under -Wall, so
-        // nothing here would catch it coming back.
+        // `writable` (false is the story's promise not to write it; absent is
+        // writable) is the KERNEL's field, declared once, on ScopeDeclaration.
+        // Don't re-declare it here: a copy would HIDE the base one, so the
+        // loader would fill this copy, PropertyBag::set would read the other,
+        // and a read-only @story (or other owned) declaration would refuse
+        // nothing. clang says nothing about the shadow under -Wall.
         std::string purpose;
     };
 
@@ -314,7 +311,7 @@ namespace storylets
         std::optional<OrderedMap<std::string, JsonValue>> project;
     };
 
-    /** Cooldown policy, in turns (schema 3.4): "always" | "never" | N. */
+    /** Cooldown policy, in turns: "always", "never" or N. */
     struct RedrawPolicy
     {
         enum class Kind { Always, Never, After };
@@ -346,7 +343,7 @@ namespace storylets
         /** Gating; availability is always evaluated against current state. */
         ExpressionPtr condition;
         /** Target ("@scope.name") -> expression; all right-hand sides evaluate
-         *  against pre-play state (schema 3.7). */
+         *  against the state before the play. */
         OrderedMap<std::string, ExpressionPtr> changes;
         /** Outcome-template data: field name -> value, the names declared by
          *  the box's outcomeFields. Handed to the host with the outcome, as
@@ -368,12 +365,12 @@ namespace storylets
         ExpressionPtr priorityExpr;
         RedrawPolicy redraw;
         /** Tags: tag group id -> tag ids. An absent group is a wildcard,
-         *  except the reserved home group, whose default inverts (schema 2.4).
+         *  except the reserved home group, whose default inverts.
          *  An empty map means the card carries no tags at all. */
         OrderedMap<std::string, std::vector<std::string>> tags;
         /** How often this card comes up beside cards of equal rank: a positive
-         *  number, default 1 (the hands-on review, 2026-10: weights in place of
-         *  Copies). Priority, then specificity, still decide between ranks. */
+         *  number, default 1. Priority, then specificity, still decide between
+         *  ranks. */
         std::optional<double> weight;
         /** How many slots of ONE hand this card may fill: integer >= 1,
          *  default 1. */
@@ -383,18 +380,18 @@ namespace storylets
          *  then `copies` is read. */
         std::string acrossHands;
         /** Deprecated: read when `acrossHands` is absent, for a bundle from
-         *  before it. How many hands may hold this card at once (schema 3.5):
+         *  before it. How many hands may hold this card at once:
          *  integer >= 1, default 1. */
         std::optional<double> copies;
-        /** Scarce across flows (design/shared-scarcity.md); absent takes the
+        /** Scarce across flows; absent takes the
          *  deck's flag, set here it overrides the deck. */
         std::optional<bool> shared;
         /** How many hands ACROSS EVERY FLOW may hold this at once. Read only
          *  when shared; defaults to the per-flow limit (one hand, any, or
          *  `copies`). */
         std::optional<double> sharedCopies;
-        /** Does this card's `redraw: never` spend survive the run (4.2)? Absent
-         *  takes the deck's flag. Read only by the durable halves (ruling H):
+        /** Does this card's `redraw: never` spend survive the run? Absent
+         *  takes the deck's flag. Read only by the durable halves:
          *  a shared card's spend rides Engine::saveDurable, a per-flow card's
          *  Flow::saveDurable. */
         std::optional<bool> durable;
@@ -413,10 +410,10 @@ namespace storylets
         /** The deck gate, evaluated once per draw in the draw's environment. */
         ExpressionPtr condition;
         /** This pile is scarce across flows: every card in it is shared unless
-         *  the card says otherwise (design/shared-scarcity.md). */
+         *  the card says otherwise. */
         std::optional<bool> shared;
         /** Every `redraw: never` card in this pile is spent past the end of the
-         *  run unless the card says otherwise (4.2), read by the durable halves. */
+         *  run unless the card says otherwise, read by the durable halves. */
         std::optional<bool> durable;
         std::vector<PropertyDecl> properties;
         NodeExtensions extensions;
@@ -432,7 +429,7 @@ namespace storylets
         NodeExtensions extensions;
     };
 
-    /** A named axis for cross-cutting cards (schema 2.4). Tags are declared,
+    /** A named axis for cross-cutting cards. Tags are declared,
      *  not freeform. */
     struct TagGroup
     {
@@ -441,8 +438,8 @@ namespace storylets
         std::string title;                      // always empty (groups carry no title)
         std::string purpose;
         /** A @world or @story property reference whose value names a tag in this
-         *  group by gameId: the group binds itself from state at every ask
-         *  (design/where-and-selectors.md Part B). Empty for an ordinary group. */
+         *  group by gameId: the group binds itself from state at every ask.
+         *  Empty for an ordinary group. */
         std::string boundBy;
         /** True: a card that omits this group is unavailable wherever the group
          *  is bound, instead of wildcarding in. */
@@ -451,7 +448,7 @@ namespace storylets
         std::vector<Tag> tags;
     };
 
-    /** A declared kind of hand (schema 2.6): live-inherited, author-side only,
+    /** A declared kind of hand: live-inherited, author-side only,
      *  never called from game code. One condition governs every instance. */
     struct HandTemplate
     {
@@ -473,7 +470,7 @@ namespace storylets
         NodeExtensions extensions;
     };
 
-    /** A standalone hand's inline rule (schema 2.6): owned by the hand. */
+    /** A standalone hand's inline rule: owned by the hand. */
     struct HandRule
     {
         OrderedMap<std::string, std::string> bindings;
@@ -482,7 +479,7 @@ namespace storylets
         std::optional<double> slots;
     };
 
-    /** A hand (schema 2.6): a template instance (templateId + chosen) or a
+    /** A hand: a template instance (templateId + chosen) or a
      *  standalone hand (rule). Exactly one of the two. Fully concrete: deal is
      *  name-only. */
     struct Hand
@@ -510,7 +507,7 @@ namespace storylets
 
     struct RankingPolicy
     {
-        /** The only per-box ranking policy (Reboot 2.2). */
+        /** The only per-box ranking policy. */
         bool specificity = true;
     };
 
@@ -523,10 +520,9 @@ namespace storylets
         RankingPolicy ranking;
         /** The box has a `turn`: the GAME moves its clock, so a play in it
          *  advances nothing by default and the host ticks it with
-         *  advanceTurns. False is the ordinary box, whose clock a play moves
-         *  (the hands-on review, 2026-10: the three-way box clock). */
+         *  advanceTurns. False is the ordinary box, whose clock a play moves. */
         bool gameClock = false;
-        /** Set on a TIMED box (design/engine-server.md 4.8), a game clock that
+        /** Set on a TIMED box, a game clock that
          *  counts real time, one turn every `seconds` of the run, and a card's
          *  `redraw: N` reads as N x seconds. Empty on the ordinary box and on
          *  a game clock with no seconds (a calendar, the game's own beat). The
@@ -540,8 +536,7 @@ namespace storylets
         std::vector<PropertyDecl> properties;
         NodeExtensions extensions;
         /**
-         * The box has opted in to the PROJECT MAP (design/project-map-contract.md
-         * 1.2, 2.2): its hands may bind the map's zone group and its cards may
+         * The box has opted in to the PROJECT MAP: its hands may bind the map's zone group and its cards may
          * be tagged with it, and it sees the group's name beside its own
          * groups' names. False is "not on the map", and a box that is not may
          * not reference the group at all: the engine refuses such a bundle at
@@ -567,7 +562,7 @@ namespace storylets
     {
         std::string project;
         std::string version;
-        /** hash32 over the canonical source shards (schema 2.8). */
+        /** hash32 over the canonical source shards. */
         std::string hash;
     };
 
@@ -632,8 +627,8 @@ namespace storylets
         std::vector<MapPoint> polygon;
     };
 
-    /** Where a placed hand stands on the map, by hand gameId
-     *  (design/engine-server.md 4.3). Sorted by that gameId in the bundle. */
+    /** Where a placed hand stands on the map, by hand gameId. Sorted by that
+     *  gameId in the bundle. */
     struct MapSite
     {
         std::string hand;                       // the hand standing here, by gameId
@@ -659,7 +654,7 @@ namespace storylets
     };
 
     /**
-     * The PROJECT MAP (design/project-map-contract.md 2.1): at most one per
+     * The PROJECT MAP: at most one per
      * project, above the boxes. Two halves, on purpose.
      *
      * `group` is SEMANTIC and always ships when the project declares a map:
@@ -688,7 +683,7 @@ namespace storylets
          *  tree lacked (`no content`, `no boxes`), in the reference's order.
          *  Recorded, not thrown, so a reader such as describeBundle takes what
          *  it is given; the engine refuses either at construction, in the
-         *  reference's order (the hands-on review, 2026-10, foundation 5). */
+         *  reference's order. */
         std::string notAnObject;
         std::vector<std::string> missingParts;
         BundleContent content;
@@ -716,8 +711,7 @@ namespace storylets
          *  and an outcome writing one fails naming it. Empty when none. */
         std::vector<std::string> externalScopes;
         /** The project's Storylet extensions by id: declarations and the project
-         *  node's values (patterkit design/proposals/patter-storylet-extensions.md,
-         *  "At runtime"). Every other node carries its own values. Empty when the
+         *  node's values. Every other node carries its own values. Empty when the
          *  project takes none. */
         OrderedMap<std::string, BundleExtension> extensions;
     };
@@ -741,7 +735,7 @@ namespace storylets
     }
 
     /** Is a host scope's property read-only TO THE STORY? Its own `writable:
-     *  false`, or its scope's: the story's promise (Reboot.md 10). */
+     *  false`, or its scope's: the story's promise. */
     inline bool HostScopeReadOnly(const HostScopeSpec& spec, const std::string& name)
     {
         for (const PropertyDecl& d : spec.declarations)
@@ -753,7 +747,7 @@ namespace storylets
 
     using BundlePtr = std::shared_ptr<const Bundle>;
 
-    // --- reading the project map (design/project-map-contract.md 5, Q12) --
+    // --- reading the project map -------------------------------------------------
     //
     // The questions every reader of a bundle asks once a group may live
     // outside the box that uses it, answered once here, because the engine,
@@ -798,8 +792,8 @@ namespace storylets
     };
 
     /** The per-scope property partitions one side of the sharing flag
-     *  holds: a save carries one for the shared values and one per flow
-     *  (design/flows.md). NO world member, in either: @world is the game's
+     *  holds: a save carries one for the shared values and one per flow. NO
+     *  world member, in either: @world is the game's
      *  own state, saved by whoever owns it. */
     struct PropsPartition
     {
@@ -811,7 +805,7 @@ namespace storylets
         OrderedMap<std::string, OrderedMap<std::string, StoryletValue>> value;
     };
 
-    /** One flow's blob inside the envelope (schema 4), and the blob saveFlow
+    /** One flow's blob inside the envelope, and the blob saveFlow
      *  parks. */
     struct FlowSave
     {
@@ -820,28 +814,24 @@ namespace storylets
          *  properties are the registry's. Present in every flow of a version 1
          *  envelope. */
         std::optional<PropsPartition> props;
-        /** Per-box turn counters, keyed by box Game ID (schema 3.4; by box
-         *  id before version 3) - per flow: there is deliberately no global
-         *  turn. */
+        /** Per-box turn counters, keyed by box Game ID (by box id before
+         *  version 3), per flow: there's deliberately no global turn. */
         OrderedMap<std::string, double> turns;
-        /** mulberry32 state, uint32 (schema 3.3), per flow. */
+        /** mulberry32 state, uint32, per flow. */
         uint32_t prng = 0;
         /** Absolute next-eligible turn (of the card's box's clock) per card
          *  Game ID (card id before version 3); MAX_SAFE_INTEGER = never. */
         OrderedMap<std::string, double> cooldowns;
         /** Hand contents (card Game IDs, in dealt order), keyed by hand Game
          *  ID (internal ids before version 3). The claims ledger is derived
-         *  from this (schema 3.5). */
+         *  from this. */
         OrderedMap<std::string, std::vector<std::string>> board;
         std::vector<PlayRecord> playLog;
     };
 
-    /** The whole engine, one envelope: the shared partitions once, then
-     *  every live flow keyed by its id - Patter's shape (one shared blob +
-     *  N flow blobs; multi-flow and save/load are the same feature). */
     /** The engine's half: what every flow shares. Properties, and the cards a
-     *  shared `redraw: never` has taken out of the world for good
-     *  (design/shared-scarcity.md). Claims are NOT here: they are derived from
+     *  shared `redraw: never` has taken out of the world for good. Claims are
+     *  NOT here: they are derived from
      *  the live boards, and each flow's board rides its own blob. */
     struct SharedSave
     {
@@ -867,7 +857,7 @@ namespace storylets
         OrderedMap<std::string, FlowSave> flows;
     };
 
-    // --- the load report (design/engine-server.md 4.9) -------------------------
+    // --- the load report ------------------------------------------------------------
     //
     // loadGame is forgiving by design: a card the bundle no longer has drops off
     // the board, a property the save does not carry keeps its default, and a
@@ -878,8 +868,8 @@ namespace storylets
     // computes it and applies it, and previewFlowRestore answers the same
     // questions for one flow.
     //
-    // Identities are GAME IDS. An entity the edit DELETED - a vanished card, a
-    // vanished hand - is named by the key the save itself carries, which is its
+    // Identities are GAME IDS. An entity the edit DELETED (a vanished card, a
+    // vanished hand) is named by the key the save itself carries, which is its
     // Game ID from save version 3 (an internal id in an older save). There is
     // nothing else to name it by.
 
@@ -912,9 +902,8 @@ namespace storylets
      *  listProperties() prints it and exactly as getProperty and setProperty
      *  accept it: "story.name" for the story scope, "scope.owner.name" for the
      *  box, deck, hand and tag scopes. No "@", which belongs to the expression
-     *  language and not to an address. The owner segment is the owner's GAMEID
-     *  (design change 4.4, which moved property addresses and trace events to
-     *  gameIds together in all four runtimes); an owner this build no longer has
+     *  language and not to an address. The owner segment is the owner's GAMEID,
+     *  as it is in trace events, in every runtime; an owner this build no longer has
      *  keeps the id the save arrived with, since there is no gameId left to give
      *  it. */
     struct LoadProperty
@@ -968,9 +957,8 @@ namespace storylets
     // card's fields (and an outcome's) over exactly as the bundle wrote them:
     // sparse, so "the card sets nothing" stays distinct from "the card sets the
     // default". These fill in the declared defaults when a host wants the whole
-    // picture. Patter's game-data helpers by the same rule (patterkit
-    // design/family-parity-2026-10.md item 7); every Storylet Engine runtime
-    // carries the same four.
+    // picture. Patter's game-data helpers follow the same rule; every Storylet
+    // Engine runtime carries the same four.
 
     namespace fieldsdetail
     {
@@ -1023,8 +1011,7 @@ namespace storylets
         return out;
     }
 
-    // Extension values by the same rule (patterkit design/proposals/
-    // patter-storylet-extensions.md, "At runtime"): raw on the node, the
+    // Extension values by the same rule: raw on the node, the
     // declarations with every default resolved in the bundle, and the same two
     // helpers, overloaded for the neutral tree, fill them in given
     // ExtensionDecls. ExtensionsOf reads the values of a node no view carries
@@ -1173,8 +1160,7 @@ namespace storylets
     // --- inputs the game hands over ----------------------------------------------
 
     /** What a refused input was, for the message: `null`, `an array`, `a
-     *  string`, as the reference's describeInput words it (the hands-on review,
-     *  2026-10, foundation 5). */
+     *  string`, as the reference's describeInput words it. */
     inline std::string DescribeInput(const JsonValue& value)
     {
         switch (value.type)
@@ -1358,7 +1344,7 @@ namespace storylets
 
         /** The bundle's `extensions` section: each extension's version, its
          *  declarations by node kind and the project node's values. An old
-         *  bundle's `settings` (removed 2026-10-20) are ignored. */
+         *  bundle's `settings` (no longer written) are ignored. */
         inline OrderedMap<std::string, BundleExtension> ParseBundleExtensions(const JsonValue& section)
         {
             OrderedMap<std::string, BundleExtension> out;
@@ -1572,7 +1558,7 @@ namespace storylets
                 r->slots = ParseSlots(rule->find("slots"));
                 hand.rule = std::move(r);
             }
-            // A count or "unbounded", as on a template or a rule (1.1.0).
+            // A count or "unbounded", as on a template or a rule.
             hand.slots = ParseSlots(o.find("slots"));
             const JsonValue* props = o.find("properties");
             if (props && props->isArray()) hand.properties = ParsePropertyDecls(*props);

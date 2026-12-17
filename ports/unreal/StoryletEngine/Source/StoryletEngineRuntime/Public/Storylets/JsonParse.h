@@ -1,10 +1,10 @@
 // A tiny, dependency-free JSON parser over the core's neutral JsonValue tree
 // (Storylets/JsonValue.h), which the pure loader, the AST deserialiser and
-// the save reader consume directly - the same seam every host feeds.
+// the save reader consume directly: the same seam every host feeds.
 //
 // It lives in the RUNTIME, not the TestHost, so the C++ core can round-trip
-// a .storyletsave with no host help at all - the way Patter's Patter/Save.h
-// is self-sufficient (design/flows.md, the family-grammar pass). A host with
+// a .storyletsave with no host help at all, the way Patter's Patter/Save.h
+// is self-sufficient. A host with
 // its own parser (the UE plugin has FJsonObject) is free to keep using it and
 // feed the same JsonValue tree; nothing here is mandatory.
 #pragma once
@@ -128,7 +128,7 @@ private:
                     case 'f': out += '\f'; break;
                     case 'u':
                     {
-                        // Decode \uXXXX to UTF-8 (BMP only - enough for the corpus).
+                        // Decode \uXXXX to UTF-8 (BMP only, enough for the corpus).
                         unsigned code = 0;
                         for (int k = 0; k < 4; ++k) code = code * 16 + hexVal(next());
                         appendUtf8(out, code);

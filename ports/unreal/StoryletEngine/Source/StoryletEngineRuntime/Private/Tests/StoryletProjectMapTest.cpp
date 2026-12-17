@@ -1,4 +1,4 @@
-// The project map at the UObject boundary (design/project-map-contract.md).
+// The project map at the UObject boundary.
 // The corpus's PM cases are the behaviour gate, replayed by the clang TestHost
 // over the same headers; this test exercises the seams the corpus cannot
 // reach: a "storylets/bundle@1" asset compiling, the inspector's project map

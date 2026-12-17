@@ -1,4 +1,4 @@
-// Matched-constraint specificity - port of @wildwinter/expr's specificity scorer.
+// Matched-constraint specificity: a port of @wildwinter/expr's specificity scorer.
 //
 // The scorer is the SHARED source, vendored from expr/ports/unreal/Specificity.h
 // to Expr/Specificity.h beside this. It is the kernel's, named in `storylets` by

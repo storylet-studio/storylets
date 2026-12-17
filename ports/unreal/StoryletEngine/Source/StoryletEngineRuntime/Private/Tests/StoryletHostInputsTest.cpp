@@ -1,5 +1,4 @@
-// What the game hands in is checked, through the Blueprint wrapper (the
-// hands-on review, 2026-10, foundation 5). Runs via
+// What the game hands in is checked, through the Blueprint wrapper. Runs via
 //   -ExecCmds="Automation RunTests StoryletEngine.HostInputs"
 //
 // The corpus pins the core's messages (the clang TestHost runs them); this is
@@ -130,7 +129,7 @@ bool FStoryletHostInputsTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("a listed value lands"), Flow->GetPropertyString(TEXT("story.mood")), FString(TEXT("tense")));
 	}
 
-	// --- refusals the game can see (a family ruling, 2026-10-28) ------------------------
+	// --- refusals the game can see -------------------------------------------------------
 	// A setter returns its refusal ("" when it lands); a call that returns
 	// something else keeps it for GetLastError, cleared by the next good one.
 	{

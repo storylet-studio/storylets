@@ -1,12 +1,12 @@
-// The storylets state logger: the ADAPTER half. The core - push-based property logging on
+// The storylets state logger: the ADAPTER half. The core (push-based property logging on
 // the PropertyBag audit hook, the diff for what has no hook, the re-mount that survives a
-// load - is the shared kernel's, vendored as Storylets/Expr/StateLogger.h and shared with
+// load) is the shared kernel's, vendored as Storylets/Expr/StateLogger.h and shared with
 // Patterplay. This supplies what is storylets' own: which bags to watch, and the
 // non-property state (turns / cooldowns / board) as flattened paths.
 //
 // Flattened path scheme (the JS runtime helpers logger's, verbatim):
 //   world.x / story.x / box.<gameId>.x / deck.<gameId>.x / hand.<gameId>.x /
-//   value.<gameId>.x  the property half, addressed as getProperty addresses it (4.4)
+//   value.<gameId>.x  the property half, addressed as getProperty addresses it
 //   turn:<boxGameId>       per-box clocks
 //   cooldown:<cardGameId>  next-eligible turns
 //   board:<handGameId>     hand contents (card Game IDs, dealt order)
@@ -43,8 +43,8 @@ namespace storylets
         return extra;
     }
 
-    /** The full flattened snapshot of ONE FLOW's view - the shared
-     *  partitions plus that flow's own - plus its turns / cooldowns / board.
+    /** The full flattened snapshot of ONE FLOW's view (the shared
+     *  partitions plus that flow's own), plus its turns / cooldowns / board.
      *  @world is not here for the same reason it is not in a save envelope:
      *  the host owns that container and mounts/saves it itself.
      *
@@ -75,8 +75,8 @@ namespace storylets
     }
 
     /** The storylets state logger: the kernel core mounted on the SHARED
-     *  bags (Engine::listBags()) and one flow's own (Flow::listBags()) -
-     *  the same prefixes, one path space, names disjoint - plus the flow's
+     *  bags (Engine::listBags()) and one flow's own (Flow::listBags()):
+     *  the same prefixes, one path space, names disjoint. Plus the flow's
      *  turns / cooldowns / board adapter. Tracks the flow BY NAME, so
      *  loadGame's rebuild re-mounts on capture. */
     inline std::unique_ptr<StateLogger> createStateLogger(Engine& engine, Flow& flow, StateLoggerOptions opts = {})

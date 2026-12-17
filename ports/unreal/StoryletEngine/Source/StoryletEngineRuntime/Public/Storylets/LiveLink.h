@@ -1,4 +1,4 @@
-// The Live Link client (design/live-link.md), the socket-free half: the
+// The Live Link client, the socket-free half: the
 // frames a game sends Storyletter and the order it sends them in, as the
 // reference client does (packages/runtime/src/helpers/live-link.ts). Std-only,
 // like everything under Storylets/: the host owns the WebSocket and feeds
@@ -16,7 +16,7 @@
 //                                                          play / evict / turns event
 // The frames are compact JSON in the reference's key order, byte for byte
 // (the fixture is compared as text): identity by gameId throughout, for hands,
-// boxes and cards, on the board frames and on the trace event alike (4.4).
+// boxes and cards, on the board frames and on the trace event alike.
 //
 // The flow is reached through a provider rather than held, and the host
 // forwards trace events itself (onTrace): a wrapper whose flow object

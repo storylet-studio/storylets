@@ -1,5 +1,4 @@
-// The Blueprint surface in Patterplay's names and shapes (ruling 3,
-// 2026-10-28). Runs via
+// The Blueprint surface in Patterplay's names and shapes. Runs via
 //   -ExecCmds="Automation RunTests StoryletEngine.PatterplayNames"
 //
 // Three things the Storylets plugin took from Patterplay before 1.0:

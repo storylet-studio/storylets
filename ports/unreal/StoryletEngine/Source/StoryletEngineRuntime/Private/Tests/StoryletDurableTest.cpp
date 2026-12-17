@@ -1,5 +1,4 @@
-// Durable state through the Blueprint wrapper (round 2 ruling H, design
-// engine-review-2026-10.md 6). Runs via
+// Durable state through the Blueprint wrapper. Runs via
 //   -ExecCmds="Automation RunTests StoryletEngine.Durable"
 //
 // What outlives a run is a public feature: the engine's half (the

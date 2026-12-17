@@ -276,7 +276,7 @@ FString FStoryletLiveLink::LinkState() const
 	return UTF8_TO_TCHAR(Client->state());
 }
 
-#else // UE_BUILD_SHIPPING - the link compiles to nothing.
+#else // UE_BUILD_SHIPPING: the link compiles to nothing.
 
 TSharedRef<FStoryletLiveLink> FStoryletLiveLink::Create(const FString& Build, const FString& Project, const FString& Url)
 {

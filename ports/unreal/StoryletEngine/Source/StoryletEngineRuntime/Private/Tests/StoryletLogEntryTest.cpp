@@ -1,8 +1,7 @@
-// The Blueprint log entry carries the event (round 2 ruling I, design
-// engine-review-2026-10.md 6). Runs via
+// The Blueprint log entry carries the event. Runs via
 //   -ExecCmds="Automation RunTests StoryletEngine.LogEntry"
 //
-// Until then FStoryletLogEntry was Kind / Seq / Turn / Summary alone, so a
+// Without the event, FStoryletLogEntry would be Kind / Seq / Turn / Summary alone, so a
 // Blueprint host could read that a card was dealt but not which card, to
 // which hand, or why. Every other runtime's entry carries the trace event; this
 // checks the flattened one does too, on a flow's log and on the run's: a

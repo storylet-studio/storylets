@@ -21,7 +21,7 @@ namespace storylets
      *  an EvalError, never a crash. */
     struct StoryletsHost
     {
-        /** One PRNG draw in [0, 1) - the session mulberry32 (schema 3.3). */
+        /** One PRNG draw in [0, 1): the flow's mulberry32. */
         std::function<double()> nextRandom;
         /** Plays of the card (gameId) from the play log. */
         std::function<double(const std::string&)> countPlayed;
@@ -169,10 +169,9 @@ namespace storylets
                     }
                     // Sorted so a SAVE is deterministic: the same flags reached by different
                     // routes serialise to the same bytes, which keeps save diffs and cross-
-                    // runtime byte comparisons stable. It is no longer what makes equality work
-                    // - flags compare as a SET since 2026-09-01 - so this is now about the
-                    // stored form only, and Patterplay not sorting is a difference that costs
-                    // nothing.
+                    // runtime byte comparisons stable. It isn't what makes equality work (flags
+                    // compare as a SET), so this is about the stored form only, and Patterplay
+                    // not sorting is a difference that costs nothing.
                     std::sort(result.begin(), result.end());
                     return StoryletValue::Flags(std::move(result));
                 };

@@ -10,7 +10,7 @@
 
 #include "Storylets/Engine.h"
 #include "Storylets/Save.h"
-#include "UObject/Package.h" // GetTransientPackage() - not transitively available in the Game target
+#include "UObject/Package.h" // GetTransientPackage(): not transitively available in the Game target
 
 /** The engine's Pimpl: the std engine plus the shared compiled bundle, so the
  *  model outlives the asset for as long as this engine does. */
@@ -19,7 +19,7 @@ struct FStoryletEngineImpl
 	storylets::BundlePtr Bundle;
 	std::unique_ptr<storylets::Engine> Engine;
 	/** Engine-level trace subscribers, held at the WRAPPER so they survive an
-	 *  ApplyLiveBundle swap of the core beneath them - the same reason the
+	 *  ApplyLiveBundle swap of the core beneath them, the same reason the
 	 *  flow's own handlers live on its wrapper. */
 	TMap<int32, TFunction<void(const FString&, const storylets::TraceEvent&)>> TraceHandlers;
 	int32 NextTraceHandle = 1;
@@ -29,7 +29,7 @@ struct FStoryletEngineImpl
 /** A flow wrapper's Pimpl. The flow is held by SHARED pointer: the engine
  *  drops a closed flow from its map, and a raw pointer would dangle in every
  *  handle the game still holds. Shared, the object outlives the close and the
- *  core's own closed flag makes the wrapper inert - the contract every runtime
+ *  core's own closed flag makes the wrapper inert: the contract every runtime
  *  states. */
 struct FStoryletFlowImpl
 {
@@ -306,8 +306,8 @@ UStoryletEngine* UStoryletEngine::CreateOn(UStoryletBundle* Bundle, std::shared_
 		// nothing bound a Warning in the log, so a content bug is never silent.
 		// A set-up report is always a Warning, as Patterplay's is; one found
 		// while the core is being built comes before a game can bind OnError,
-		// so it is held and delivered on the first OpenFlow (as Patterplay's,
-		// ruled 2026-10-28). The core has already put it in the retained log.
+		// so it is held and delivered on the first OpenFlow (as Patterplay's
+		// is). The core has already put it in the retained log.
 		Opts.onError = [Weak](const storylets::PlayError& Err)
 		{
 			UStoryletEngine* Self = Weak.Get();
@@ -363,7 +363,7 @@ UStoryletEngine* UStoryletEngine::CreateOn(UStoryletBundle* Bundle, std::shared_
 		E->bBuilding = false;
 		E->Impl = MoveTemp(Impl);
 		// No flow is opened here: play happens on one you open by name
-		// (design/flows.md - there is no default flow).
+		// (there is no default flow).
 	}
 	catch (const std::exception& Ex)
 	{
@@ -576,7 +576,7 @@ bool UStoryletEngine::PreviewFlowRestoreWith(const FString& FlowId, const FStrin
 	});
 }
 
-// --- UStoryletEngine: durable state (ruling H) ------------------------------------
+// --- UStoryletEngine: durable state ------------------------------------------------
 
 FString UStoryletEngine::SaveDurableToJson() const
 {
@@ -1033,7 +1033,7 @@ TArray<FStoryletBoxView> UStoryletFlow::ListBoxes() const
 	});
 }
 
-// --- UStoryletFlow: durable state (ruling H) --------------------------------------
+// --- UStoryletFlow: durable state --------------------------------------------------
 
 FString UStoryletFlow::SaveDurableToJson() const
 {
@@ -1372,7 +1372,7 @@ bool UStoryletEngine::ApplyLiveBundleWith(UStoryletBundle* NewBundle, FString& O
 		// Applied IN PLACE: this UObject and every wrapper handed out stay
 		// valid, each re-bound to the flow of the same id inside the new core
 		// (null when that flow did not survive, which reads as closed). The
-		// Patterplay precedent - a Blueprint variable holding a flow keeps
+		// Patterplay precedent: a Blueprint variable holding a flow keeps
 		// working across a live refresh.
 		RebindFlowsAfterLoad();
 		Sink(Swap.report);

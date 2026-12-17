@@ -1,11 +1,11 @@
 // The save-file string boundary for the C++ core: the .storyletsave FILE
-// (storylets/savefile@1 - the HOST's wrapper: the engine's envelope plus, when
-// the host keeps one, its @world container; design/flows.md). The envelope is
+// (storylets/savefile@1, the HOST's wrapper: the engine's envelope plus, when
+// the host keeps one, its @world container). The envelope is
 // storylets/save@3, written in the TypeScript reference's key order (schema,
 // content, registry when the engine owns its registry, shared, flows);
 // storylets/save@2 and storylets/save@1 envelopes still read.
 //
-// Pure std, self-sufficient, and PUBLIC - the parity member every runtime
+// Pure std, self-sufficient, and PUBLIC: the parity member every runtime
 // carries under the same two names (serializeState / deserializeState; JS
 // the runtime helpers, Unity StoryletSave, Godot StoryletSave, and Patter's own
 // Patter/Save.h). It used to live UE-side under different names, which meant
@@ -200,8 +200,8 @@ namespace storylets
 
             inline std::string EnvelopeToJson(const SaveEnvelope& Env, const OrderedMap<std::string, StoryletValue>& World)
             {
-                // The .storyletsave FILE is the HOST's wrapper (storylets/savefile@1,
-                // design/flows.md): the engine's envelope plus the host's @world
+                // The .storyletsave FILE is the HOST's wrapper (storylets/savefile@1):
+                // the engine's envelope plus the host's @world
                 // container, which a bound @world needs (the engine never saves
                 // it) and a self-backed one carries twice, harmlessly: its values
                 // ride the envelope's registry section too.
@@ -363,8 +363,8 @@ namespace storylets
             }
 
             /** Refuse a save envelope this runtime cannot read, by what is
-             *  wrong with it, before anything reads it (the hands-on review,
-             *  2026-10, foundation 5; the reference's refuseUnreadableSave).
+             *  wrong with it, before anything reads it (the reference's
+             *  refuseUnreadableSave).
              *  Not an object, a schema this runtime does not read, or no
              *  content: each said plainly, rather than read as an empty save. */
             inline void RefuseUnreadableSave(const JsonValue& Tree)
@@ -431,21 +431,17 @@ namespace storylets
         return savedetail::EnvelopeToJson(engine.saveGame(), world);
     }
 
-    /** Restore an engine from a PARSED .storyletsave tree - the twin of
+    /** Restore an engine from a PARSED .storyletsave tree: the twin of
      *  deserializeState below, which does the same from text.
      *
-     *  Patterplay's pairing, confirmed against `patter/Save.h` and its three
-     *  siblings on 2026-08-29: saveState / loadState work on the parsed
-     *  object, serializeState / deserializeState work on TEXT. This port
-     *  already had the family shape; the JS reference did not, and was brought
-     *  into line rather than the other way round.
+     *  Patterplay's pairing: saveState / loadState work on the parsed
+     *  object, serializeState / deserializeState work on TEXT.
      *
      *  Throws StoryletError on a foreign or malformed file, or a save for
-     *  another project - before any mutation, so a refused load leaves the
+     *  another project, before any change, so a refused load leaves the
      *  engine exactly as it was. The envelope may be storylets/save@3,
      *  @2 or @1. Returns the file's @world values for the HOST to apply: a
-     *  bound @world is the game's, and the engine never carries it
-     *  (design/flows.md).
+     *  bound @world is the game's, and the engine never carries it.
      *
      *  `onReport`, when given, is handed the LoadReport loadGame returned (the
      *  JS loadState's `{ onReport }`): what the load cost, which the return
@@ -478,7 +474,7 @@ namespace storylets
     }
 
     /** ONE flow's blob as JSON, the shape the envelope carries per flow plus
-     *  the flow's props, as saveFlow parks it (design/engine-server.md 4.1). The string boundary for
+     *  the flow's props, as saveFlow parks it. The string boundary for
      *  a host that parks a visit: Blueprint has no FlowSave struct, and a
      *  parked visit is stored and shipped as text anyway. */
     inline std::string serializeFlow(const FlowSave& flow)
@@ -489,7 +485,7 @@ namespace storylets
     }
 
     /** The twin of serializeFlow: a parsed tree back to a blob. Tolerant in the
-     *  same way the envelope reader is - a missing key is a default, because a
+     *  same way the envelope reader is: a missing key is a default, because a
      *  blob parked under an older build is exactly the case this serves. */
     inline FlowSave flowFromTree(const JsonValue& tree)
     {
@@ -514,7 +510,7 @@ namespace storylets
         }
     }
 
-    /** A DURABLE HALF as JSON (ruling H): the installation's memory from
+    /** A DURABLE HALF as JSON: the installation's memory from
      *  Engine::saveDurable or a player's pocket from Flow::saveDurable, in the
      *  reference's key names and order (schema, content, values, spent). The
      *  string boundary for a host that keeps a half between runs: Blueprint has
@@ -673,9 +669,9 @@ namespace storylets
         registry.load(savedetail::ParseKind(&tree));
     }
 
-    /** A LoadReport as JSON (design/engine-server.md 4.9): the string face of
-     *  the report, for a host whose boundary is text - the Unreal Blueprint
-     *  wrapper, a console, a wire. Field order is the struct's, list order is
+    /** A LoadReport as JSON: the string face of the report, for a host whose
+     *  boundary is text (the Unreal Blueprint
+     *  wrapper, a console, a wire). Field order is the struct's, list order is
      *  the report's own, so two runtimes write the same bytes. */
     inline std::string reportToJson(const LoadReport& report)
     {

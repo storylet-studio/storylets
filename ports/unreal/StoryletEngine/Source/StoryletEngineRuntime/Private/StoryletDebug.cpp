@@ -94,7 +94,7 @@ FStoryletDebug::FOnRegistryChanged& FStoryletDebug::OnChanged()
 	return ChangedDelegate();
 }
 
-#else // UE_BUILD_SHIPPING - no-op registry.
+#else // UE_BUILD_SHIPPING: a no-op registry.
 
 void FStoryletDebug::Register(UStoryletEngine*, const FString&) {}
 void FStoryletDebug::Unregister(UStoryletEngine*) {}

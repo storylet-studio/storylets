@@ -1,18 +1,18 @@
 // Blueprint/C++ API over the pure core: UStoryletEngine wraps storylets::Engine
-// (the world - the bundle, the shared state, the host scopes), UStoryletFlow wraps a
-// storylets::Flow owned by that engine (one playthrough - its own board,
+// (the world: the bundle, the shared state, the host scopes), UStoryletFlow wraps a
+// storylets::Flow owned by that engine (one playthrough: its own board,
 // clocks, cooldowns, history and per-flow state). All play happens on a flow;
 // open one with OpenFlow, exactly as every other runtime and Patterplay's
-// UPatterEngine / UPatterFlow do (design/flows.md). The std objects are held
-// behind Pimpls. Exceptions from the core are caught at this boundary -
-// Blueprint never sees a C++ exception - and surfaced by one convention:
+// UPatterEngine / UPatterFlow do. The std objects are held behind Pimpls.
+// Exceptions from the core are caught at this boundary (Blueprint never sees
+// a C++ exception) and surfaced by one convention:
 //
-// REFUSALS THE GAME CAN SEE (a family ruling, 2026-10-28, as Patterplay's).
+// REFUSALS THE GAME CAN SEE (the same convention as Patterplay's).
 // Every refusal is logged to LogStoryletEngine (StoryletLog.h) at Error, and:
-//   - a SETTER (SetProperty* on the engine and on a flow, a flow's
+//   * a SETTER (SetProperty* on the engine and on a flow, a flow's
 //     AdvanceTurns) returns FString: empty when it landed, else the refusal,
 //     with nothing changed;
-//   - every other refusing call, which already returns something (a flow, a
+//   * every other refusing call, which already returns something (a flow, a
 //     hand, a bool, a JSON string), hands back its fallback (null, empty,
 //     false) and keeps the message for GetLastError() on the object it was
 //     called on, the engine or the flow (the UStoryletSave verbs keep theirs
@@ -31,7 +31,7 @@
 // so the wrapper keeps one honest pin per type instead. Patterplay's
 // UPatterEngine decided otherwise: it has a generic GetProperty with an
 // FPatterValue out-pin as well as typed ones, and the two families' surfaces
-// are to be aligned for 1.0 (the hands-on review, 2026-10, ruling 3). It
+// are to be aligned for 1.0. It
 // appears on BOTH objects because the core reads differ: the engine sees
 // the host scopes (@world, ...) and the shared half only and refuses a per-flow path, while a flow
 // sees its whole merged view.
@@ -106,7 +106,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine")
 	void Close();
 
-	// --- the host surface (schema 5) ---------------------------------------
+	// --- the host surface ----------------------------------------------------
 
 	/** Refresh one hand (by gameId or id); returns its new contents. */
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine")
@@ -157,9 +157,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine")
 	TArray<FStoryletOutcomeView> Outcomes(const FString& CardRef, const FString& FromHand);
 
-	/** Apply an outcome (schema 3.7): the card must sit in FromHand on the
-	 *  board. False (with OutError) on a gated-shut outcome, a bad write
-	 *  target, or an unknown card/hand - nothing mutates on failure.
+	/** Apply an outcome: the card must sit in FromHand on the board. False
+	 *  (with OutError) on a gated-shut outcome, a bad write target, or an
+	 *  unknown card or hand: nothing changes on failure.
 	 *  An EMPTY OutcomeGameId plays a card with no outcomes: everything a
 	 *  play does except the writes (logged, turn advanced, redraw applied,
 	 *  the card leaves its hand). Refused on a card that has outcomes. One
@@ -244,7 +244,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine", meta = (ReturnDisplayName = "Refusal"))
 	FString SetPropertyFlags(const FString& Path, const TArray<FString>& Values);
 
-	// --- durable state (ruling H) --------------------------------------------
+	// --- durable state -------------------------------------------------------
 
 	/** This flow's DURABLE HALF as JSON, the player's pocket: every per-flow
 	 *  `durable` property's value by its address, and every per-flow durable
@@ -255,22 +255,22 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Storylet Engine|Save")
 	FString SaveDurableToJson() const;
 
-	// --- the retained flow log (schema 5) ------------------------------------
+	// --- the retained flow log -----------------------------------------------
 
 	/** The retained log (opt-in via the engine's bRetainLog), oldest first,
 	 *  capped: one flattened entry per trace event, with the one-line Summary
 	 *  the examiner's log panel shows. Empty when the engine was created
-	 *  without the log. The durable play history in a save stays the play log
-	 *  (schema 4) - this log is a flow-lifetime utility and is NOT saved. */
+	 *  without the log. The durable play history in a save stays the play log;
+	 *  this log is a flow-lifetime utility and is NOT saved. */
 	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "Storylet Engine|Debug")
 	TArray<FStoryletLogEntry> Log() const;
 
 	/** Empty the retained log; Seq keeps counting, so ordering across a
-	 *  clear stays meaningful. Cosmetic - no game state changes. */
+	 *  clear stays meaningful. Cosmetic: no game state changes. */
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine|Debug")
 	void ClearLog();
 
-	// --- the trace stream, C++ only (schema 5) -------------------------------
+	// --- the trace stream, C++ only -------------------------------------------
 
 	/** Subscribe to this flow's trace from C++ (Blueprint polls Log() instead;
 	 *  no delegate crosses that boundary). The subscription is held at this
@@ -290,15 +290,15 @@ public:
 	 *  sees it. Never cache it across ApplyLiveBundle. */
 	storylets::Flow* GetCoreFlow() const;
 
-	/** @internal - UStoryletEngine builds and rebinds these. The wrapper holds
+	/** @internal: UStoryletEngine builds and rebinds these. The wrapper holds
 	 *  the flow by SHARED pointer, not raw: closing a flow drops it from the
 	 *  engine's map, and a raw pointer would dangle in every handle the game
 	 *  still holds. Shared, the object outlives the close and the core's own
-	 *  closed flag is what makes this wrapper inert - which is the contract
+	 *  closed flag is what makes this wrapper inert, which is the contract
 	 *  the other runtimes state. */
 	void Init(UStoryletEngine* InOwner, const FString& InId, std::shared_ptr<storylets::Flow> InFlow);
 	/** Live bundle refresh: point this wrapper at the flow of the SAME id
-	 *  inside the swapped engine (null when it did not survive - the wrapper
+	 *  inside the swapped engine (null when it didn't survive: the wrapper
 	 *  then reads as closed). */
 	void Rebind(std::shared_ptr<storylets::Flow> InFlow);
 	/** (Re)install the one core-level trace hook that feeds this wrapper's
@@ -375,8 +375,8 @@ public:
 		const TMap<FString, UStoryletWorld*>& HostScopes);
 
 	/** Create, on the GAME's registry: one storylets::ScopeRegistry per game,
-	 *  holding every engine's properties except those the game keeps itself
-	 *  (patterkit design/one-registry-handover.md). The engine registers its
+	 *  holding every engine's properties except those the game keeps itself.
+	 *  The engine registers its
 	 *  bags in it (@story under `story`, every other bag under a key starting
 	 *  `storylets/`, and each bound host scope as an external scope), reads
 	 *  every other scope from it, and self-backs nothing: a declared host
@@ -408,7 +408,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Storylet Engine")
 	FString GetLastError() const { return LastError; }
 
-	/** @internal - the refusal convention for calls made outside this class
+	/** @internal: the refusal convention for calls made outside this class
 	 *  (UStoryletSave): clear LastError before the call, keep and log a
 	 *  refusal. */
 	void ClearLastError() const { LastError.Reset(); }
@@ -470,7 +470,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Storylet Engine|Debug")
 	FStoryletTraceEvent OnTrace;
 
-	// --- flows (design/flows.md) ---------------------------------------------
+	// --- flows -----------------------------------------------------------------
 
 	/** Open (or REPLACE) the named flow and hand back its wrapper. Re-opening
 	 *  a name closes the old flow and reseeds that name's whole per-flow
@@ -481,7 +481,7 @@ public:
 	UStoryletFlow* OpenFlow(const FString& Id);
 
 	/** OpenFlow with this flow's own PRNG seed in place of the engine's (the
-	 *  other runtimes' openFlow seed option; schema 3.3). A separate method
+	 *  other runtimes' openFlow seed option). A separate method
 	 *  because a BP pin has no "absent" (the same call as PlayAdvancing). */
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine")
 	UStoryletFlow* OpenFlowSeeded(const FString& Id, int32 Seed);
@@ -500,7 +500,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine")
 	void CloseFlow(const FString& Id);
 
-	// --- parking one visit (design/engine-server.md 4.1) ------------------------
+	// --- parking one visit -------------------------------------------------------
 	//
 	// The string boundary, as UStoryletSave is for the whole envelope: no
 	// FlowSave struct crosses a Blueprint pin, and a parked visit is stored and
@@ -526,13 +526,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine|Save")
 	UStoryletFlow* OpenFlowRestoring(const FString& Id, const FString& Json, FStoryletLoadReport& OutReport);
 
-	/** What OpenFlowRestoring would do to that name, without doing it
-	 *  (design/engine-server.md 4.9). Nothing moves. False, a default report
+	/** What OpenFlowRestoring would do to that name, without doing it.
+	 *  Nothing moves. False, a default report
 	 *  and a log on malformed JSON. */
 	UFUNCTION(BlueprintPure, Category = "Storylet Engine|Save")
 	bool PreviewFlowRestore(const FString& Id, const FString& Json, FStoryletLoadReport& OutReport) const;
 
-	// --- durable state (ruling H) ------------------------------------------------
+	// --- durable state -------------------------------------------------------------
 	//
 	// What outlives a run: a `durable` property's value and a `durable` card's
 	// `redraw: never` spend. Two halves of one shape, each a JSON string as a
@@ -632,12 +632,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine", meta = (ReturnDisplayName = "Refusal"))
 	FString SetPropertyFlags(const FString& Path, const TArray<FString>& Values);
 
-	// --- live refresh (design/live-link.md) ------------------------------------
+	// --- live refresh ----------------------------------------------------------
 
 	/** Swap a freshly compiled bundle in under the running engine: a new core
 	 *  on NewBundle, loaded from this one's save, swapped IN PLACE so this
 	 *  UObject, every UStoryletFlow handed out, the debug registration and
-	 *  every trace subscriber stay valid - flow wrappers re-bind by id (the
+	 *  every trace subscriber stay valid: flow wrappers re-bind by id (the
 	 *  Patterplay precedent; FStoryletLiveLink's OnBundle hands a pushed
 	 *  bundle here, then SetBuild). Edited content is tolerated the way a load
 	 *  is: orphaned hand contents and cooldowns drop, new properties take
@@ -654,16 +654,16 @@ public:
 	bool ApplyLiveBundle(UStoryletBundle* NewBundle, FString& OutError);
 
 	/** ApplyLiveBundle, handing back the swap's LoadReport in OutReport (the
-	 *  the runtime helpers applyLiveBundle result's `report`): the cards the edit
+	 *  runtime helpers' applyLiveBundle result's `report`): the cards the edit
 	 *  knocked off the board and the properties it dropped, defaulted or
 	 *  retyped. A default report when the swap is refused. */
 	UFUNCTION(BlueprintCallable, Category = "Storylet Engine|Live Link")
 	bool ApplyLiveBundleWithLoadReport(UStoryletBundle* NewBundle, FString& OutError, FStoryletLoadReport& OutReport);
 
-	// --- persistence (schema 4) -------------------------------------------------
+	// --- persistence -------------------------------------------------------------
 	//
 	// The .storyletsave string boundary is UStoryletSave (StoryletSave.h), a
-	// Blueprint function library over this engine - the parity of Patterplay's
+	// Blueprint function library over this engine: the parity of Patterplay's
 	// UPatterSave, Unity's StoryletSave and the runtime helpers' save.ts.
 
 	// --- the run's trace and log ---------------------------------------------------
@@ -671,7 +671,7 @@ public:
 	/** Every flow's trace in one stream, each event tagged with its flow, in
 	 *  core terms: the C++ form of OnTrace, which Blueprint binds. This is
 	 *  what Live Link forwards, so the editor can follow one participant and
-	 *  switch (design/live-link.md). Returns a handle for UnsubscribeTrace. */
+	 *  switch. Returns a handle for UnsubscribeTrace. */
 	int32 SubscribeTrace(TFunction<void(const FString&, const storylets::TraceEvent&)> Handler);
 
 	void UnsubscribeTrace(int32 Handle);
@@ -681,7 +681,7 @@ public:
 	 *
 	 *  A flow's own log cannot answer the question a run raises: when a story
 	 *  action in ANOTHER flow moves shared state, your flow's log says nothing
-	 *  and your value simply changes (design/shared-scarcity.md 8.2). */
+	 *  and your value simply changes. */
 	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "Storylet Engine|Debug")
 	TArray<FStoryletLogEntry> GetRunLog() const;
 
@@ -711,13 +711,13 @@ public:
 	 *  only; Blueprint never sees it. Never cache it across ApplyLiveBundle. */
 	storylets::Engine* GetCoreEngine() const;
 
-	/** @internal - re-point every wrapper handed out at the flow of the same
+	/** @internal: re-point every wrapper handed out at the flow of the same
 	 *  name inside the current core (null when it did not survive, which reads
 	 *  as closed). Called after anything that rebuilds the core's flows: a
 	 *  live-bundle swap, and a save load. */
 	void RebindFlowsAfterLoad();
 
-	/** @internal - take or drop the one core subscription behind the wrapper's
+	/** @internal: take or drop the one core subscription behind the wrapper's
 	 *  handlers; re-taken after a live swap rebuilds the core. */
 	void SyncCoreTraceHook();
 

@@ -8,8 +8,8 @@
 #include "Storylets/DescribeBundle.h"
 #include "Storylets/JsonParse.h"
 #include "Storylets/JsonValue.h"
-#include "UObject/Package.h" // GetTransientPackage() - not transitively available in the Game target
-#include "UObject/AssetRegistryTagsContext.h" // FAssetRegistryTagsContext - the Game target has no AssetImportData.h to bring it in
+#include "UObject/Package.h" // GetTransientPackage(): not transitively available in the Game target
+#include "UObject/AssetRegistryTagsContext.h" // FAssetRegistryTagsContext: the Game target has no AssetImportData.h to bring it in
 
 #if WITH_EDITORONLY_DATA
 #include "EditorFramework/AssetImportData.h"
@@ -192,8 +192,7 @@ bool UStoryletBundle::Rebuild()
 	}
 	// The schema tag is the bundle boundary rule: refuse a foreign blob, or a
 	// bundle schema this runtime does not read, before handing it to the
-	// loader. @0, @1 and @2 are all read (design/project-map-contract.md 2.4;
-	// host scopes, 2026-10-28).
+	// loader. @0, @1 and @2 are all read.
 	const std::string Schema = Tree.strOr("schema");
 	if (!storylets::IsSupportedBundleSchema(Schema))
 	{

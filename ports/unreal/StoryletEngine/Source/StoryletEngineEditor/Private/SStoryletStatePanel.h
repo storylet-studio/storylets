@@ -1,5 +1,5 @@
 // The "Storylet Engine Runtime State" editor panel: lists sessions registered
-// via FStoryletDebug and, for each, the examiner - Save/Load State buttons,
+// via FStoryletDebug and, for each, the examiner: Save/Load State buttons,
 // its declared properties with type-aware editors (toggle / number / text /
 // enum / flags) behind a search filter, per-row reset-to-default, the
 // read-only turns (per box, title-or-gameId) and board sections, and the
