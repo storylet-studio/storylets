@@ -1,12 +1,10 @@
 @tool
 # The bundle Inspector view: what Storylet Engine shows about a bundle.
 #
-# The FRAME - the widgets, the selection, the redraw, and the two states that
-# are not about content (nothing selected, and a bundle that failed to load) -
-# is the SHARED source, vendored beside the runtime as expr/bundle_view.gd. It
-# is shared because this exact pair already drifted once: the Unreal
-# equivalents diverged on the error state, and one of them stopped saying
-# anything at all when a bundle had not parsed.
+# The FRAME (the widgets, the selection, the redraw, and the two states that
+# aren't about content: nothing selected, and a bundle that failed to load) is
+# the SHARED source, vendored beside the runtime as expr/bundle_view.gd, so
+# every engine's view behaves the same way, the error state included.
 #
 # What stays here is `_render`, which is the point of the view.
 extends "res://addons/storyletengine/runtime/expr/bundle_view.gd"
@@ -44,7 +42,7 @@ func _render(res: Resource) -> void:
 		if hand.has("title"):
 			title = "  [color=gray]%s[/color]" % str(hand["title"])
 		# A movable hole is the one thing about a hand its name cannot say:
-		# write that property and the hand moves (4.6).
+		# write that property and the hand moves.
 		var moves := ""
 		if hand.has("movable"):
 			var parts := []
@@ -101,10 +99,9 @@ func _render(res: Resource) -> void:
 	_add_section("Counts by box")
 	for box in d["boxes"]:
 		var counts: Dictionary = box["counts"]
-		# A timed box says its unit here (design/engine-server.md 4.8), because
-		# this is the line an integrator reads to find out what their host has
-		# to tick. A box whose clock the game moves without a unit (a calendar,
-		# the hands-on review, 2026-10) says so instead. Nothing is added for
+		# A timed box says its unit here, because this is the line an integrator
+		# reads to find out what their host has to tick. A box whose clock the
+		# game moves without a unit (a calendar) says so instead. Nothing is added for
 		# an ordinary box.
 		var timed := ""
 		if box.has("turn"):
@@ -112,8 +109,8 @@ func _render(res: Resource) -> void:
 				timed = ", turn = %ss" % _seconds(float(box["turn"]["seconds"]))
 			else:
 				timed = ", turn moved by the game"
-		# Durable cards (4.2), only when there are any: what a server lifts over
-		# a run boundary. Nothing is added for the ordinary box.
+		# Durable cards, only when there are any: what a server carries over from
+		# one run to the next. Nothing is added for the ordinary box.
 		var durable := ""
 		if box.has("durableCards"):
 			durable = ", durable cards %d" % int(box["durableCards"])

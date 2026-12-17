@@ -10,8 +10,8 @@ class_name StoryletValues
 extends "expr/values.gd"
 
 
-## The storylets condition coercion, under its historical name. The rule itself
-## is truthy() on the shared source: the two families disagreed about it until
-## 2026-09-01, and they share a property registry.
+## The Storylets condition coercion, under its old name. The rule itself is
+## truthy() on the shared source, which Patter uses too: the two share a
+## property registry, so they must agree.
 static func condition_passes(v) -> bool:
 	return truthy(v)

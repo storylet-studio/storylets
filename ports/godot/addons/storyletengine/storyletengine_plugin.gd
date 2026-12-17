@@ -5,10 +5,10 @@ extends EditorPlugin
 # / ...), usable with or without enabling this plugin. The EditorPlugin exists so
 # the addon installs tidily, to register the .storyletsc import plugin (which
 # turns compiled bundles into first-class StoryletBundleResource assets in the
-# FileSystem dock), and to register the bundle inspector
-# (design/engine-runtimes.md 2, piece 6) as an EditorInspectorPlugin, so
-# selecting a bundle shows its callable surface in the Inspector - the same
-# gesture as Unity's [CustomEditor] and Unreal's details customisation.
+# FileSystem dock), and to register the bundle inspector as an
+# EditorInspectorPlugin, so selecting a bundle shows its callable surface in the
+# Inspector: the same gesture as Unity's [CustomEditor] and Unreal's details
+# customisation.
 # Nothing load-bearing lives here: with the plugin disabled you can still read
 # a bundle with FileAccess and StoryletBundle.load_from_string.
 

@@ -1,7 +1,5 @@
-# StoryletStatePanel - the in-game property examiner + editor (the parity
-# examiner surface, design/engine-runtimes.md 2.4, in Godot's idiom: the game
-# runs in its own process, so live inspection lives in the running game, not
-# an editor dock).
+# StoryletStatePanel: the in-game property examiner and editor every runtime has, in Godot's idiom: the
+# game runs in its own process, so live inspection lives in the running game, not an editor dock.
 #
 # Watches AND edits a live flow's declared properties during play (with a
 # name/path filter over the rows), shows each box's clock and the board's
@@ -9,18 +7,17 @@
 # and saves / loads the whole run to a .storyletsave file through
 # StoryletSave.
 #
-# A property row's address names its owner by gameId too, since design change
-# 4.4 - "box.village.mood", not "box.b_village.mood" - so the filter box and
+# A property row's address names its owner by gameId too ("box.village.mood",
+# not "box.b_village.mood"), so the filter box and
 # everything the panel writes back speak the names an author chose. The rows
 # arrive addressed from the bags; nothing here composes a path.
 #
-# The log panel (design 2.3: the flow's retained log surfaced in every
-# examiner; the old port's Unreal log panel is the high-water mark): the
-# lines of flow.log() behind per-kind filters (a peek files under Deal -
-# both are asks), with Autoscroll, Copy and Clear. Empty until the flow
+# The log panel, as every examiner has one: the lines of flow.log() behind
+# per-kind filters (a peek files under Deal, since both are asks), with
+# Autoscroll, Copy and Clear. Empty until the flow
 # is created with the log option ({"log": true}).
 #
-# Usage - drop it into your scene and point it at flows:
+# Usage: drop it into your scene and point it at flows:
 #   var panel := preload("res://addons/storyletengine/ui/storylet_state_panel.gd").new()
 #   add_child(panel)
 #   StoryletDebug.register(engine, "main")   # the panel auto-discovers
@@ -48,7 +45,7 @@ var _filter := ""
 var _signature := ""
 # of {"widget", "type", "flow", "path", "default", "reset"}
 var _value_widgets: Array = []
-# of {"label", "flow"} - the read-only turns/board text blocks
+# of {"label", "flow"}: the read-only turns/board text blocks
 var _live_labels: Array = []
 # The log panel's state: kind filters and autoscroll are panel-wide (they
 # survive rebuilds); each flow gets a view {"flow", "label", "scroll",
@@ -67,8 +64,8 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(column)
-	# The property filter (name/path substring, case-blind - the parity
-	# member Unreal renders as an SSearchBox). It lives above the rebuilt
+	# The property filter (name/path substring, case-blind; Unreal renders it
+	# as an SSearchBox). It lives above the rebuilt
 	# body, so typing in it survives every rebuild.
 	var filter := LineEdit.new()
 	filter.placeholder_text = "Filter properties"
@@ -98,8 +95,8 @@ func _entries() -> Array:
 	return StoryletDebug.list()
 
 
-# A cheap fingerprint of "which flows, with which property paths" - rebuild
-# the rows only when it changes, so editing a field is not interrupted by the
+# A cheap fingerprint of "which flows, with which property paths": rebuild
+# the rows only when it changes, so editing a field isn't interrupted by the
 # refresh timer.
 func _current_signature() -> String:
 	var parts: Array = []
@@ -250,8 +247,7 @@ func _build_property_row(s: StoryletFlow, row: Dictionary) -> void:
 	var widget := _make_widget(s, row)
 	widget.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# A declared read-only property is shown and not edited, as the Unity and Unreal
-	# panels have always done. This one ignored `writable` entirely until 2026-09-01,
-	# so the same property was editable here and locked in the other two.
+	# panels do, so a property is editable or locked the same way in all three.
 	var writable: bool = bool(row.get("writable", true))
 	if not writable:
 		widget.set_deferred("disabled", true)      # Button / OptionButton / CheckBox
@@ -302,9 +298,9 @@ func _make_widget(s: StoryletFlow, row: Dictionary) -> Control:
 			return le
 		"enum", "quality":
 			# A quality edits as a dropdown of its STAGE LADDER, closed exactly like an
-			# enum's values. list_properties has carried "stages" for this all along;
-			# until 2026-09-01 nothing read it and a quality fell past every arm to the
-			# read-only label at the end of this function.
+			# enum's values, from the "stages" list_properties carries for this. Without
+			# it a quality would fall past every arm to the read-only label at the end
+			# of this function.
 			var ob := OptionButton.new()
 			var opts: Array = row.get("stages", []) if row.get("type", "") == "quality" else row.get("values", [])
 			for o in opts:
@@ -324,11 +320,11 @@ func _make_widget(s: StoryletFlow, row: Dictionary) -> Control:
 	return ro
 
 
-# -- the log panel (design 2.3) -----------------------------------------------------
+# -- the log panel ----------------------------------------------------------------
 
 ## `s` is anything with log() and clear_log(): a StoryletFlow for its own log,
 ## or the StoryletEngine for the RUN's log, where every flow's events arrive in
-## one order and each line names its flow (design/shared-scarcity.md 8.2).
+## one order and each line names its flow.
 func _build_log(s, caption_text := "Log") -> void:
 	var caption := Label.new()
 	caption.text = caption_text

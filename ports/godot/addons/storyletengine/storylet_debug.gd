@@ -3,11 +3,8 @@
 # StoryletDebug.register(engine, "label") right after you build it, and
 # StoryletDebug.unregister(engine) when you tear it down. The registry holds
 # engines WEAKLY, so a host that forgets to unregister does not keep a dead
-# engine, its bundle and its flows alive for the process - Unity uses
-# WeakReference and Unreal TWeakObjectPtr for the same reason, and this port
-# was the one holding strongly (2026-08-29). Patterplay's registries hold
-# strongly in both of its ports; that is a departure worth them knowing about,
-# written up in patterkit's from-storylets. One entry per ENGINE:
+# engine, its bundle and its flows alive for the process. Unity uses
+# WeakReference and Unreal TWeakObjectPtr for the same reason. One entry per ENGINE:
 # the panel asks the engine for its open flows, so flows opened and closed
 # later appear and disappear on their own. Parity with the Unity
 # StoryletDebug.Register(...) hook and Unreal's RegisterForDebug, and the
@@ -29,9 +26,8 @@ static var _entries: Array = []   # of {"engine": StoryletEngine, "label": Strin
 
 ## The game's Live Link to Storyletter, if it registered one, so the state
 ## panel can show where the link is. One per process: a game talks to one
-## editor. Parity with Unity's StoryletDebug.Link (2026-08-29 - it had this and
-## Godot and Unreal did not, so the same panel answered a different question in
-## each engine).
+## editor. As Unity's StoryletDebug.Link, so the same panel answers the same
+## question in every engine.
 static var link = null
 
 

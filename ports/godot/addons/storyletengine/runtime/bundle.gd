@@ -1,18 +1,14 @@
 @tool   # editor-reachable: the bundle inspector plugin resolves bundles in the
         # editor, where a non-tool script loads as a placeholder
-# The compiled bundle model + loader. Port of @storylet-studio/model
-# (packages/model/src/index.ts): the bundle schema constants, the gameId
-# derivation rules (game_idify / effective_game_id), the home group and the
-# project map's reading helpers (groups_of_box / all_tag_groups). The bundle stays a parsed JSON Dictionary - raw JSON is the
-# cross-runtime contract, never re-serialised into engine-native shapes -
-# and the flow reads it as-is (expressions are compiled lazily into a
-# "__node" cache key on each {src, ast} envelope, idempotently).
+# The compiled bundle model and loader, the JS model package's: the bundle schema constants, the gameId rules
+# (game_idify, effective_game_id), the home group and the project map's reading helpers (groups_of_box,
+# all_tag_groups). The bundle stays a parsed JSON Dictionary. Raw JSON is what every runtime agrees on, so it's
+# never turned into engine-native shapes, and the flow reads it as it is.
 class_name StoryletBundle
 
-## The bundle schema this build of the format writes: @2 since host scopes
-## (2026-10-28), the bundle whose game scopes are "scopeRegistry" and which has
-## no "world" block. @1 was the project map's (design/project-map-contract.md
-## 2.4), the bundle that can carry "map" and a box's "usesMap".
+## The bundle schema this build of the format writes: @2, the bundle whose game
+## scopes are "scopeRegistry" and which has no "world" block. @1 was the project
+## map's, the bundle that can carry "map" and a box's "usesMap".
 ##
 ## @2 is a new number because the "world" block is GONE, not added to: a
 ## runtime that reads only @1 would reach for "world" and fail, where a schema
@@ -32,9 +28,8 @@ const BUNDLE_SCHEMA_V1 := "storylets/bundle@1"
 const BUNDLE_SCHEMA_V0 := "storylets/bundle@0"
 ## Every bundle schema this runtime accepts.
 const BUNDLE_SCHEMAS := [BUNDLE_SCHEMA_V0, BUNDLE_SCHEMA_V1, BUNDLE_SCHEMA]
-## The engine's save envelope. Version 3 (the hands-on review, 2026-10,
-## foundation 7): a flow's turns, cooldowns and board, and the shared spent
-## cards, are keyed by GAME ID, as the play log always was, so a card deleted
+## The engine's save envelope. Version 3: a flow's turns, cooldowns and board,
+## and the shared spent cards, are keyed by GAME ID, as the play log always was, so a card deleted
 ## and made again under the same Game ID keeps its cooldown and its place as
 ## well as its play count. Since version 2, the one-registry model, property
 ## values are the registry's, so the envelope holds what is NOT a property, plus
@@ -45,18 +40,18 @@ const SAVE_SCHEMA := "storylets/save@3"
 ## first and an internal id second.
 const SAVE_SCHEMA_V2 := "storylets/save@2"
 ## The version 1 envelope's schema tag, still read: its property partitions
-## move into the registry under the keys StoryletEngine.shared_key and flow_key
+## move into the registry under the keys keys.gd spells (shared_key and flow_key)
 ## write.
 const SAVE_SCHEMA_V1 := "storylets/save@1"
 ## Every save envelope schema this runtime reads.
 const SAVE_SCHEMAS := [SAVE_SCHEMA_V1, SAVE_SCHEMA_V2, SAVE_SCHEMA]
 const SAVEFILE_SCHEMA := "storylets/savefile@1"
-## The schema tag every DURABLE HALF carries (ruling H, 2026-10-06): what
+## The schema tag every DURABLE HALF carries: what
 ## save_durable writes and load_durable and open_flow's "durable" read, so the
 ## shape can change later and a runtime can tell which one it was given.
 const DURABLE_SCHEMA := "storylets/durable@1"
 
-## The reserved tag group (schema 2.4): present in every box without
+## The reserved tag group: present in every box without
 ## declaration, its tags the box's hand ids. Every hand implicitly binds it to
 ## its own name; a homed card is available only to its hand.
 const PLACE_GROUP := "place"
@@ -82,8 +77,8 @@ static func _compile_res() -> void:
 	_re_dash_runs = RegEx.create_from_string("-+")
 	_re_edge_dashes = RegEx.create_from_string("^-+|-+$")
 	# \z, not $, in the two grammars: PCRE's $ also matches before a trailing
-	# newline, so "@story.act\n" parsed as a reference here and was refused in JS,
-	# whose $ ends the string (2026-10-06). The same holds in flow.gd.
+	# newline, so "@story.act\n" would parse as a reference here and is refused in
+	# JS, whose $ ends the string. The same holds in writes.gd.
 	_re_valid_game_id = RegEx.create_from_string("^[a-z0-9]([a-z0-9-]*[a-z0-9])?\\z")
 	_re_hole_ref = RegEx.create_from_string("^@(hand|world|story)\\.([a-z][a-z0-9_-]*)\\z")
 
@@ -105,7 +100,7 @@ static func is_valid_game_id(game_id: String) -> bool:
 
 
 ## Is this `chosen` / binding value MEANT as a property reference rather than a
-## tag id (design/engine-server.md 4.6)? The leading "@" alone, deliberately: a
+## tag id? The leading "@" alone, deliberately: a
 ## value that starts with one and does not parse is a mistyped reference, not
 ## an odd tag id.
 static func is_hole_ref(value: String) -> bool:
@@ -178,7 +173,7 @@ static func load_from_dict(bundle: Dictionary) -> Dictionary:
 			return {"ok": false, "error": "bundle externalScopes must be an array of scope tokens"}
 	# Storylet extensions, optional: each entry an object with a
 	# "fields" object. The values themselves are the game's, never read here,
-	# and an old bundle's "settings" (removed 2026-10-20) are ignored.
+	# and an old bundle's "settings" are ignored.
 	if bundle.has("extensions"):
 		var exts = bundle["extensions"]
 		var ok: bool = exts is Dictionary
@@ -190,8 +185,8 @@ static func load_from_dict(bundle: Dictionary) -> Dictionary:
 	return {"ok": true, "bundle": bundle}
 
 
-## What is wrong with a bundle's schema tag, or "" when this runtime reads it
-## (D4). The engine asks this first at construction too, so a hand-built
+## What is wrong with a bundle's schema tag, or "" when this runtime reads it.
+## The engine asks this first at construction too, so a hand-built
 ## bundle that never came through the loader is held to the same rule.
 static func schema_error(bundle: Dictionary) -> String:
 	var schema = bundle.get("schema")
@@ -204,7 +199,7 @@ static func schema_error(bundle: Dictionary) -> String:
 	return "unsupported bundle schema: %s (this runtime reads %s and %s)" % [str(schema), ", ".join(all), last]
 
 
-# --- reading the project map (design/project-map-contract.md 5, Q12) ---------
+# --- reading the project map ------------------------------------------------
 #
 # A group may now live outside the box that uses it: the project map's zone
 # group is in bundle["map"]["group"] and in no box's "tagGroups". These answer

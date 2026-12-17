@@ -1,5 +1,4 @@
-# StoryletLiveLink - the game-side client for Storyletter's Live Link
-# (design/live-link.md). Joins a running game to the editor over a loopback
+# StoryletLiveLink: the game-side client for Storyletter's Live Link. Joins a running game to the editor over a loopback
 # WebSocket. Two things travel on it: the attached flow's trace stream and
 # board snapshots go UP, so the editor's Board can show the game's run instead
 # of its own (OBSERVE-ONLY: the game stays in control, the editor is a passive
@@ -24,7 +23,7 @@
 # editor closes a game it replaced (another game connected) with code 4000, and
 # that one does not retry, so two games do not take turns.
 #
-# Usage - add it under any node and attach your ENGINE (v2: the link discovers
+# Usage: add it under any node and attach your ENGINE (v2: the link discovers
 # your flows itself, so every flow is followed and none is announced by hand):
 #   var link := StoryletLiveLink.new(bundle["content"]["hash"], "My Game")
 #   add_child(link)                                   # starts polling
@@ -40,13 +39,13 @@
 #
 # Wire protocol (one JSON object per text frame):
 #   hello : { t:"hello", v:2, build, project?, boxes?, flows:[id...] }
-#                                                         - on open, and again on set_build
+#                                                         on open, and again on set_build
 #   flowOpen / flowClose : { t:"flowOpen"|"flowClose", flow }
-#   trace : { t:"trace", flow, event }                    - every trace event any flow emits
+#   trace : { t:"trace", flow, event }                    every trace event any flow emits
 #   board : { t:"board", flow, hands:{ hand: [card...] }, turns:{ box: n } }
-#                                                         - after hello, and after every deal / play /
-#                                                           evict / turns event
-#   bundle: { t:"bundle", v:1, build, data }              - EDITOR -> game: the full .storyletsc JSON
+#                                                         after hello, and after every deal / play /
+#                                                         evict / turns event
+#   bundle: { t:"bundle", v:1, build, data }              EDITOR -> game: the full .storyletsc JSON
 # Frames are serialised by to_json (compact, the reference's key order and
 # number formatting), not JSON.stringify, which writes 1.0 where the reference
 # writes 1: the fixture is byte for byte.
@@ -130,12 +129,9 @@ func open() -> void:
 ## Freeing the node releases everything, so a scene change or a despawn is a
 ## valid exit path and not just detach()/close().
 ##
-## Without this the engine kept a Callable bound to a freed instance, and every
-## later trace event produced "attempt to call function on a previously freed
-## instance" - once per event, for the rest of the run. The demo happened to
-## detach in its own _exit_tree, so this only bit a host following the usage
-## block at the top of this file, which never mentioned teardown. Found by the
-## pre-release audit, 2026-08-29.
+## Without this the engine would keep a Callable bound to a freed instance, and
+## every later trace event would produce "attempt to call function on a
+## previously freed instance", once per event, for the rest of the run.
 func _exit_tree() -> void:
 	close()
 
@@ -195,8 +191,7 @@ func poll() -> void:
 ## Where the link is: "connecting", "connected" or "closed". The same three
 ## Unity's LiveLinkState carries, as strings because GDScript enums do not
 ## cross a boundary usefully. For the Runtime State panel, which shows it so a
-## host can tell "the editor is not listening" from "I never attached"
-## (2026-08-29: Unity's examiner had this and the other two did not).
+## host can tell "the editor isn't listening" from "I never attached".
 ## "connecting" covers a link that is retrying, between attempts too: "closed"
 ## is only close(), a link the editor replaced with another game, or a URL the
 ## socket cannot even parse.

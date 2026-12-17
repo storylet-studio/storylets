@@ -1,12 +1,11 @@
 @tool   # editor-reachable: the bundle inspector plugin resolves bundles in the
         # editor, where a non-tool script loads as a placeholder
 # StoryletSave: the .storyletsave string boundary, in the RUNTIME of every
-# port, never editor-only (the parity rule; design/engine-runtimes.md 1).
-# The FILE is the HOST's ("storylets/savefile@1"): the engine's envelope
-# ("storylets/save@3" when written, "storylets/save@2" and "storylets/save@1"
-# still read) plus, when
-# the host keeps one, its @world container - "host saves its container once,
-# each engine saves its own envelope" folded into one file (design/flows.md).
+# port, never editor-only. The FILE is the HOST's ("storylets/savefile@1"): the
+# engine's envelope ("storylets/save@3" when written, "storylets/save@2" and
+# "storylets/save@1" still read) plus, when the host keeps one, its @world
+# container. The host saves its container once and each engine saves its own
+# envelope, folded into one file here.
 # A standalone engine's envelope carries its registry's values, a self-backed
 # @world included; a game that passed the engine its registry saves that
 # registry once itself, beside this file's envelope.
@@ -22,10 +21,8 @@
 # FOUR VERBS, in Patterplay's pairing (Patter's runtime helpers save.ts, and the
 # same in all four of its runtimes): save_state / load_state work on the
 # PARSED Dictionary, serialize_state / deserialize_state work on TEXT. So
-# deserialize_state takes an engine and restores - it is the text twin of
-# load_state, not a parse step. Confirmed against Patter 2026-08-29 while
-# aligning the Storylets runtimes: this port already had the family shape and
-# the JS reference did not.
+# deserialize_state takes an engine and restores: it's the text twin of
+# load_state, not a parse step.
 class_name StoryletSave
 
 const SCHEMA := StoryletBundle.SAVEFILE_SCHEMA
@@ -106,19 +103,17 @@ static func _world_load(container, values: Dictionary) -> void:
 		container.load(values)
 
 
-## Serialise to a JSON string - drop into a .storyletsave file. Key order
+## Serialise to a JSON string, ready for a .storyletsave file. Key order
 ## preserved, full float precision (both matter for cross-runtime byte
 ## stability).
 ## `indent` defaults to TWO SPACES, as JS's JSON.stringify(file, null, 2),
-## Unity's Formatting.Indented and Unreal's Indent() all do. It defaulted to
-## compact here, so a Godot save of the same run was a different file from the
-## other three ports' - and a save is the one artefact a player's machine keeps
-## (2026-08-29). Pass "" for the compact form if a host wants it.
+## Unity's Formatting.Indented and Unreal's Indent() all do, so a save of the
+## same run is the same file on every runtime: a save is the one artefact a
+## player's machine keeps. Pass "" for the compact form if a host wants it.
 ##
 ## Written by to_json, not JSON.stringify, which writes a whole number as 3.0
 ## and a large one as 9.007199254740991e+15 where JS writes 3 and
-## 9007199254740991: with it the same run saved different bytes here, against
-## the claim above (2026-10-06).
+## 9007199254740991: with it the same run would save different bytes here.
 static func serialize_state(engine: StoryletEngine, world = null, indent: String = "  ") -> String:
 	return to_json(save_state(engine, world), indent)
 

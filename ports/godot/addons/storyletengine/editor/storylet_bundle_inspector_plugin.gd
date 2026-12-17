@@ -1,15 +1,12 @@
 @tool
 extends EditorInspectorPlugin
 
-# The bundle inspector, Godot idiom (design/engine-runtimes.md 2, piece 6).
+# The bundle inspector, in Godot's idiom.
 #
 # This is the true analogue of Unity's [CustomEditor(typeof(
 # StoryletBundleAsset))] and Unreal's UStoryletBundle details customisation:
 # the callable-surface summary appears in the Inspector for the bundle you
 # selected, so "select the asset, see the asset" holds in all three engines.
-# (It replaced a separate bottom-left dock, which put the one engine where
-# that gesture is most natural in the only place it did not work.)
-#
 # Read-only, and cheap: the rows are built once per selection, not per
 # repaint. The raw json_text property still draws below, as Unity keeps its
 # source JSON behind a foldout.

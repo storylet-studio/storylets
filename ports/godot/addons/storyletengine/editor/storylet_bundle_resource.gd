@@ -3,7 +3,7 @@
 # source JSON) adapted to Godot's Resource model.
 #
 # The resource holds the raw JSON text verbatim and parses it lazily on first
-# use. It does NOT store the parsed bundle as Resource sub-properties - that
+# use. It does NOT store the parsed bundle as Resource sub-properties: that
 # would fork the bundle format (Godot would re-serialise it into .tres shape).
 # Raw JSON preserves the cross-runtime contract; the compiled form is rebuilt
 # on load, never re-serialised.

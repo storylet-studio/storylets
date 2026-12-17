@@ -1,11 +1,9 @@
 @tool   # editor-reachable: the bundle inspector plugin resolves bundles in the
         # editor, where a non-tool script loads as a placeholder
-# The storylets expression dialect - port of @storylet-studio/model's dialect. Five
-# scopes, fixed (Reboot 3); a missing property in a PRESENT scope is always an
-# error (every property is declared with a default, so absence means a publish
-# bug, a drifted save, or a foreign scope the host never fed - schema 6.2).
-# Function eval semantics: random / check_flags / set_flags carried from the
-# old engine; the play-history functions are the set pinned in schema 6.3.
+# The Storylets expression dialect, the JS model package's dialect. Five scopes, fixed; a missing property
+# in a PRESENT scope is always an error (every property is declared with a default, so absence means a
+# publishing bug, a drifted save, or a foreign scope the host never fed). random, check_flags and set_flags
+# work as they always have; the play-history functions are the fixed set below.
 #
 # Host callbacks read from the context's "host" Dictionary (the runtime
 # supplies them; keys are snake_case in this port):
@@ -130,9 +128,9 @@ static func _fn_set_flags(args: Array, h: Dictionary) -> Variant:
 			result.erase(arg[2])
 	# Sorted so a SAVE is deterministic: the same flags reached by different
 	# routes serialise to the same bytes, which keeps save diffs and cross-runtime
-	# byte comparisons stable. It is no longer what makes equality work - flags
-	# compare as a SET since 2026-09-01 - so this is now about the stored form
-	# only, and Patterplay not sorting is a difference that costs nothing.
+	# byte comparisons stable. It isn't what makes equality work (flags compare as
+	# a SET), so this is about the stored form only, and Patterplay not sorting is
+	# a difference that costs nothing.
 	result.sort()
 	return result
 

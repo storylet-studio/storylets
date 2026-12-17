@@ -1,17 +1,17 @@
 @tool   # editor-reachable, like the shared source it wraps
-# StoryletStateLogger - this addon's NAME for the shared state logger, plus the two
-# storylets-shaped pieces the kernel asks for.
+# StoryletStateLogger: this addon's NAME for the shared state logger, plus the two
+# Storylets-shaped pieces the kernel asks for.
 #
 # The core is expr/ports/godot/state_logger.gd, vendored beside this file as
 # runtime/expr/state_logger.gd and shared with Patterplay: push-based property logging on
 # the PropertyBag audit hook, a diff for everything without one, and the re-mount that
 # survives a load. It declares no `class_name`, because Godot registers those PROJECT-WIDE
-# and two addons vendoring one file cannot both claim the name - so identity lives here,
+# and two addons vendoring one file can't both claim the name, so identity lives here,
 # exactly as it does for the bag and the evaluator.
 #
 # What is storylets' own and stays here: the flattened path scheme
 #   world.x / story.x / box.<gameId>.x / deck.<gameId>.x / hand.<gameId>.x
-#   value.<gameId>.x  the owned property scopes (design change 4.4)
+#   value.<gameId>.x  the owned property scopes
 #   turn:<boxGameId>       per-box clocks
 #   cooldown:<cardGameId>  next-eligible turns
 #   board:<handGameId>     hand contents (card Game IDs, dealt order)
@@ -25,16 +25,15 @@ class_name StoryletStateLogger
 extends "res://addons/storyletengine/runtime/expr/state_logger.gd"
 
 
-## The full flattened snapshot of ONE FLOW's view - the shared partitions plus that flow's
-## own - plus its turns / cooldowns / board. @world is not here for the same reason it is
+## The full flattened snapshot of ONE FLOW's view (the shared bags and that flow's own),
+## plus its turns, cooldowns and board. @world is not here for the same reason it is
 ## not in a save envelope: the host owns that container and mounts/saves it itself.
 ##
 ## Taken off the BAGS, which is what a save envelope is made of, rather than off the
-## envelope itself. The two used to be interchangeable; from design change 4.4 they are
-## not, because a property ADDRESS names its owner by gameId while the envelope stays keyed
-## by internal id (a save has to survive a rename). The bags carry the address, so reading
-## them is what keeps this snapshot and the live logger's lines in ONE path space - which
-## is the invariant the whole diff rests on.
+## envelope itself. The two aren't interchangeable, because a property ADDRESS names its
+## owner by gameId while a save keys some state differently. The bags carry the address, so
+## reading them is what keeps this snapshot and the live logger's lines in ONE path space,
+## which is what the whole diff rests on.
 static func snapshot_state(engine: StoryletEngine, flow: StoryletFlow) -> Dictionary:
 	var out := {}
 	# Shared under the flow's own: names are disjoint (shared XOR per-flow by
@@ -51,8 +50,8 @@ static func snapshot_state(engine: StoryletEngine, flow: StoryletFlow) -> Dictio
 	return out
 
 
-## The storylets path-provider adapter for non-property state (design 3.4):
-## one flow's turns / cooldowns / board, off its blob in the envelope.
+## The Storylets path-provider adapter for state that isn't a property: one
+## flow's turns, cooldowns and board, off its blob in the envelope.
 static func _extra_state(flow_save: Dictionary) -> Dictionary:
 	var out := {}
 	for box_id in flow_save.get("turns", {}):
@@ -64,10 +63,10 @@ static func _extra_state(flow_save: Dictionary) -> Dictionary:
 	return out
 
 
-## The storylets state logger: the kernel core mounted on the SHARED bags
-## (engine.list_bags()) and one flow's own (flow.list_bags()) - the same
-## prefixes, one path space, names disjoint - plus the flow's turns /
-## cooldowns / board adapter. Tracks the flow BY NAME, so load_game's
+## The Storylets state logger: the kernel core mounted on the SHARED bags
+## (engine.list_bags()) and one flow's own (flow.list_bags()), with the same
+## prefixes, one path space and names disjoint, plus the flow's turns,
+## cooldowns and board adapter. Tracks the flow BY NAME, so load_game's
 ## rebuild re-mounts on capture. opts: {"sink": Callable(String), "label":
 ## String}.
 static func create_state_logger(engine: StoryletEngine, flow: StoryletFlow, opts: Dictionary = {}) -> StoryletStateLogger:

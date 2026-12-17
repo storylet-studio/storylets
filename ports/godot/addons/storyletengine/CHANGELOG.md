@@ -4,6 +4,10 @@ All notable changes to Storylet Engine for Godot are documented here. The Storyl
 
 ## [Unreleased]
 
+### Changed
+
+- **The runtime's code is split into smaller files.** Nothing changes for your game, since the API, saves, and behaviour are the same. If you've changed a copy of the runtime yourself, the code you changed may now be in a different file. `docs/architecture.md` in the Storylets repository shows where each part lives.
+
 ## [1.1.2] - 2026-11-29
 
 ### Fixed

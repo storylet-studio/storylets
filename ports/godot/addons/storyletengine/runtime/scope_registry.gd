@@ -1,5 +1,5 @@
 @tool   # editor-reachable, like the shared source it wraps
-# StoryletScopeRegistry - this addon's NAME for the shared scope registry.
+# StoryletScopeRegistry: this addon's NAME for the shared scope registry.
 #
 # The implementation is expr/ports/godot/scope_registry.gd, vendored beside this file as
 # runtime/expr/scope_registry.gd and shared with Patterplay: one registry per game, holding
