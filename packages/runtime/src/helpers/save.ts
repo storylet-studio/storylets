@@ -2,8 +2,8 @@
 // Save-file plumbing over the .storyletsave file (storylets/savefile@1): the
 // HOST's file - the engine's envelope (storylets/save@3; @2 and @1 still read) plus,
 // when the host keeps one, its @world container. That is
-// "host saves its container once, each engine saves its own envelope"
-// (design/flows.md) folded into one file for the single-host case. These
+// "host saves its container once, each engine saves its own envelope",
+// folded into one file for the single-host case. These
 // helpers are the string boundary - a foreign or malformed blob throws
 // rather than corrupting a run.
 // ---------------------------------------------------------------------------
@@ -25,12 +25,8 @@ export function serializeState(engine: Engine, world?: PropertyBag): string {
  *
  * Four verbs, in Patterplay's pairing (`patter` play-helpers `save.ts`, and
  * the same in all four of its runtimes): saveState / loadState work on the
- * PARSED object, serializeState / deserializeState work on TEXT.
- *
- * This reference had a different shape until 2026-08-29 - `deserializeState`
- * parsed and did not restore, `loadState` took text - so one name meant two
- * things across the four Storylets runtimes, and neither matched the family.
- * Godot and Unreal already had Patter's shape; these two were brought to it.
+ * PARSED object, serializeState / deserializeState work on TEXT, so each
+ * name means the same thing in all four Storylets runtimes and in Patterplay.
  */
 export function saveState(engine: Engine, world?: PropertyBag): SaveFile {
   return {

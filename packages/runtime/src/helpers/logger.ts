@@ -1,7 +1,6 @@
 // ---------------------------------------------------------------------------
 // The storylets state logger: an ADAPTER over the kernel logger in
-// @wildwinter/scoperegistry (design/engine-runtimes.md 3.4 is the design of
-// record). The kernel does the work - push-based property logging on the
+// @wildwinter/scoperegistry. The kernel does the work - push-based property logging on the
 // PropertyBag audit hook, so a write logs the moment it lands, plus a diff of
 // everything that has no audit hook - and this supplies the two product-shaped
 // pieces: which bags to watch, and the non-property state (turns / cooldowns /

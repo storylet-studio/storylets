@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Live refresh (design/live-link.md): the game-side applier. The editor pushes
+// Live refresh: the game-side applier. The editor pushes
 // a freshly compiled bundle over the Live Link (createLiveLink's `onBundle`);
 // this swaps it in under the running engine through engine.hotSwap: a new
 // Engine over the new bundle, carrying the old one's run, on the same registry. The runtime's loadGame() already

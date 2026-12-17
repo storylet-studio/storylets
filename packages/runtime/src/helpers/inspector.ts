@@ -267,8 +267,8 @@ export function createPropertyInspector(engine: Engine, flow: Flow, opts: Proper
   // Copy and Clear - the JS rendering of the engine examiners' log panel.
   // Built twice: once for the RUN (every flow's events in one order, each line
   // naming its flow) and once for this flow's own. Both exist because a flow's
-  // log cannot show a story action in another flow moving shared state
-  // (design/shared-scarcity.md 8.2). Empty until the engine had the log option.
+  // log cannot show a story action in another flow moving shared state.
+  // Empty until the engine had the log option.
   const check = (text: string, onChange: (on: boolean) => void, cls: string): HTMLLabelElement => {
     const label = document.createElement("label");
     label.className = cls;

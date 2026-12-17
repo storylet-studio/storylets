@@ -188,7 +188,8 @@ function classMembers(src, className) {
   return members;
 }
 
-const engineSrc = read("packages/runtime/src/engine.ts");
+// The Engine, the Flow and the exported classes beside them, read as one.
+const engineSrc = ["engine.ts", "flow.ts", "types.ts"].map((f) => read(`packages/runtime/src/${f}`)).join("\n");
 const surface = new Map(); // member -> the object it lives on, for the report
 const note = (name, on) => { if (!surface.has(name)) surface.set(name, on); };
 

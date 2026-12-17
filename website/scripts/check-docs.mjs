@@ -197,8 +197,8 @@ for (const file of walk(dist, [".html"])) {
 // that lists verdicts in backticks has to list all of them, or say plainly that
 // it is showing only some.
 const repoRoot = join(root, "..");
-const engineSrc = readFileSync(join(repoRoot, "packages/runtime/src/engine.ts"), "utf8");
-const verdictBlock = engineSrc.slice(engineSrc.indexOf("export type TraceVerdict ="));
+const typesSrc = readFileSync(join(repoRoot, "packages/runtime/src/types.ts"), "utf8");
+const verdictBlock = typesSrc.slice(typesSrc.indexOf("export type TraceVerdict ="));
 const VERDICTS = [...verdictBlock.slice(0, verdictBlock.indexOf(";")).matchAll(/"([a-z-]+)"/g)].map((m) => m[1]);
 if (VERDICTS.length < 5) problems.push("check-docs could not read TraceVerdict from the runtime (the check is inert)");
 

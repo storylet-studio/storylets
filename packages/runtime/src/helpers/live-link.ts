@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Live Link (design/live-link.md): the game-side client.
+// Live Link: the game-side client.
 //
 // Joins a running game to Storyletter over a loopback WebSocket. Two things
 // travel on it: the flow's trace stream and board snapshots go UP, so the
@@ -193,7 +193,7 @@ export function createLiveLink(opts: LiveLinkOptions): LiveLink {
     if (closed || !sock || sock.readyState > OPEN) return;
     // After an attempt has failed, the editor is away: nothing queues until a
     // socket is open again, and the hello and boards stand in for what was
-    // missed (the 2026-08-29 fix, kept across retries).
+    // missed, across every retry.
     if (dropped && sock.readyState !== OPEN) return;
     queue.push(JSON.stringify(frame));
     // A cap for the CONNECTING window, where queueing is the point: the hello

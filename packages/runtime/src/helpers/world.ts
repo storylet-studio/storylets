@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // The host's container for a host scope, @world or any other the bundle
-// declares (design/flows.md; engine-runtimes.md 3.1).
+// declares.
 //
 // A host scope is the game's own state: the engine resolves it through a
 // resolver and NEVER saves it - "host saves its container once, each engine saves its
@@ -41,7 +41,7 @@ export interface WorldContainer {
  *
  *  The container is the GAME's state, so it WRITES - even a declaration
  *  carrying `writable: false`. That flag is the STORY's promise not to write
- *  the value (Reboot.md 10), and the engine keeps it where the story writes: an
+ *  the value, and the engine keeps it where the story writes: an
  *  outcome is refused against the engine's read-only table before it ever
  *  reaches this resolver. Enforcing it here as well refused the HOST too - the
  *  clock the game must move, the harness driving the value it is testing

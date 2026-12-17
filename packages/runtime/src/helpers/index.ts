@@ -1,6 +1,6 @@
-// @storylet-studio/runtime/helpers - the dev-experience layer over the pure
-// runtime (design/engine-runtimes.md 1: the split is purity, not
-// distribution; the runtime never touches the DOM or I/O, this does).
+// @storylet-studio/runtime/helpers: the development layer over the pure
+// runtime. The split is about purity, not distribution: the runtime never
+// touches the DOM or I/O, and these do.
 export { createKernelStateLogger, createStateLogger, snapshotState, diffState } from "./logger.js";
 export type { StateChange, StateLogger, StateLoggerAdapter, StateLoggerOptions, StateSnapshot } from "./logger.js";
 export { serializeState, deserializeState, saveState, loadState } from "./save.js";

@@ -1,11 +1,10 @@
 // ---------------------------------------------------------------------------
-// describeBundle - the bundle inspector's runtime half (design/engine-runtimes.md
-// section 2, piece 6).
+// describeBundle: the runtime half of the bundle inspector.
 //
 // A BUNDLE-level API, deliberately NOT a session method: it answers the
 // integrator's question - "I dropped a .storyletsc into my project, what may
 // my game code call?" - from the imported asset alone, with no session, no
-// state and no game running. That makes the boundary rule (design 4) visible:
+// state and no game running. That makes the boundary between game and engine visible:
 // hands are what deal() takes, tag groups + tags are what peek() criteria are
 // drawn from, declared properties are what expressions read and a host may
 // set. Card lists are deliberately absent: cards are the engine's business,
@@ -33,14 +32,14 @@ export interface BundleIdentity {
   project: string;
   /** content.version - the authored bundle version. */
   version: string;
-  /** content.hash - hash32 over the canonical source shards (schema 2.8). */
+  /** content.hash: hash32 over the canonical source shards. */
   hash: string;
   /** "full" | "stripped": whether authoring metadata (titles) survived. */
   metadata: string;
 }
 
 /** One hole this hand fills from a property rather than with a tag: the hand
- *  MOVES when that property is written (design/engine-server.md 4.6). `group`
+ *  MOVES when that property is written. `group`
  *  is the tag group's gameId, `from` the reference exactly as authored. */
 export interface MovableHole {
   group: string;
@@ -81,19 +80,19 @@ export interface TagGroupSummary {
 export interface BoxSummary {
   gameId: string;
   title?: string;
-  /** The box is on the project map (design/project-map-contract.md 3.7): it
+  /** The box is on the project map: it
    *  may name the map's group in peek criteria beside its own `tagGroups`,
    *  which list the box's OWN groups only. Absent is "not on the map". */
   usesMap?: true;
-  /** The only per-box ranking policy (Reboot 2.2). */
+  /** The only per-box ranking policy. */
   ranking: { specificity: boolean };
   /** Present on a box whose clock the GAME moves, so a play advances nothing:
    *  an integrator reading a bundle needs it to know which boxes their host
-   *  must tick. With `seconds`, a TIMED box (design/engine-server.md 4.8) and
+   *  must tick. With `seconds`, a TIMED box and
    *  how long one of its turns lasts; without, the game's own beat (a
    *  calendar). Absent is the ordinary box, whose clock a play moves. */
   turn?: { seconds?: number };
-  /** How many cards in this box are DURABLE (design/engine-server.md 4.2):
+  /** How many cards in this box are DURABLE:
    *  their `redraw: "never"` spend outlives the run, and a server has to lift
    *  and restore it. A count rather than a list, like every other number here:
    *  an integrator needs to know whether this box has any such cards at all,
@@ -117,7 +116,7 @@ export interface PropertySummary {
   default: ScalarValue;
   /** Enum / flags options, where declared. */
   values?: string[];
-  /** Declared DURABLE (design/engine-server.md 4.2): the value survives a run,
+  /** Declared DURABLE: the value survives a run,
    *  and a server lifts and restores it across one. The engine never reads it;
    *  it is reported because it is the difference between a value an integrator
    *  may reset and one somebody is going to expect back. Absent = run-scoped. */
@@ -126,7 +125,7 @@ export interface PropertySummary {
 }
 
 /** The scope a declaration block belongs to. `tag` declarations compose into
- *  @hand for any ask that binds the tag (schema 3.6). `host` is a host scope
+ *  @hand for any ask that binds the tag. `host` is a host scope
  *  other than @world (`@player`), its token the `owner`. */
 export type PropertyScopeKind = "world" | "host" | "story" | "box" | "deck" | "hand" | "tag";
 
@@ -146,7 +145,7 @@ export interface PropertyScopeSummary {
 }
 
 /**
- * The project map (design/project-map-contract.md 3.7): its group, which boxes
+ * The project map: its group, which boxes
  * are on it, and how much geometry the bundle carries.
  *
  * Counts rather than the geometry itself, which is the same judgement the rest
@@ -165,15 +164,15 @@ export interface MapSummary {
   /** Drawn zones in the carried geometry. */
   zones: number;
   backgrounds: number;
-  /** Box gameId -> placed hands standing on the map (design/engine-server.md
-   *  4.3): where the kiosks are. Only boxes with a site have a key. */
+  /** Box gameId -> placed hands standing on the map: where the kiosks are.
+   *  Only boxes with a site have a key. */
   sites: Record<string, number>;
 }
 
 /** What a bundle offers a host, read from the asset alone. */
 export interface BundleDescription {
   identity: BundleIdentity;
-  /** Orientation, not inventory: no card lists (Reboot 2.1). */
+  /** Orientation, not inventory: no card lists. */
   totals: {
     boxes: number;
     decks: number;
@@ -207,13 +206,13 @@ const summarise = (decls: readonly (PropertyDecl | HostScopeDecl)[]): PropertySu
   }));
 
 /** How many cards in a box are durable: the card's own flag, else its deck's
- *  (design/engine-server.md 4.2, the same inheritance `shared` has). */
+ *  (the same inheritance `shared` has). */
 const durableCardCount = (box: Box<Expression>): number =>
   box.decks.reduce((n, deck) =>
     n + deck.cards.filter((card) => (card.durable ?? deck.durable) === true).length, 0);
 
 /** A hand's declared @hand state: a template instance inherits its template's
- *  declarations, a standalone hand declares its own (schema 2.6) - the same
+ *  declarations, a standalone hand declares its own: the same
  *  rule the session's hand bags are built on. */
 const handDecls = (hand: Hand<Expression>, box: Box<Expression>): PropertyDecl[] => {
   if (hand.template !== undefined) {
@@ -251,11 +250,91 @@ const handSlots = (hand: Hand<Expression>, box: Box<Expression>): number | "unbo
 };
 
 /** Describe a compiled bundle: the callable surface of an imported asset, no
- *  session required (design/engine-runtimes.md 2, piece 6). Bundle order
- *  throughout; the same shape every runtime returns. */
+ *  session required. Bundle order throughout; the same shape every runtime
+ *  returns. */
 export function describeBundle(bundle: Bundle): BundleDescription {
-  const boxes: BoxSummary[] = [];
-  const hands: HandSummary[] = [];
+  const map = bundle.map;
+  const totals = { boxes: 0, decks: 0, cards: 0, hands: 0, templates: 0, tagGroups: 0 };
+  for (const box of bundle.boxes) {
+    totals.boxes += 1;
+    totals.decks += box.decks.length;
+    totals.cards += cardCount(box);
+    totals.hands += box.hands.length;
+    totals.templates += box.handTemplates.length;
+    totals.tagGroups += box.tagGroups.length;
+  }
+  if (map !== undefined) totals.tagGroups += 1;
+  return {
+    identity: {
+      schema: bundle.schema,
+      project: bundle.content.project,
+      version: bundle.content.version,
+      hash: bundle.content.hash,
+      metadata: bundle.metadata,
+    },
+    totals,
+    boxes: bundle.boxes.map(boxSummary),
+    hands: bundle.boxes.flatMap((box) => box.hands.map((hand) => handSummary(bundle, hand, box))),
+    properties: propertyScopes(bundle),
+    ...(map !== undefined ? {
+      map: {
+        group: effectiveGameId(map.group),
+        tags: map.group.tags.map((tag) => effectiveGameId(tag)),
+        boxes: bundle.boxes.filter((box) => box.usesMap === true).map((box) => effectiveGameId(box)),
+        zones: map.geometry?.zones.length ?? 0,
+        backgrounds: map.geometry?.backgrounds?.length ?? 0,
+        sites: Object.fromEntries(Object.entries(map.geometry?.sites ?? {}).map(([box, sites]) => [box, sites.length])),
+      },
+    } : {}),
+  };
+}
+
+const cardCount = (box: Box<Expression>): number => box.decks.reduce((n, deck) => n + deck.cards.length, 0);
+
+function boxSummary(box: Box<Expression>): BoxSummary {
+  return {
+    gameId: effectiveGameId(box),
+    ...(box.title !== undefined ? { title: box.title } : {}),
+    ...(box.usesMap === true ? { usesMap: true as const } : {}),
+    ranking: { specificity: box.ranking.specificity },
+    ...(box.turn !== undefined ? { turn: box.turn.seconds !== undefined ? { seconds: box.turn.seconds } : {} } : {}),
+    ...(durableCardCount(box) > 0 ? { durableCards: durableCardCount(box) } : {}),
+    tagGroups: box.tagGroups.map((group) => ({
+      gameId: effectiveGameId(group),
+      tags: group.tags.map((tag) => effectiveGameId(tag)),
+    })),
+    counts: {
+      decks: box.decks.length,
+      cards: cardCount(box),
+      hands: box.hands.length,
+      templates: box.handTemplates.length,
+      tagGroups: box.tagGroups.length,
+    },
+  };
+}
+
+function handSummary(bundle: Bundle, hand: Hand<Expression>, box: Box<Expression>): HandSummary {
+  const template = hand.template !== undefined
+    ? box.handTemplates.find((t) => t.id === hand.template)
+    : undefined;
+  const movable = movableHoles(bundle, hand, box);
+  return {
+    gameId: effectiveGameId(hand),
+    ...(hand.title !== undefined ? { title: hand.title } : {}),
+    box: effectiveGameId(box),
+    slots: handSlots(hand, box),
+    ...(template !== undefined ? { template: effectiveGameId(template) } : {}),
+    ...(movable.length > 0 ? { movable } : {}),
+  };
+}
+
+/** Every declaration block, in the order a flow lists its properties: the
+ *  host scopes (with an empty @world when the bundle declares none), story,
+ *  then each box's own, its decks', its hands' and its tags', then the project
+ *  map's zones, once and after every box, as the engine builds their bags. A
+ *  zone is a `tag` scope with no `box`, because it belongs to none. Empty
+ *  blocks are left out, except the host scopes and story. */
+function propertyScopes(bundle: Bundle): PropertyScopeSummary[] {
   const hosts = bundleHostScopes(bundle);
   const properties: PropertyScopeSummary[] = [
     ...(hosts.some((h) => h.token === "world") ? [] : [{ scope: "world" as const, owner: "", properties: [] }]),
@@ -266,54 +345,8 @@ export function describeBundle(bundle: Bundle): BundleDescription {
     })),
     { scope: "story", owner: "", properties: summarise(bundle.story.properties) },
   ];
-  const totals = { boxes: 0, decks: 0, cards: 0, hands: 0, templates: 0, tagGroups: 0 };
-
   for (const box of bundle.boxes) {
     const boxGameId = effectiveGameId(box);
-    const cards = box.decks.reduce((n, deck) => n + deck.cards.length, 0);
-    boxes.push({
-      gameId: boxGameId,
-      ...(box.title !== undefined ? { title: box.title } : {}),
-      ...(box.usesMap === true ? { usesMap: true as const } : {}),
-      ranking: { specificity: box.ranking.specificity },
-      ...(box.turn !== undefined ? { turn: box.turn.seconds !== undefined ? { seconds: box.turn.seconds } : {} } : {}),
-      ...(durableCardCount(box) > 0 ? { durableCards: durableCardCount(box) } : {}),
-      tagGroups: box.tagGroups.map((group) => ({
-        gameId: effectiveGameId(group),
-        tags: group.tags.map((tag) => effectiveGameId(tag)),
-      })),
-      counts: {
-        decks: box.decks.length,
-        cards,
-        hands: box.hands.length,
-        templates: box.handTemplates.length,
-        tagGroups: box.tagGroups.length,
-      },
-    });
-    totals.boxes += 1;
-    totals.decks += box.decks.length;
-    totals.cards += cards;
-    totals.hands += box.hands.length;
-    totals.templates += box.handTemplates.length;
-    totals.tagGroups += box.tagGroups.length;
-
-    for (const hand of box.hands) {
-      const template = hand.template !== undefined
-        ? box.handTemplates.find((t) => t.id === hand.template)
-        : undefined;
-      const movable = movableHoles(bundle, hand, box);
-      hands.push({
-        gameId: effectiveGameId(hand),
-        ...(hand.title !== undefined ? { title: hand.title } : {}),
-        box: boxGameId,
-        slots: handSlots(hand, box),
-        ...(template !== undefined ? { template: effectiveGameId(template) } : {}),
-        ...(movable.length > 0 ? { movable } : {}),
-      });
-    }
-
-    // The property scopes, in the session's store order: box, decks, hands,
-    // tags. Empty declaration blocks are dropped (nothing to read or set).
     const push = (scope: PropertyScopeKind, owner: string, decls: PropertyDecl[], group?: string): void => {
       if (decls.length === 0) return;
       properties.push({
@@ -330,10 +363,6 @@ export function describeBundle(bundle: Bundle): BundleDescription {
       }
     }
   }
-
-  // The project map's zones, ONCE and after every box, whichever boxes use
-  // them: the same order the engine's value bags are built in. A `tag` scope
-  // with no `box`, because a zone belongs to none.
   const map = bundle.map;
   if (map !== undefined) {
     const group = effectiveGameId(map.group);
@@ -341,30 +370,6 @@ export function describeBundle(bundle: Bundle): BundleDescription {
       const decls = tag.properties ?? [];
       if (decls.length > 0) properties.push({ scope: "tag", owner: effectiveGameId(tag), group, properties: summarise(decls) });
     }
-    totals.tagGroups += 1;
   }
-
-  return {
-    identity: {
-      schema: bundle.schema,
-      project: bundle.content.project,
-      version: bundle.content.version,
-      hash: bundle.content.hash,
-      metadata: bundle.metadata,
-    },
-    totals,
-    boxes,
-    hands,
-    properties,
-    ...(map !== undefined ? {
-      map: {
-        group: effectiveGameId(map.group),
-        tags: map.group.tags.map((tag) => effectiveGameId(tag)),
-        boxes: bundle.boxes.filter((box) => box.usesMap === true).map((box) => effectiveGameId(box)),
-        zones: map.geometry?.zones.length ?? 0,
-        backgrounds: map.geometry?.backgrounds?.length ?? 0,
-        sites: Object.fromEntries(Object.entries(map.geometry?.sites ?? {}).map(([box, sites]) => [box, sites.length])),
-      },
-    } : {}),
-  };
+  return properties;
 }

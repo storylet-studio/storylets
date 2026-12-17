@@ -10,11 +10,10 @@
 // these pure helpers do that resolution once rather than in every game.
 //
 // Patter's gameData helpers (gameDataFields, gameDataValue, effectiveGameData)
-// are the same idea, by the same rule (patterkit design/family-parity-2026-10.md
-// item 7), and every Storylet Engine runtime carries these four.
+// are the same idea, by the same rule, and every Storylet Engine runtime
+// carries these four.
 //
-// Extension values follow the same rule (patterkit design/proposals/
-// patter-storylet-extensions.md, "At runtime"): raw on the node, declarations
+// Extension values follow the same rule: raw on the node, declarations
 // with every default resolved in the bundle, and the SAME two helpers fill
 // them in, given `extensionDecls`. `extensionsOf` reads the values of a node
 // no view carries (a deck, a hand, a tag), by the address a game already uses.
@@ -52,8 +51,7 @@ export function fieldValue<V = ScalarValue>(
   if (values !== undefined && own(values, name)) return values[name];
   // The declaration's own default is the bundle's, shared by every card that
   // leaves the field out: a structured one is handed out as a copy, or a game
-  // changing it would change it for all of them (the hands-on review, 2026-10,
-  // foundation 6).
+  // changing it would change it for all of them.
   const fallback = decls.find((f) => f.name === name)?.default;
   return fallback !== null && typeof fallback === "object" ? structuredClone(fallback) : fallback;
 }
@@ -90,7 +88,7 @@ export function extensionDecls(bundle: Pick<Bundle, "extensions">, extension: st
  */
 export function extensionsOf(bundle: Pick<Bundle, "boxes" | "map" | "extensions">, kind: string, address = ""): NodeExtensions {
   // The node's values themselves, read-only by contract, as the engine's views
-  // hand them out (a family ruling, 2026-10-28): the record round them is new.
+  // hand them out, as Patterplay does: the record round them is new.
   const values = (node: { extensions?: NodeExtensions } | undefined): NodeExtensions => ({ ...(node?.extensions ?? {}) });
   const [first, second] = address.includes("/") ? [address.slice(0, address.indexOf("/")), address.slice(address.indexOf("/") + 1)] : [address, undefined];
   const named = <T extends { id: string; gameId?: string }>(items: readonly T[], name: string): T | undefined =>

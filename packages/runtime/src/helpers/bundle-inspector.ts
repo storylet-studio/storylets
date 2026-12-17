@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// The bundle inspector, JS idiom (design/engine-runtimes.md 2, piece 6).
+// The bundle inspector, JS idiom.
 //
 // describeBundle() IS the JS half of the parity member - JS has no engine
 // asset pipeline to hang an editor view off - so this is the optional DOM
@@ -39,8 +39,8 @@ const showVal = (v: ScalarValue | undefined): string =>
   v === undefined ? "<unset>" : JSON.stringify(v);
 
 /** "name: type = default", plus enum/flags options where declared, plus
- *  "(durable)" where the declaration says the value outlives a run
- *  (design/engine-server.md 4.2). Nothing is added for the ordinary
+ *  "(durable)" where the declaration says the value outlives a run.
+ *  Nothing is added for the ordinary
  *  run-scoped property: that is what a property is. */
 export function formatPropertySummary(p: PropertySummary): string {
   const options = p.values !== undefined && p.values.length > 0 ? ` [${p.values.join(", ")}]` : "";
@@ -175,7 +175,7 @@ export function createBundleInspector(
   line(countsBody, `boxes ${totals.boxes} - decks ${totals.decks} - cards ${totals.cards}`);
   line(countsBody, `hands ${totals.hands} - templates ${totals.templates} - tag groups ${totals.tagGroups}`);
   for (const box of description.boxes) {
-    // A timed box says its unit here (design/engine-server.md 4.8), because
+    // A timed box says its unit here, because
     // this is the line an integrator reads to find out what their host has to
     // tick. Nothing is added for an ordinary box: the answer "a turn is a
     // play" belongs in the docs, not on every line of every bundle.

@@ -56,6 +56,8 @@ const SURFACES = {
     label: "JS (packages/runtime, its helpers, + scoperegistry kernel)",
     files: [
       "packages/runtime/src/engine.ts",
+      "packages/runtime/src/flow.ts",
+      "packages/runtime/src/types.ts",
       "packages/runtime/src/helpers/world.ts",
       "packages/runtime/src/describe.ts",
       "packages/runtime/src/version.ts",

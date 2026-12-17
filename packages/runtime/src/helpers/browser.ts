@@ -5,7 +5,7 @@
 //
 // Built by this package rather than the runtime because this is the one
 // package that depends on both: the runtime cannot bundle the helpers without
-// bundling itself twice. The export names of the two do not overlap (checked
-// 2026-09-04), so `export *` from each is exact.
+// bundling itself twice. The export names of the two don't overlap, so
+// `export *` from each is exact.
 export * from "@storylet-studio/runtime";
 export * from "./index.js";
