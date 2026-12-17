@@ -1,7 +1,6 @@
 // ---------------------------------------------------------------------------
-// The engine review of 2026-10-06 (design/engine-review-2026-10.md in the
-// workshop): the host-API half, which the corpus cannot reach. The behaviour
-// rulings (A to G) are corpus cases; these are the trace handler rule (F), the
+// The host-API half of the engine's rules, which the corpus cannot reach (the
+// behaviour itself is in corpus cases): how trace handlers are held, the
 // prototype hole in @hand and @deck, the typed error, a play that puts back
 // what it wrote when a later write is refused as it lands, and hotSwap's
 // project message.
@@ -19,7 +18,7 @@ const bundle = expandBundle({
   hands: [{ id: "h_q", rule: {} }],
 });
 
-describe("trace handlers (ruling F)", () => {
+describe("trace handlers", () => {
   it("a handler subscribed twice hears each event once, and one unsubscribe removes it", () => {
     const flow = new Engine(bundle).openFlow("main");
     const heard: string[] = [];
@@ -130,7 +129,7 @@ describe("StoryletError", () => {
   });
 });
 
-describe("a play is all-or-nothing (ruling B), past the checks", () => {
+describe("a play is all-or-nothing, past the checks", () => {
   it("a write refused as it lands puts back what the earlier writes replaced", () => {
     // Another engine's read-only property: the registry refuses it only when
     // the write lands, after the play's @box write has.

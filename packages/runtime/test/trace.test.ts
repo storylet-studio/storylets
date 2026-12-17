@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// The deal/play trace (schema 5): per-card ask verdicts with ranking keys,
+// The deal and play trace: per-card ask verdicts with ranking keys,
 // evictions, plays, routed writes, and eval-error diagnostics. The verb is
 // the event type (a peek is distinguishable from a deal when reading a
 // session back). The trace is tooling surface, not corpus surface (it is the
@@ -65,7 +65,7 @@ describe("the deal/play trace", () => {
     expect(events.find((e) => e.type === "play")).toMatchObject({ card: "hero", outcome: "go", turn: 1 });
     const writes = events.filter((e): e is Extract<TraceEvent, { type: "write" }> => e.type === "write");
     expect(writes).toMatchObject([
-      { target: "@hand.danger", path: "value.docks.danger", value: 1 },   // routed to the zone (schema 3.6)
+      { target: "@hand.danger", path: "value.docks.danger", value: 1 },   // routed to the zone
       { target: "@story.gold", path: "story.gold", value: 1 },
     ]);
   });

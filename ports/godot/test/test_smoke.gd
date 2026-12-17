@@ -19,7 +19,7 @@ func _check(name: String, ok: bool, detail: String = "") -> void:
 		printerr("FAIL %s%s" % [name, (": " + detail) if detail != "" else ""])
 
 
-## Lifetimes (2026-10-06). An engine owned its flows and every flow held its
+## Lifetimes. An engine once owned its flows and every flow held its
 ## engine, and each flow cached host functions whose lambdas held the flow: two
 ## reference cycles, so no engine or flow was ever freed. Every live-bundle swap
 ## kept the old engine, bundle and all, for the life of the game. Each case
@@ -47,7 +47,7 @@ func _lifetime(bundle: Dictionary) -> void:
 
 	# A game's handler that reads its own flow holds that flow. A closed flow lets
 	# go of its handlers, so the loop breaks whether the game closes the flow or
-	# drops the engine (2026-10-06; until then the flow and its bags never went).
+	# drops the engine.
 	_check("a flow whose own handler holds it is freed once closed and dropped",
 		_self_held_flow(bundle, true).get_ref() == null)
 	_check("and once its engine is dropped", _self_held_flow(bundle, false).get_ref() == null)
@@ -125,7 +125,7 @@ class _Caught extends Logger:
 ## A closed flow's list verbs refused nothing and answered from its stale
 ## bags, where every other verb push_errors and returns its empty shape; and
 ## play() returned a bad reference without pushing it, where outcomes() pushes
-## the same resolve (2026-10-06).
+## the same resolve.
 func _refusals(bundle: Dictionary) -> void:
 	var engine := StoryletEngine.create(bundle, {"seed": 7})
 	var flow := engine.open_flow("main")
@@ -151,7 +151,7 @@ func _refusals(bundle: Dictionary) -> void:
 	_check("a flow's id is read-only", flow.id == "main", flow.id)
 
 
-## Refusals the game can see (a family ruling, 2026-10-28, as Patterplay's): a
+## Refusals the game can see, as Patterplay's are: a
 ## setter returns its refusal, a call that returns something else keeps it for
 ## last_error(), and the next call that succeeds clears it, on the flow and on
 ## the engine alike.
@@ -221,7 +221,7 @@ func _last_errors(bundle: Dictionary) -> void:
 	OS.remove_logger(caught)
 
 
-## Ruling F (2026-10-06), a host API, so checked per runtime rather than in the
+## Trace handlers, a host API, so checked per runtime rather than in the
 ## corpus: the same handler subscribed twice is registered once, and delivery is
 ## from a copy, so a subscribe during an event is heard from the next one.
 func _handlers(bundle: Dictionary) -> void:
@@ -253,7 +253,7 @@ func _handlers(bundle: Dictionary) -> void:
 
 
 ## The LoadReport reaches the host from both helpers that used to drop it, and
-## a save writes whole numbers as JS does (2026-10-06).
+## a save writes whole numbers as JS does.
 func _reports_and_bytes(bundle: Dictionary, saved: String) -> void:
 	var whole := RegEx.create_from_string("[0-9]\\.0[,\\n\\]}]")
 	_check("a save writes whole numbers as JS does (3, not 3.0)", whole.search(saved) == null,
@@ -269,7 +269,7 @@ func _reports_and_bytes(bundle: Dictionary, saved: String) -> void:
 		and (live["report"] as Dictionary).has("exact"), str(live.keys()))
 
 
-## The save helpers' @world order (2026-10-28, foundation 7 left open), as
+## The save helpers' @world order, as
 ## the runtime helpers' save.test.ts has it: given the host's world, load_state puts the
 ## saved one in BEFORE the engine checks the hand it restores, so a card gated on
 ## it stays; without it the check reads the game's own world and drops the card;
@@ -308,7 +308,7 @@ func _world_before_load() -> void:
 	_check("a save for another project is refused, and the world is as it was", refused == null and kept["night"] == false, str(kept))
 
 
-## Durable state as a feature (ruling H, 2026-10-06): the host API's edges the
+## Durable state as a feature: the host API's edges the
 ## corpus cannot reach, as the JS runtime's durable.test.ts has them. The shape of
 ## a half as a game stores it, the refusals made before anything moves, a memory
 ## loaded into an engine that is not fresh. The bundle is the corpus's own
@@ -466,7 +466,7 @@ func _durable_halves() -> void:
 
 
 ## A run that has spent every one-shot and moved every durable value.
-## Host scopes like Patter's (ruled 2026-10-28): what the corpus can't say, as
+## Host scopes like Patter's: what the corpus can't say, as
 ## the JS runtime's host-scopes.test.ts has it. The corpus pins self-backing a
 ## second scope, binding one through "host_scopes", the wrong-case report, an
 ## opaque scope and a scope-level `writable: false`; the retired option key,
@@ -642,7 +642,7 @@ func _initialize() -> void:
 		hook_engine.open_flow("main")   # replacing an EMPTY flow is routine: no call
 		_check("on_replaced_flow is silent when nothing was held", hook_hits.size() == 1, str(hook_hits))
 
-	# The bundle inspector (design/engine-runtimes.md 2, piece 6): a
+	# The bundle inspector: a
 	# bundle-level API with no corpus family of its own. Hold it to the two
 	# contracts that could silently drift - the criteria surface it advertises
 	# must be the criteria peek() accepts, and its property scopes must be the
@@ -659,7 +659,7 @@ func _initialize() -> void:
 	# including the "zone" group both of this demo's boxes declare.
 	# A throwaway session for the probes: a peek shuffles tie runs, so it
 	# advances the PRNG - the smoke's own deal below must not be perturbed.
-	# A bundle with a PROJECT MAP (design/project-map-contract.md 2.1): one zone
+	# A bundle with a PROJECT MAP: one zone
 	# group above the boxes, which the village opts in to, plus the geometry a
 	# build carries under `export.map`. The corpus pins the dealing; this is
 	# where the inspector's half and the inert geometry get executed.

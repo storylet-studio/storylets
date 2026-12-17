@@ -1,6 +1,5 @@
 // A condition the engine cannot evaluate counts as false, and the game hears of
-// it through onError whether or not anything is tracing (the hands-on review,
-// 2026-10, foundation 5). The corpus pins the report with a runner that also
+// it through onError whether or not anything is tracing. The corpus pins the report with a runner that also
 // traces; this is the half it cannot reach: tracing off, and the default.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expandBundle } from "@storylet-studio/conformance";

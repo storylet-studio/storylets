@@ -1,4 +1,4 @@
-// One registry per game (patterkit design/one-registry-handover.md).
+// One registry per game.
 //
 // The engine registers every property bag that declares something in the
 // game's ScopeRegistry: the shared @story under `story`, every other bag under
@@ -100,8 +100,8 @@ describe("one registry per game: the Storylet Engine", () => {
     expect(JSON.parse(JSON.stringify(restored.saveGame()))).toEqual(save);
   });
 
-  // The corpus pins that a flow replaced in place saves the bytes a load would
-  // (2026-10-01). These pin the two edges the corpus cannot reach: a save
+  // The corpus pins that a flow replaced in place saves the bytes a load would.
+  // These pin the two edges the corpus cannot reach: a save
   // written in the old, drifted order still loads, and a standalone hotSwap
   // after a replace writes the same bytes as a load of that run.
   describe("the registry section is written in flow order, whatever the history", () => {
@@ -299,7 +299,7 @@ describe("one registry per game: the Storylet Engine", () => {
 // A game that loads its own registry refits it (`{ refit: true }`): a saved value
 // that no longer fits its declaration goes back to its default. The engine takes
 // its own share of those as its bags claim them and tells the game through
-// onRefit, Patterplay's hook (ruling 3, 2026-10-28); another engine's stay for it.
+// onRefit, as Patterplay does; another engine's stay for it.
 describe("onRefit: the registry's refits, this engine's share", () => {
   const moods = (values: string[]) => expandBundle({
     story: [{ name: "mood", type: "enum", values, default: "calm" }],

@@ -131,7 +131,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             foreach (var f in oneRegistry.Failures) { _fails++; Console.Error.WriteLine($"  FAIL [one registry] {f}"); }
             Console.WriteLine($"one registry: {oneRegistry.Passed}/{oneRegistry.Total}");
 
-            // Durable state from the game's side (ruling H): the port of the JS
+            // Durable state from the game's side: the port of the JS
             // runtime's durable.test.ts (the wire text of a half, the refusals,
             // a memory loaded into an engine that is not fresh).
             var durable = Durable.Run();
@@ -460,10 +460,9 @@ namespace StoryletStudio.StoryletEngine.TestHost
         // -- shared scripted/peek plumbing ------------------------------------------
 
         /// <summary>Direct store writes for setup and setState: story/world are
-        /// single bags; box/deck/hand/value are keyed by the owner's GAMEID
-        /// (design/engine-server.md 4.4). The internal id is still accepted on
-        /// input for this release and raises a diagnostic; it is refused after
-        /// the next lockstep release, in every scope including "value". A
+        /// single bags; box/deck/hand/value are keyed by the owner's GAMEID.
+        /// The internal id is still accepted on input for this release and raises a
+        /// diagnostic; it is refused after the next lockstep release, in every scope including "value". A
         /// "value" key is the tag's gameId where one tag in the bundle carries
         /// it, and the box-qualified "&lt;boxGameId&gt;/&lt;tagGameId&gt;"
         /// otherwise: two boxes may each name a tag "docks", so the short form
@@ -513,7 +512,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             }
         }
 
-        /// <summary>"turn.&lt;boxId&gt;" reads that box's clock (schema 3.4);
+        /// <summary>"turn.&lt;boxId&gt;" reads that box's clock;
         /// everything else is a property path.</summary>
         private static ExprValue ReadState(Flow session, string path)
         {
@@ -605,7 +604,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             return "{" + string.Join(",", parts) + "}";
         }
 
-        // -- the load report (design/engine-server.md 4.9) --------------------------
+        // -- the load report ---------------------------------------------------------
         //
         // A report's lists are compared as SORTED lists of canonical strings, not
         // as objects: key order in a struct is not a contract, and four runtimes
@@ -771,7 +770,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
 
         /// <summary>Build a session, apply setup, peek, check the ordered list -
         /// then peek AGAIN and require the identical list: a peek registers
-        /// nothing and asking twice is free (schema 3.5).</summary>
+        /// nothing and asking twice is free.</summary>
         private static int RunPeek(JArray cases)
         {
             int pass = 0;
@@ -813,8 +812,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
 
         // -- load ---------------------------------------------------------------------
 
-        /// <summary>A bundle the engine must REFUSE at construction
-        /// (design/project-map-contract.md 3.8): building the engine must throw,
+        /// <summary>A bundle the engine must REFUSE at construction: building the engine must throw,
         /// and the refusal must contain every expected string. The bundle is
         /// parsed first, as a host's would be; only the construction may
         /// refuse it. A bundle that is not an object at all (JSON null, corpus
@@ -860,7 +858,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             return pass;
         }
 
-        // -- the bundle inspector (design/engine-runtimes.md 2, piece 6) --------------
+        // -- the bundle inspector ----------------------------------------------------
 
         /// <summary>describeBundle is a bundle-level API with no corpus family of
         /// its own (it reports the bundle's declared shape, not dealing
@@ -869,8 +867,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
         /// criteria Peek() accepts, and its property scopes must be the static
         /// twin of the session's ListProperties() - same names, same order. Run
         /// over the first peek case's bundle.</summary>
-        /// <summary>The project map through DescribeBundle
-        /// (design/project-map-contract.md 3.7), the port of the JS runtime's
+        /// <summary>The project map through DescribeBundle, the port of the JS runtime's
         /// "describeBundle and the project map" tests. Not in the corpus:
         /// DescribeBundle is session-less and each runtime pins it in its own
         /// checks. Built in the shape of the conformance PROJECT SCAFFOLD: group
@@ -995,7 +992,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
                     && g.Zones[0].Polygon[2].X == 4 && g.Zones[0].Polygon[2].Y == 3, "the polygon did not survive the parse")) return 0;
                 if (!Check(g.Backgrounds.Count == 1 && g.Backgrounds[0].File == "assets/plan.png" && g.Backgrounds[0].Opacity == 0.6,
                     "the picture did not survive the parse")) return 0;
-                // The placed hands (design/engine-server.md 4.3), per box: a
+                // The placed hands, per box: a
                 // position is content in a physical experience.
                 var sites = g.Sites.GetOrDefault("box");
                 if (!Check(g.Sites.Count == 1 && sites != null && sites.Count == 1 && sites[0].Hand == "elder"
@@ -1015,7 +1012,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             }
         }
 
-        /// <summary>Ruling F (engine review 2026-10): trace handlers fire once
+        /// <summary>Trace handlers fire once
         /// each, from a snapshot. Host API, so a check here rather than a corpus
         /// case, the same three questions on the flow's tap and the engine's:
         /// the same handler subscribed twice is called once (and either
@@ -1084,12 +1081,11 @@ namespace StoryletStudio.StoryletEngine.TestHost
             {
                 failures.Add(ex.Message);
             }
-            foreach (var f in failures) Fail("trace handlers", "ruling F", f);
+            foreach (var f in failures) Fail("trace handlers", "once each", f);
             return failures.Count == 0 ? 1 : 0;
         }
 
-        /// <summary>A deal reuses its working state from the last one (the
-        /// allocation pass, 2026-10-28), so a peek a trace handler or OnError
+        /// <summary>A deal reuses its working state from the last one, so a peek a trace handler or OnError
         /// makes from INSIDE a deal must not touch the outer deal's: thirty
         /// deals of every scripted bundle, with a handler and OnError that peek
         /// every box on each event and error, deal exactly as thirty without
@@ -1265,9 +1261,9 @@ namespace StoryletStudio.StoryletEngine.TestHost
         /// `writable: false` world property refuses a story write, takes a host one,
         /// and still reports itself read-only to an examiner. Hand-built
         /// ScopeDeclarations (the expr corpus's old registry family, whose cases are
-        /// the registry corpus now) never reached this, and until
-        /// 2026-09-05 PropertyDecl.Writable SHADOWED ScopeDeclaration.Writable: the
-        /// loader filled one field, the bag read the other, and Unity's bag refused
+        /// the registry corpus now) never reached this, and
+        /// PropertyDecl.Writable once SHADOWED ScopeDeclaration.Writable: the loader
+        /// filled one field, the bag read the other, and Unity's bag refused
         /// nothing at all.</summary>
         static List<string> RunLoadedDeclWritable(JObject bundleJson)
         {

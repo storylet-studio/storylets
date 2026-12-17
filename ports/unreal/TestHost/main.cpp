@@ -31,9 +31,9 @@
 #include "Storylets/JsonParse.h"
 #include "Storylets/Save.h"
 // Compiled by nothing else: the state logger is a full parity member in four
-// runtimes, and until 2026-08-29 the only build that touched this header was a
-// full UE compile - which is how a save-shape change reached it uncaught. The
-// cheap gate compiles it now, and runSave gives it one real call.
+// runtimes, and with only a full UE compile touching this header a save-shape
+// change once reached it uncaught. The cheap gate compiles it, and runSave
+// gives it one real call.
 #include <map>
 #include <optional>
 #include "Storylets/StateLogger.h"
@@ -166,7 +166,7 @@ static void applyState(Flow& session, const JsonValue& selector)
     }
 }
 
-/** "turn.<boxId>" reads that box's clock (schema 3.4); everything else is a
+/** "turn.<boxId>" reads that box's clock; everything else is a
  *  property path. */
 static StoryletValue readState(Flow& session, const std::string& path)
 {
@@ -345,7 +345,7 @@ static int runSpecificity(const JsonValue& cases)
 
 /** Build a session, apply setup, peek, check the ordered list - then peek
  *  AGAIN and require the identical list: a peek registers nothing and asking
- *  twice is free (schema 3.5). */
+ *  twice is free. */
 static int runPeek(const JsonValue& cases)
 {
     int pass = 0;
@@ -396,7 +396,7 @@ static int runPeek(const JsonValue& cases)
 /** Construct the engine from the case's bundle: the construction must be
  *  refused (a throw, this runtime's construction-refusal channel), and the
  *  refusal must contain every expectRefused string
- *  (design/project-map-contract.md 3.8; runner.ts runLoadCase). */
+ *  (as runner.ts runLoadCase does). */
 static int runLoad(const JsonValue& cases)
 {
     int pass = 0;
@@ -451,7 +451,7 @@ static std::string mapped(const std::unordered_map<std::string, std::string>& na
     return it != names.end() ? it->second : id;
 }
 
-// -- the load report (design/engine-server.md 4.9) ----------------------------------
+// -- the load report ----------------------------------------------------------------
 //
 // A report's lists are compared as SORTED lists of canonical strings, not as
 // structs: field order is not a contract, and four runtimes have four idioms for
@@ -698,9 +698,8 @@ static bool needsFlow(const std::string& kind)
 // The `scribble` op (corpus version 17; fields only from version 22): a
 // careless host defacing, in place, the fields the engine handed it. The
 // asserts after it must still read the bundle's values, since a host's fields
-// are a copy (the hands-on review, 2026-10, foundation 6). Extension values
-// are not touched: they are read-only by contract and handed out uncopied (a
-// family ruling, 2026-10-28). Mirrors scribbleView / scribbleMap in the JS
+// are a copy. Extension values are not touched: they are read-only by contract
+// and handed out uncopied, as Patterplay hands them out. Mirrors scribbleView / scribbleMap in the JS
 // reference runner.
 
 /** A field map: a flags value is the one nested list a field can hold. Nested
@@ -1726,7 +1725,7 @@ static std::vector<std::string> runScriptedCase(const JsonValue& c)
     return failures;
 }
 
-// Read-only @world with a HOST resolver bound (Reboot.md 10). The corpus case of
+// Read-only @world with a HOST resolver bound. The corpus case of
 // this name pins the self-backed path, where @world is the engine's stand-in bag:
 // it keeps the declaration, and the host's own surface writes past it with the
 // kernel's host flag. A game that binds its own resolver takes the engine's writes
@@ -1808,7 +1807,7 @@ static int runScripted(const JsonValue& cases)
     return pass;
 }
 
-// -- the bundle inspector (design/engine-runtimes.md 2, piece 6) ---------------------
+// -- the bundle inspector -----------------------------------------------------------
 //
 // describeBundle is a bundle-level API with no corpus family of its own (it
 // reports the bundle's declared shape, not dealing behaviour). This check holds
@@ -2028,7 +2027,7 @@ static int runDescribe(const JsonValue& cases)
 // -- a bundle with the project map ---------------------------------------------------
 //
 // describeBundle is session-less, so each runtime pins its project map summary
-// in its own describe tests (design/project-map-contract.md 3.7); this is the
+// in its own describe tests; this is the
 // C++ twin of packages/runtime/test/describe-bundle.test.ts. The geometry is
 // inert payload the corpus cannot observe, which would otherwise leave its
 // parse path compiled and never executed, so it arrives here too.
@@ -2096,7 +2095,7 @@ static int runDescribeMaps()
         if (g.zones[0].polygon[2].x != 4 || g.zones[0].polygon[2].y != 3) return bad("a point moved");
         if (g.backgrounds.size() != 1 || g.backgrounds[0].file != "assets/plan.png") return bad("the picture lost its path");
         if (g.backgrounds[0].opacity != 0.6) return bad("opacity lost");
-        // The placed hands (design/engine-server.md 4.3), keyed by box: sites
+        // The placed hands, keyed by box: sites
         // stay per box, because a hand belongs to one box.
         const std::vector<MapSite>* sites = g.sites.get("box");
         if (g.sites.size() != 1 || !sites || sites->size() != 1) return bad("the sites did not parse");
@@ -2314,7 +2313,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
 
     // A game's handler that reads its own flow holds that flow's shared_ptr. A
     // closed flow lets go of its handlers, so the loop breaks whether the game
-    // closes the flow or the engine goes (2026-10-06; until then it never did).
+    // closes the flow or the engine goes.
     auto selfHeld = [](bool close)
     {
         std::weak_ptr<Flow> weak;
@@ -2398,7 +2397,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
         if (parsed.prng != 4294967295u) out.push_back("-1 read back as " + std::to_string(parsed.prng));
         return out;
     });
-    checks.emplace_back("a write only the landing can refuse puts back what had landed (ruling B)", []
+    checks.emplace_back("a write only the landing can refuse puts back what had landed ", []
     {
         std::vector<std::string> out;
         // The game's @world says alarm is read-only, which the bundle does not:
@@ -2423,7 +2422,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
         return out;
     });
 
-    checks.emplace_back("the same handler identity subscribed twice hears each event once (ruling F)", []
+    checks.emplace_back("the same handler identity subscribed twice hears each event once", []
     {
         static int heard = 0;
         heard = 0;
@@ -2456,7 +2455,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
         deserializeState(fresh, text);   // and without one, as before
         return out;
     });
-    // The save helpers' @world order (2026-10-28, foundation 7 left open), as
+    // The save helpers' @world order, as
     // the runtime helpers' save.test.ts has it: beforeLoad hands the host the saved
     // world BEFORE the engine checks the hand it restores, so a card gated on it
     // stays; without it the check reads the game's own world and drops the card.
@@ -2496,7 +2495,7 @@ static std::vector<std::pair<std::string, std::function<std::vector<std::string>
     return checks;
 }
 
-/** Durable halves (ruling H, 2026-10-06): the JS durable.test.ts, ported. The
+/** Durable halves: the JS durable.test.ts, ported. The
  *  corpus pins what the durable verbs carry and what a load reports; these are
  *  the host API's edges a script cannot reach: the shape of a half as a game
  *  stores it, the refusals made before anything moves, a memory loaded into an
@@ -2850,8 +2849,8 @@ int main(int argc, char** argv)
         std::cout << "live-link reconnects: " << reconnectPassed << "/" << reconnect.size() << "\n";
         std::cout << "one registry per game: " << oneRegistry.passed << "/" << oneRegistry.total << "\n";
         std::cout << "kernel errors reach the game as the engine's own: " << kernelErrors.passed << "/" << kernelErrors.total << "\n";
-        std::cout << "port fixes (engine review 2026-10): " << portFixes << "/" << portFixTotal << "\n";
-        std::cout << "durable halves (ruling H): " << durablePassed << "/" << durable.size() << "\n";
+        std::cout << "port fixes: " << portFixes << "/" << portFixTotal << "\n";
+        std::cout << "durable halves: " << durablePassed << "/" << durable.size() << "\n";
         std::cout << "versions, whether a Storylet Engine version is in a range: " << vr << "/" << versionsArr->arr.size() << "\n";
 
         // The expr parity corpus sits beside ours, vendored from ../expr.

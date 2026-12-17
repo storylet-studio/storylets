@@ -119,8 +119,8 @@ func _process(_delta: float) -> bool:
 				_check("it opens on the current stage", ob.selected == 1,
 					"selected=%d, expected 1 (noon)" % ob.selected)
 				# ...and FOLLOWS the story, as an enum row does: the refresh redraws
-				# a quality's dropdown from the flow's current value. It skipped
-				# qualities until 2026-10-06, so the row kept its first stage.
+				# a quality's dropdown from the flow's current value. It once skipped
+				# qualities, so the row kept its first stage.
 				# Alone, because open_flow("alice") above replaced the flow the
 				# panel's own rows read, and the panel's tick rebuilds those first.
 				var reset := Button.new()
@@ -133,7 +133,7 @@ func _process(_delta: float) -> bool:
 				_panel._value_widgets = rows
 				reset.free()
 			# Asked for directly, so never in the tree: freed here, or it and its
-			# popup outlive the test (97 objects at exit until 2026-10-06).
+			# popup outlive the test (it once left 97 objects at exit).
 			w.free()
 			StoryletDebug.unregister(_engine)
 		_:

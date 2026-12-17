@@ -1,4 +1,4 @@
-// One registry per game (patterkit design/one-registry-handover.md), from the
+// One registry per game, from the
 // GAME's side: what the engine puts in the registry, what the game saves, and
 // that loading works in either order and from a version 1 envelope. A port of
 // packages/runtime/test/one-registry.test.ts, case for case, plus the wire
@@ -622,7 +622,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
                 Num(swapped.Engine.GetProperty("story.gold"), 1, "which is not the replacement's");
             }),
 
-            // The registry accessor (engine review, October 2026, ruling J).
+            // The registry accessor.
             ("Registry: the game's registry as passed in, and still that one after a hotSwap", () =>
             {
                 var g = Playing();
@@ -824,7 +824,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
         // A game that loads its own registry refits it (refit: true): a saved value
         // that no longer fits its declaration goes back to its default. The engine
         // takes its own share of those as its bags claim them and tells the game
-        // through OnRefit, Patterplay's hook (ruling 3, 2026-10-28). The JS test's
+        // through OnRefit, as Patterplay does. The JS test's
         // "onRefit: the registry's refits, this engine's share", case for case.
 
         /// <summary>The JS test's moods bundle: story `mood`, an enum of the

@@ -1,6 +1,5 @@
 # The combined proof on Godot: a Patter engine and a Storylet Engine in one game,
-# on ONE scope registry, with one save (patterkit
-# design/one-registry-handover.md). The GDScript port of the JS runtime's
+# on ONE scope registry, with one save. The GDScript port of the JS runtime's
 # packages/runtime/test/with-patter/combined-game.test.ts, case for case, with
 # the same content and the same expectations.
 #

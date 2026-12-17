@@ -27,7 +27,7 @@ describe("field helpers", () => {
     expect(fieldValue([], {}, "constructor")).toBeUndefined();
   });
 
-  it("hand out a structured default as a copy, so changing it changes no other card's (the hands-on review, 2026-10, foundation 6)", () => {
+  it("hand out a structured default as a copy, so changing it changes no other card's", () => {
     const TAGS = { name: "tags", type: "flags", default: ["night"], values: ["night", "rain"] } as unknown as FieldDecl;
     const first = effectiveFields([TAGS], {})["tags"] as unknown as string[];
     first.push("rain");

@@ -1,4 +1,4 @@
-// Durable state as a feature (ruling H, 2026-10-06), from the GAME's side. A
+// Durable state as a feature, from the GAME's side. A
 // port of packages/runtime/test/durable.test.ts's "durable halves", case for
 // case: the corpus pins what the durable verbs carry and what a load reports
 // (keepPocket, keepMemory, newRun, openFlowDurable); these are the host API's

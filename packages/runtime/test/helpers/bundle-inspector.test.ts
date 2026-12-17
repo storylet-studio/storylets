@@ -177,7 +177,7 @@ describe("the row formatters", () => {
   });
 
   it("says durable on the declarations that outlive a run, and nothing on the rest", () => {
-    // design/engine-server.md 4.2: what a server has to lift and put back.
+    // What a server has to lift and put back.
     expect(formatPropertySummary({ name: "visits", type: "number", default: 0, durable: true }))
       .toBe("visits: number = 0 (durable)");
     expect(formatPropertySummary({ name: "gold", type: "number", default: 0 }))

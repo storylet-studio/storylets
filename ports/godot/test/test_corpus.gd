@@ -392,7 +392,7 @@ static func _check_setup(c: Dictionary, reported: Array) -> Array:
 	return ["setup: on_error expected %s, got %s" % [JSON.stringify(expected), JSON.stringify(got)]]
 
 
-# "turn.<boxId>" reads that box's clock (schema 3.4); everything else is a
+# "turn.<boxId>" reads that box's clock; everything else is a
 # property path.
 static func _read_state(session: StoryletFlow, path: String) -> Variant:
 	if path.begins_with("turn."):
@@ -578,7 +578,7 @@ func _run_specificity(cases: Array) -> int:
 
 # Build a session, apply setup, peek, check the ordered list - then peek AGAIN
 # and require the identical list: a peek registers nothing and asking twice is
-# free (schema 3.5).
+# free.
 func _run_peek(cases: Array) -> int:
 	var pass_count := 0
 	for c in cases:
@@ -622,8 +622,8 @@ func _run_peek(cases: Array) -> int:
 
 # -- load -----------------------------------------------------------------------------
 
-# A bundle the engine must refuse at construction (design/project-map-contract.md
-# 3.8; runner.ts runLoadCase). GDScript has no exceptions: create() returns null
+# A bundle the engine must refuse at construction (as runner.ts runLoadCase
+# does). GDScript has no exceptions: create() returns null
 # and push_errors the reason, which is the engine's _init_error, so the case
 # asks create() for the null and a probe built with new() for the reason, the
 # way the one-registry checks read a refused registration. Each expected string
@@ -1324,7 +1324,7 @@ func _run_scripted_case(c: Dictionary) -> Array:
 	return failures
 
 
-# --- the load report (design/engine-server.md 4.9) -----------------------------
+# --- the load report --------------------------------------------------------------
 #
 # A report's lists are compared as SORTED lists of canonical strings, not as
 # dictionaries: key order in a struct is not a contract, and four runtimes have
@@ -1431,7 +1431,7 @@ func _check_report(at: String, expected, actual: Dictionary, out: Array) -> void
 			_show_list(_report_keys(actual.get(field, []), ["flow", "path"])))
 
 
-# --- durable halves (ruling H; corpus version 13) ---------------------------------
+# --- durable halves (corpus version 13) -------------------------------------------
 
 ## A map compared as a whole and regardless of key order: its entries, sorted by
 ## key, as one canonical string.
@@ -1469,7 +1469,7 @@ func _check_durable(at: String, expected, actual: Dictionary, running: Dictionar
 				_show_list(got_spent) if got_spent is Array else str(got_spent)])
 
 
-# Read-only @world with a HOST resolver bound (Reboot.md 10). The corpus case
+# Read-only @world with a HOST resolver bound. The corpus case
 # of this name pins the self-backed path, where @world is the engine's stand-in
 # bag: it keeps the declaration, and the host's own surface writes past it with
 # the kernel's `{"host": true}`. A game that binds its own resolver takes the

@@ -1,4 +1,4 @@
-// Host scopes like Patter's (ruled 2026-10-28): what the corpus can't say.
+// Host scopes like Patter's: what the corpus can't say.
 //
 // The corpus pins self-backing a second scope, binding one through
 // `hostScopes`, the wrong-case report, an opaque scope and a scope-level

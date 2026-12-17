@@ -1,4 +1,4 @@
-// One registry per game (patterkit design/one-registry-handover.md), from the
+// One registry per game, from the
 // GAME's side: what is in the registry, what the game saves, and that loading
 // works in either order and from a version 1 envelope. The C++ port of the
 // JS reference's packages/runtime/test/one-registry.test.ts, case for case,
@@ -885,8 +885,8 @@ namespace oneregistry
         // A game that loads its own registry refits it (refit = true): a saved
         // value that no longer fits its declaration goes back to its default.
         // The engine takes its own share of those as its bags claim them and
-        // tells the game through onRefit, Patterplay's hook (ruling 3,
-        // 2026-10-28). The JS test's describe, case for case.
+        // tells the game through onRefit, as Patterplay does. The JS test's
+        // describe, case for case.
         tests.emplace_back("onRefit: hears a value the game's refitting load put back, as the engine claims it", [](Check& c)
         {
             auto reg = std::make_shared<ScopeRegistry>();
@@ -962,7 +962,7 @@ namespace oneregistry
     }
     // ----- kernel errors --------------------------------------------------------
     //
-    // The kernel (wildwinter::expr, shared with Patterplay since 2026-09-24)
+    // The kernel (wildwinter::expr, shared with Patterplay)
     // throws its own ExprError and RegistryError, never the engine's. Every place
     // the engine calls it for something that can refuse catches them and rethrows
     // the engine's own type with the kernel's message, as it threw before the

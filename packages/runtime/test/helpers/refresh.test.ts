@@ -59,8 +59,7 @@ describe("applyLiveBundle", () => {
     expect(r.report.exact).toBe(false);
     expect(r.report.hash).toEqual({ saved: oldEngine.saveGame().content.hash, bundle: "edited1" });
     // The deleted card, and the card the edit reconditioned: the load checks
-    // what it puts back as a deal would (the hands-on review, 2026-10,
-    // foundation 7).
+    // what it puts back as a deal would.
     expect(r.report.evicted.map((e) => [e.hand, e.reason])).toEqual([["the-inn", "vanished"], ["the-mystic-tree", "condition"]]);
     expect(r.report.defaultedProperties.map((p) => p.path)).toContain("story.mood");
 

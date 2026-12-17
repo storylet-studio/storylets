@@ -50,8 +50,8 @@ describe("session.listProperties", () => {
 
 // A tag's gameId is unique only within its group, and a group's only within
 // its box, so two boxes may each name a tag "docks" and the short address
-// names two stores. What the engine PRINTS is box-qualified for exactly those
-// (design/engine-server.md 4.4's follow-up), and unchanged for everything
+// names two stores. What the engine PRINTS is box-qualified for exactly those,
+// and unchanged for everything
 // else, which is what makes this invisible to a project whose tag names happen
 // to be unique.
 describe("listProperties and a tag gameId two boxes share", () => {

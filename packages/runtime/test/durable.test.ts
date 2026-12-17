@@ -1,5 +1,4 @@
-// Durable state as a feature (ruling H, 2026-10-06), and the registry accessor
-// (ruling J).
+// Durable state as a feature, and the registry accessor.
 //
 // The corpus pins what the durable verbs carry and what a load reports
 // (`keepPocket`, `keepMemory`, `newRun`, `openFlowDurable`). These are the host
@@ -149,7 +148,7 @@ describe("durable halves", () => {
   });
 });
 
-describe("the registry accessor (ruling J)", () => {
+describe("the registry accessor", () => {
   it("is the registry the game passed in", () => {
     const registry = new ScopeRegistry();
     const engine = new Engine(bundle, { registry });

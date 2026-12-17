@@ -1,5 +1,4 @@
-# One registry per game, held from the GAME's side (patterkit
-# design/one-registry-handover.md): what the engine puts in the registry, what
+# One registry per game, held from the GAME's side: what the engine puts in the registry, what
 # the game saves, and that loading works in either order and from a version 1
 # envelope. The same checks as the JS reference's
 # packages/runtime/test/one-registry.test.ts, case for case, with the
@@ -96,7 +95,7 @@ func run() -> Dictionary:
 		["hot_swap refuses another project before anything moves", _hot_swap_refuses_project],
 		["a hot_swap rebuild that fails part way leaves this engine and the registry exactly as they were", _hot_swap_rolls_back],
 		["the Live Link's apply_live_bundle now works on the game's registry", _hot_swap_live_link],
-		# The registry accessor (engine review, October 2026, ruling J).
+		# The registry accessor.
 		["registry() is the game's registry as passed in, and still that one after a hot_swap", _registry_accessor_game],
 		["a standalone engine's registry() is its own and stable; its hot_swap replacement makes another", _registry_accessor_standalone],
 		# on_refit (the JS "onRefit: the registry's refits, this engine's share").
@@ -702,7 +701,7 @@ func _registry_accessor_standalone() -> void:
 # A game that loads its own registry refits it ({"refit": true}): a saved value
 # that no longer fits its declaration goes back to its default. The engine takes
 # its own share of those as its bags claim them and tells the game through
-# on_refit, Patterplay's hook (ruling 3, 2026-10-28).
+# on_refit, as Patterplay does.
 
 ## The JS test's moods bundle: story `mood`, an enum of `values`, default "calm".
 func _moods(values: Array) -> Dictionary:

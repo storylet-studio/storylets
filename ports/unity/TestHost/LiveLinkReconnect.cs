@@ -183,7 +183,7 @@ namespace StoryletStudio.StoryletEngine.TestHost
             try
             {
                 // Wait for the refused attempt to register rather than for a fixed time: a refused
-                // connect took over 150 ms on the play-unity release runner (2026-11-12, twice), and
+                // connect took over 150 ms on the play-unity release runner, twice, and
                 // until it fails the hello queues by design. _dropped is the runtime's own record of it.
                 var dropped = typeof(StoryletLiveLink).GetField("_dropped", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 Check(failures, "socket: the refused first connect registers", dropped != null && WaitFor(() => (bool)dropped.GetValue(link)), "never dropped");

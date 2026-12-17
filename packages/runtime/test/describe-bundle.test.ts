@@ -117,15 +117,14 @@ describe("describeBundle: the peek() criteria surface", () => {
 
   it("reports a timed box's unit, and says nothing about an untimed one", () => {
     // What an integrator reads to know which boxes their host must tick, and
-    // how often (design/engine-server.md 4.8).
+    // how often.
     expect(describeBundle(bundle).boxes[0]!.turn).toBeUndefined();
     const timed = expandBundle({ turn: { seconds: 60 }, cards: [{ id: "c_a" }] });
     expect(describeBundle(timed).boxes[0]!.turn).toEqual({ seconds: 60 });
   });
 
   it("counts a box's durable cards, taking the deck's flag where the card is silent", () => {
-    // design/engine-server.md 4.2: what a server has to lift over a run
-    // boundary. Nothing is said about a box with none, which is the ordinary one.
+    // What a server has to lift over a run boundary. Nothing is said about a box with none, which is the ordinary one.
     expect(describeBundle(bundle).boxes[0]!.durableCards).toBeUndefined();
     // `durable` is inert to the runtime, so the corpus scaffold has no fixture
     // field for it and this stamps it on the expanded bundle instead - which is
@@ -206,7 +205,7 @@ describe("describeBundle: the declared property scopes", () => {
   });
 });
 
-// The project map (design/project-map-contract.md 3.7). Not in the corpus:
+// The project map. Not in the corpus:
 // describeBundle is session-less and each runtime pins it in its own describe
 // tests. Built from the conformance PROJECT SCAFFOLD: group "district", zones
 // "quay" and "hill", each declaring `danger` (per flow) and `alarm` (shared).

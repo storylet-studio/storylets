@@ -1,9 +1,9 @@
 // ---------------------------------------------------------------------------
-// The Live Link client against a fake socket (design/live-link.md, "The
-// protocol, exactly"): hello first, frames queue until the socket opens, a
-// board snapshot after the hello and after every board-moving trace event,
-// setBuild re-hellos, only a well-formed bundle frame reaches onBundle, no
-// WebSocket at all is a no-op, and nothing ever throws into the game.
+// The Live Link client against a fake socket, to the protocol exactly: hello
+// first, frames queue until the socket opens, a board snapshot after the hello
+// and after every board-moving trace event, setBuild re-hellos, only a
+// well-formed bundle frame reaches onBundle, no WebSocket at all is a no-op,
+// and nothing ever throws into the game.
 // ---------------------------------------------------------------------------
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

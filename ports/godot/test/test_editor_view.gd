@@ -63,8 +63,7 @@ func _run() -> void:
 	_check("the view renders a bundle", plain_text.contains("HANDS (DEAL)"), plain_text.substr(0, 80))
 	_check("no map section on a bundle without one", not plain_text.contains("PROJECT MAP"))
 
-	# The same bundle with a project map bolted on (design/project-map-contract.md
-	# 2.1): the section appears, names the group, its zones and the boxes on it,
+	# The same bundle with a project map bolted on: the section appears, names the group, its zones and the boxes on it,
 	# and counts the geometry, saying out loud that the engine does not read it.
 	var mapped: Dictionary = JSON.parse_string(text)
 	mapped["schema"] = StoryletBundle.BUNDLE_SCHEMA
@@ -95,7 +94,7 @@ func _run() -> void:
 
 	# A Reimport sets the new text on the OPEN resource (Godot refreshes it in
 	# place) and the Inspector keeps the view it built: the view has to redraw
-	# by itself. Until 2026-11-29 it kept the old bundle until the editor restarted.
+	# by itself. It once kept the old bundle until the editor restarted.
 	var live := StoryletBundleResource.from_json_text(JSON.stringify(stripped))
 	view.set_bundle_resource(live)
 	var reimported: Dictionary = JSON.parse_string(JSON.stringify(stripped))
@@ -105,7 +104,7 @@ func _run() -> void:
 	_check("a Reimport's new text redraws the open view", live_text.contains("lcreimport"), live_text.substr(0, 120))
 
 	# The two states the SHARED frame owns (expr/bundle_view.gd), rather than
-	# the render. Neither was covered until 2026-09-01, and they are exactly
+	# the render. Neither was covered at first, and they are exactly
 	# where the Unreal equivalents of this view drifted: one family taught its
 	# error state to distinguish "failed to load" from "never parsed" and the
 	# other did not, so an unparsed bundle showed a blank Inspector.

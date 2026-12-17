@@ -1,4 +1,4 @@
-// The state logger (design/engine-runtimes.md 3.4): property logging is
+// The state logger: property logging is
 // push-based on the PropertyBag audit hook (a write logs the moment it
 // lands, engine or host); non-property state (turns / cooldowns / board)
 // diffs on capture; snapshots are what a save persists.
@@ -26,7 +26,7 @@ describe("snapshotState", () => {
     const snap = snapshotState(engine, session);
     expect(snap["story.gold"]).toBe(0);
     // @world is the HOST's container, not the envelope's: no world paths
-    // here (design/flows.md - the host mounts and saves it itself).
+    // here, because the host mounts and saves it itself.
     expect(snap["world.season"]).toBeUndefined();
     // By Game ID, as the save keys them from version 3.
     expect(snap["board:seat"]).toEqual(["pay"]);

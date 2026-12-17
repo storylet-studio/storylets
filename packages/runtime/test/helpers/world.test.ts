@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // The host's @world container. `writable: false` on a world declaration is the
-// STORY's promise not to write it (Reboot.md 10) - it says nothing about the
+// STORY's promise not to write it, and it says nothing about the
 // GAME, whose state this container IS. So the container writes: the bag, the
 // resolver, and therefore setProperty through an engine bound to it. The
 // promise is kept in the engine's outcome path, which is the only place the

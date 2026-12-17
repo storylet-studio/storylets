@@ -1,7 +1,6 @@
 // The run's log: one ordered stream over every flow, each line naming its own.
-// This is the review finding from design/shared-scarcity.md 8.2 - a story
-// action in another flow moves your shared state and your flow's log says
-// nothing, so reading a run needs the engine's.
+// A story action in another flow moves your shared state and your flow's log
+// says nothing, so reading a run needs the engine's.
 import { describe, expect, it } from "vitest";
 import { Engine } from "../src/index.js";
 import corpus from "../../conformance/corpus.json" with { type: "json" };

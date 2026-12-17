@@ -1,5 +1,5 @@
 // The combined proof: a Patter engine and a Storylet Engine in one game, on ONE
-// ScopeRegistry, with one save (patterkit design/one-registry-handover.md).
+// ScopeRegistry, with one save.
 //
 // The game owns the registry and registers @world itself, as a property the
 // registry stores. Each engine registers its own scopes: the Storylet Engine

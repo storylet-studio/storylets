@@ -49,8 +49,7 @@ describe("serialize / load round trip", () => {
   it("saveState / loadState are the same pair over a PARSED file", () => {
     // Patterplay's pairing (patter play-helpers save.ts, and its three ports):
     // saveState / loadState work on the object, serializeState /
-    // deserializeState on text. The JS reference had neither half of the
-    // object pair until 2026-08-29 while Godot and Unreal had both.
+    // deserializeState on text, the same in every Storylets runtime.
     const a = new Engine(bundle, { seed: 0 });
     a.openFlow("main").dealMany();
     a.getFlow("main")!.setProperty("story.gold", 9);

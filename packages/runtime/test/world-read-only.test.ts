@@ -1,4 +1,4 @@
-// Read-only @world with a HOST resolver bound (Reboot.md 10).
+// Read-only @world with a HOST resolver bound.
 //
 // The corpus pins the self-backed path, both halves of it: the outcome is
 // refused, and the HOST's setState on the same property lands. It lands because
