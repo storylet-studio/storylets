@@ -7,6 +7,7 @@ All notable changes to Storylet Engine for Godot are documented here. The Storyl
 ### Changed
 
 - **The runtime's code is split into smaller files.** Nothing changes for your game, since the API, saves, and behaviour are the same. If you've changed a copy of the runtime yourself, the code you changed may now be in a different file. `docs/architecture.md` in the Storylets repository shows where each part lives.
+- **The Live Link's example connects a method.** The usage example at the top of `live_link.gd` connected `bundle_pushed` to an inline lambda. A lambda kept connected can crash a .NET build of Godot as the game quits, so it now connects a method, as the website's example already did.
 
 ## [1.1.2] - 2026-11-29
 

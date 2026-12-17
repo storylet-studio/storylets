@@ -28,14 +28,19 @@
 #   var link := StoryletLiveLink.new(bundle["content"]["hash"], "My Game")
 #   add_child(link)                                   # starts polling
 #   link.attach(engine)                               # hello + a board snapshot, then every trace event
-#   link.bundle_pushed.connect(func(build: String, data: String) -> void:
+#   link.bundle_pushed.connect(_on_bundle_pushed)     # a method, not a lambda: see below
+#
+#   func _on_bundle_pushed(build: String, data: String) -> void:
 #       var r := StoryletLiveLink.apply_live_bundle(engine, data)
 #       if not r["ok"]:
 #           return                                    # bad JSON, another project: keep yours
 #       engine = r["engine"]                          # re-bind: hot_swap rebuilt every flow
 #       flow = engine.get_flow("main")                # so re-take your flow handles too
 #       link.attach(engine)
-#       link.set_build(build))                        # the editor's icon goes back to in sync
+#       link.set_build(build)                         # the editor's icon goes back to in sync
+#
+# Connect signals to methods rather than inline lambdas: a lambda kept connected
+# can crash a .NET build of Godot as the game quits.
 #
 # Wire protocol (one JSON object per text frame):
 #   hello : { t:"hello", v:2, build, project?, boxes?, flows:[id...] }

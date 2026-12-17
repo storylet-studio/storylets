@@ -23,7 +23,7 @@ export function serializeState(engine: Engine, world?: PropertyBag): string {
  * Capture the whole engine (and the host's @world values, if it keeps any) as
  * the tagged save-file OBJECT.
  *
- * Four verbs, in Patterplay's pairing (`patter` play-helpers `save.ts`, and
+ * Four verbs, in Patterplay's pairing (Patter's `runtime/src/helpers/save.ts`, and
  * the same in all four of its runtimes): saveState / loadState work on the
  * PARSED object, serializeState / deserializeState work on TEXT, so each
  * name means the same thing in all four Storylets runtimes and in Patterplay.

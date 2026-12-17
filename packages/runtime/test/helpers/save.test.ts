@@ -47,7 +47,7 @@ describe("serialize / load round trip", () => {
   });
 
   it("saveState / loadState are the same pair over a PARSED file", () => {
-    // Patterplay's pairing (patter play-helpers save.ts, and its three ports):
+    // Patterplay's pairing (Patter's runtime/src/helpers/save.ts, and its three ports):
     // saveState / loadState work on the object, serializeState /
     // deserializeState on text, the same in every Storylets runtime.
     const a = new Engine(bundle, { seed: 0 });

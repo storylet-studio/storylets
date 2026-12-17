@@ -23,7 +23,7 @@
 // holds for the trace event too: it is forwarded verbatim, and the runtime's
 // own ids are gameIds now, so the rule has no exception left.
 //
-// Patterpad's createDebugLink is the template (Patter play-helpers/debug.ts):
+// Patterpad's createDebugLink is the template (Patter's runtime/src/helpers/debug.ts):
 // hello first, frames queue until the first socket opens, a missing editor is
 // a silent no-op, nothing here ever throws into the game, and no WebSocket
 // implementation at all degrades to a no-op handle.
