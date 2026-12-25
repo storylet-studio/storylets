@@ -15,7 +15,7 @@
 // ---------------------------------------------------------------------------
 
 import { openContextMenu } from "@wildwinter/app-shell/context-menu";
-import { FURNITURE_COLOURS } from "@storylet-studio/model";
+import { FURNITURE_COLOURS, settle } from "@storylet-studio/model";
 import type { CanvasFurnitureDto, FrameDto } from "../../shared/api.js";
 import type { CanvasItem, CanvasSurface } from "./canvas-surface.js";
 import { boxBetween, type Point, type Rect } from "./canvas-geometry.js";
@@ -145,7 +145,8 @@ export function createFurniture(deps: FurnitureDeps): FurnitureController {
         // an author who drew one meant to call it something. The flag is set
         // BEFORE the save, because the save is what remounts the view.
         awaitingText = frame.id;
-        commit({ ...model(), frames: [...frames(), frame] }, "Draw a frame");
+        // In front of every other frame, a number only if it needs one (`settle`).
+        commit({ ...model(), frames: renumbered(frames(), [...frames(), frame], frame.id) }, "Draw a frame");
       },
       onMove: (at) => {
         if (!corner) return;
@@ -192,8 +193,15 @@ export function createFurniture(deps: FurnitureDeps): FurnitureController {
     const gone = new Set(ids);
     if (editing !== undefined && gone.has(editing)) closeEditor({ discard: true });
     commit({
-      frames: frames().filter((r) => !gone.has(r.id)),
+      frames: renumbered(frames(), frames().filter((r) => !gone.has(r.id))),
     }, ids.length > 1 ? "Remove furniture" : "Remove", coalesce);
+  }
+
+  /** `after` with the stack places `settle` names written in, so nothing the
+   *  change did not touch moves in the stack. */
+  function renumbered(before: FrameDto[], after: FrameDto[], front?: string): FrameDto[] {
+    const places = settle(before, after, front);
+    return after.map((r) => { const z = places.get(r.id); return z === undefined ? r : { ...r, z }; });
   }
 
   // --- the menu -----------------------------------------------------------------

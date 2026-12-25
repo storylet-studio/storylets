@@ -28,7 +28,7 @@ import {
 } from "./mutate.js";
 import { parseSource } from "@storylet-studio/core";
 import type { MapShard, ProjectMapShard, ViewShard } from "@storylet-studio/model";
-import { effectiveGameId, isSpatial, polygonOf, backgroundsOf, PLACE_GROUP } from "@storylet-studio/model";
+import { effectiveGameId, isSpatial, polygonOf, backgroundsOf, PLACE_GROUP, stacked, zoneStack } from "@storylet-studio/model";
 import { commentsOf, markOf } from "@storylet-studio/model";
 import type { Comment, TagGroup } from "@storylet-studio/model";
 import type { ProjectSession } from "./project.js";
@@ -1596,6 +1596,51 @@ describe("the map (spatial tag groups)", () => {
       expect(backgroundsOf(groupOf(session)).map((b) => b.file)).toEqual(["over.png", "under.png"]);
     });
 
+    // #57: a picture's place must survive the pictures around it coming and going.
+    const files = (session: ProjectSession): string[] => backgroundsOf(groupOf(session)).map((b) => b.file);
+    const idOf = (session: ProjectSession, file: string): string =>
+      backgroundsOf(groupOf(session)).find((b) => b.file === file)!.id;
+    const addAll = async (session: ProjectSession, names: string[]): Promise<void> => {
+      await setGroupSpatial(session, encBox, "d_zone", true);
+      for (const name of names) await addBackground(session, encBox, "d_zone", { name, bytes: PNG }, place);
+    };
+
+    it("puts a new picture in front after a restack and a removal", async () => {
+      const session = scratchProject();
+      await addAll(session, ["a.png", "b.png"]);
+      await restackBackground(session, encBox, "d_zone", idOf(session, "a.png"), "front");
+      await removeBackground(session, encBox, "d_zone", idOf(session, "b.png"));
+      await addBackground(session, encBox, "d_zone", { name: "c.png", bytes: PNG }, place);
+      expect(files(session)).toEqual(["a.png", "c.png"]);
+    });
+
+    it("puts a new picture in front of one brought to the front twice over", async () => {
+      const session = scratchProject();
+      await addAll(session, ["a.png", "b.png"]);
+      await restackBackground(session, encBox, "d_zone", idOf(session, "a.png"), "front");
+      await restackBackground(session, encBox, "d_zone", idOf(session, "b.png"), "front");
+      await addBackground(session, encBox, "d_zone", { name: "c.png", bytes: PNG }, place);
+      expect(files(session)).toEqual(["a.png", "b.png", "c.png"]);
+    });
+
+    it("keeps the other pictures' places when one is removed", async () => {
+      const session = scratchProject();
+      await addAll(session, ["a.png", "b.png", "c.png", "d.png"]);
+      await restackBackground(session, encBox, "d_zone", idOf(session, "b.png"), "forward");
+      expect(files(session)).toEqual(["a.png", "c.png", "b.png", "d.png"]);
+      await removeBackground(session, encBox, "d_zone", idOf(session, "a.png"));
+      expect(files(session)).toEqual(["c.png", "b.png", "d.png"]);
+    });
+
+    it("numbers nothing when nobody has restacked", async () => {
+      const session = scratchProject();
+      await addAll(session, ["a.png", "b.png", "c.png"]);
+      await removeBackground(session, encBox, "d_zone", idOf(session, "b.png"));
+      await addBackground(session, encBox, "d_zone", { name: "d.png", bytes: PNG }, place);
+      expect(files(session)).toEqual(["a.png", "c.png", "d.png"]);
+      expect(backgroundsOf(groupOf(session)).some((b) => b.z !== undefined)).toBe(false);
+    });
+
     it("refuses a group that is not a map", async () => {
       const session = scratchProject();
       const added = await addBackground(session, encBox, "d_zone", { name: "x.png", bytes: PNG }, place);
@@ -1633,6 +1678,62 @@ describe("the map (spatial tag groups)", () => {
     expect("error" in await restackZone(session, encBox, "d_zone", "v_market", "back")).toBe(false);
     expect(handsOf(session)[0]!.chosen).toEqual({ d_zone: "v_market" });
     expect(readFileSync(join(session.loaded.dir, "encounters", "hands.storylethands"), "utf8")).toBe(before);
+  });
+
+  describe("a zone's place, as zones come and go (#57)", () => {
+    const order = (session: ProjectSession): string[] => stacked(zoneStack(groupIn(session))).map((z) => z.id);
+    const square = (x: number) => [{ x, y: 0 }, { x: x + 50, y: 0 }, { x: x + 50, y: 50 }, { x, y: 50 }];
+    const draw = async (session: ProjectSession, name: string, x: number): Promise<string> => {
+      const made = await createZone(session, encBox, "d_zone", square(x), name);
+      if ("error" in made) throw new Error(made.error);
+      return made.tagId;
+    };
+
+    it("puts a newly drawn zone in front of one brought to the front", async () => {
+      const session = scratchProject();
+      await drawZones(session);
+      await restackZone(session, encBox, "d_zone", "v_docks", "front");
+      const pier = await draw(session, "pier", 500);
+      expect(order(session)).toEqual(["v_market", "v_docks", pier]);
+    });
+
+    it("puts a tag given its first outline in front, moving nobody else", async () => {
+      const session = scratchProject();
+      await setZonePolygon(session, encBox, "d_zone", "v_docks", square(0));
+      const pier = await draw(session, "pier", 500);
+      await restackZone(session, encBox, "d_zone", "v_docks", "front");
+      expect(order(session)).toEqual([pier, "v_docks"]);
+      // The market is listed between the two, and has no outline until now.
+      await setZonePolygon(session, encBox, "d_zone", "v_market", square(200));
+      expect(order(session)).toEqual([pier, "v_docks", "v_market"]);
+    });
+
+    /** Four zones, the market moved forward past the pier: docks, pier, market, quay. */
+    const fourZones = async (session: ProjectSession): Promise<{ pier: string; quay: string }> => {
+      await drawZones(session);
+      const pier = await draw(session, "pier", 500);
+      const quay = await draw(session, "quay", 600);
+      await restackZone(session, encBox, "d_zone", "v_market", "forward");
+      expect(order(session)).toEqual(["v_docks", pier, "v_market", quay]);
+      return { pier, quay };
+    };
+
+    it("keeps the other zones' places when an outline is cleared", async () => {
+      const session = scratchProject();
+      const { pier, quay } = await fourZones(session);
+      await setZonePolygon(session, encBox, "d_zone", "v_docks", undefined);
+      expect(order(session)).toEqual([pier, "v_market", quay]);
+    });
+
+    it("keeps the other zones' places when a zone is deleted in the tag editor", async () => {
+      const session = scratchProject();
+      const { pier, quay } = await fourZones(session);
+      await saveTagGroup(session, encBox, "d_zone", {
+        values: groupIn(session).tags.filter((t) => t.id !== "v_docks")
+          .map((t) => ({ id: t.id, gameId: effectiveGameId(t), properties: [] })),
+      });
+      expect(order(session)).toEqual([pier, "v_market", quay]);
+    });
   });
 
   it("writes nothing for a move that would change nothing", async () => {

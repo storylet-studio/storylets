@@ -80,6 +80,53 @@ export function restack<T extends Stacked>(items: T[], id: string, move: StackMo
 }
 
 /**
+ * The `z` values a list needs when it changes shape, so the stack still reads
+ * as it did: `before` is the list as written now, `after` the list about to be
+ * written, and `front` the id (if any) of an item that has just arrived and
+ * belongs at the front.
+ *
+ * The fallback is what makes this necessary. An item without a `z` takes its
+ * position in the list, so adding or removing one shifts everything after it
+ * by a place, and once anything carries a number that shift can carry an item
+ * through it: remove one picture and another jumps behind the one that had
+ * been brought forward past it. So each item whose position moves is pinned to
+ * the place it had. Only then, though: in a list where nothing carries a
+ * number every item moves together, the order cannot change, and it stays
+ * sparse.
+ *
+ * The arrival goes in front of everything, and gets a number only when its
+ * position would not already put it there.
+ *
+ * Returns the ids to renumber and their new `z`; anything not named keeps what
+ * it has. Items in `after` that were not in `before` are left alone, apart
+ * from `front`.
+ */
+export function settle<T extends Stacked>(before: T[], after: T[], front?: string): Map<string, number> {
+  const out = new Map<string, number>();
+  const was = new Map(before.map((item, index) => [item.id, item.z ?? index]));
+  const numbered = after.some((item) => item.id !== front && item.z !== undefined);
+  const placed = after.map((item, index) => {
+    if (item.id === front || item.z !== undefined) return item.z;
+    const old = was.get(item.id);
+    if (numbered && old !== undefined && old !== index) {
+      out.set(item.id, old);
+      return old;
+    }
+    return index;
+  });
+
+  if (front === undefined) return out;
+  const at = after.findIndex((item) => item.id === front);
+  if (at < 0) return out;
+  const others = placed.filter((_, index) => index !== at) as number[];
+  const top = others.length > 0 ? Math.max(...others) : -Infinity;
+  // Already in front by its position: last in the list and past every number.
+  if (at === after.length - 1 && after[at]!.z === undefined && at > top) return out;
+  out.set(front, top === -Infinity ? 0 : top + 1);
+  return out;
+}
+
+/**
  * A background image behind a map: a picture of the real space, so a designer
  * (and later an experience runner) can map content onto somewhere physical.
  *
@@ -276,6 +323,15 @@ export function zOf(tag: Tag): number | undefined {
   if (!isRecord(bag)) return undefined;
   const z = bag["z"];
   return typeof z === "number" && Number.isFinite(z) ? z : undefined;
+}
+
+/** A group's DRAWN zones as a stack, in the order the tags are held: the list
+ *  their `z` fallback counts positions in. That is the STORED order, sorted by
+ *  id, not the order the tag list shows. A tag with no outline has no place in
+ *  a picture, so it is not in the stack and does not count. */
+export function zoneStack(group: TagGroup): Stacked[] {
+  return group.tags.filter((t) => polygonOf(t) !== undefined)
+    .map((t) => { const z = zOf(t); return { id: t.id, ...(z !== undefined ? { z } : {}) }; });
 }
 
 /** Set a zone's place in the stack, returning the new `templates` bag. */

@@ -40,6 +40,30 @@ describe("a frame that may not be changed", () => {
   });
 });
 
+describe("a frame being drawn (#57)", () => {
+  it("lands in front of a frame brought to the front", () => {
+    // r_1 brought to the front holds 2, more than a second frame's place in the list.
+    const model: CanvasFurnitureDto = { frames: [
+      { id: "r_1", x: 0, y: 0, w: 300, h: 200, z: 2 },
+      { id: "r_2", x: 400, y: 0, w: 300, h: 200 },
+    ] };
+    const save = vi.fn();
+    const setTool = vi.fn();
+    const surface = { setTool, screenRect: () => undefined } as unknown as CanvasSurface<CanvasItem>;
+    const furniture = createFurniture({
+      surface: () => surface, container: () => document.createElement("div"), get: () => model, save,
+      repaint: vi.fn(), readOnly: () => false,
+    });
+    furniture.drawFrame();
+    const tool = setTool.mock.calls[0]![0] as { onClick: (at: { x: number; y: number }) => void };
+    tool.onClick({ x: 0, y: 300 });
+    tool.onClick({ x: 200, y: 400 });
+    const frames = save.mock.calls[0]![0].frames as { id: string; z?: number }[];
+    const drawn = frames[2]!;
+    expect(drawn.z).toBeGreaterThan(2);
+  });
+});
+
 describe("a frame being renamed", () => {
   it("keeps the name typed when the view goes", () => {
     const { furniture, container, save } = rig(false);

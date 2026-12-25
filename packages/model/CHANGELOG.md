@@ -4,6 +4,12 @@ From 1.2.0 the Storylets tools (`model`, `core`, `with-patter`, `ops`, and `cli`
 
 ## [Unreleased]
 
+### Added
+
+- **`settle` and `zoneStack`, for keeping a stack in order as it changes.** `settle` gives the `z` values a list of
+  zones, pictures or frames needs when something is added or removed, so a new item lands in front and nothing else
+  changes place. `zoneStack` lists a map group's drawn zones as that stack.
+
 ## [1.2.0] - 2026-12-13
 
 ### Changed

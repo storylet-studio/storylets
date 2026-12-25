@@ -6,7 +6,9 @@
 import { join } from "node:path";
 import { canonicalStringify } from "@storylet-studio/core";
 import { boxFolderWrites, deckColourOf, newId, planDeckColour, runNewBox } from "@storylet-studio/ops";
-import { DECK_SCHEMA, PLACE_GROUP, effectiveGameId, freeGameId, freeTitle, gameIdify, isValidGameId } from "@storylet-studio/model";
+import {
+  DECK_SCHEMA, PLACE_GROUP, effectiveGameId, freeGameId, freeTitle, gameIdify, isValidGameId, settle, zoneStack,
+} from "@storylet-studio/model";
 import type { BoxShard, DeckShard, HandsShard, ScalarValue, Tag, TagGroup, TagsShard } from "@storylet-studio/model";
 import { plural } from "@wildwinter/app-shell/util";
 // The palette hash itself, so the slot stored is the one the renderer showed.
@@ -18,6 +20,7 @@ import type { BoxEdit, BoxKit, DeckEdit, OpenResult, TagGroupEdit } from "../../
 import { commit, commitMaking, freshKey, refuse } from "./write-path.js";
 import { coerceRedraw } from "./cards.js";
 import { followBoxFolder, pruneEmptyFolders } from "./box-move.js";
+import { restackZones } from "./map.js";
 import type { Written } from "./write-path.js";
 import {
   allDeckGameIds, applyIdentity, blank, boxFile, boxWrite, dedupedGameId, deckFileState, deckPath, deckWrite, gone,
@@ -367,6 +370,7 @@ export async function saveTagGroup(session: ProjectSession, boxId: string, group
     // from the DTO alone would erase an afternoon of tracing zones the moment
     // somebody renamed one.
     const kept = new Map(group.tags.map((t) => [t.id, t.templates]));
+    const drawnBefore = zoneStack(group);
     group.tags = edit.values.map((v, i): Tag => {
       // `order` from the incoming position, for the reason outcomes carry one.
       const tag: Tag = { id: v.id ?? newId("v"), order: i, gameId: gameIdify(v.gameId) || v.gameId };
@@ -386,6 +390,12 @@ export async function saveTagGroup(session: ProjectSession, boxId: string, group
       if (templates !== undefined) tag.templates = templates;
       return tag;
     });
+    // A zone deleted here leaves the map, and the zones stored after it would
+    // slip a place down the stack, through any that have been restacked. They
+    // keep the places they had. (Reordering tags here changes only their display
+    // `order`; the stack counts positions in the id-sorted list, so it is untouched.)
+    const staying = new Set(group.tags.map((t) => t.id));
+    restackZones(group, settle(drawnBefore, drawnBefore.filter((z) => staying.has(z.id))));
   }
   return commit(session, "Edit tag group", `group:${groupId}`, [home.write()]);
 }

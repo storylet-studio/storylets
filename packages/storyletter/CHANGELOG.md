@@ -10,6 +10,12 @@ here is part of shipping, not a courtesy.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A new map picture, zone or frame lands in front.** Once you'd moved something forward or back, a picture you
+  added, a zone you drew or a frame on the canvas could land behind it and be hidden. Each one now goes in front of
+  everything else, and removing one leaves the rest in the order you put them.
+
 ## [1.4.3] - 2026-11-30
 
 ### Changed

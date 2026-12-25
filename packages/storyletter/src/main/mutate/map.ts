@@ -13,7 +13,8 @@ import {
 } from "@storylet-studio/ops";
 import {
   PROJECTMAP_SCHEMA, backgroundsOf, bindHand, droppedRect, effectiveGameId, framesOf, freeGameId, gameIdify, handBinding,
-  isSpatial, isValidGameId, polygonOf, restack, unbindHand, withBackgrounds, withPolygon, withSpatialGroup, withZ, zOf, zoneAt,
+  isSpatial, isValidGameId, polygonOf, restack, settle, unbindHand, withBackgrounds, withPolygon, withSpatialGroup, withZ, zOf, zoneAt,
+  zoneStack,
 } from "@storylet-studio/model";
 import type { Polygon, ProjectMapShard, SpatialBackground, StackMove, Tag, TagGroup } from "@storylet-studio/model";
 import { plural } from "@wildwinter/app-shell/util";
@@ -304,6 +305,22 @@ function planGroupSpatial(
 
 // --- zones ---------------------------------------------------------------------------
 
+/** Give each zone `settle` named its new place in the stack. */
+export function restackZones(group: TagGroup, places: Map<string, number>): void {
+  for (const tag of group.tags) {
+    const z = places.get(tag.id);
+    if (z !== undefined) tag.templates = withZ(tag, z);
+  }
+}
+
+/** Storage order for tags (source rule 6 in core's serialize.ts). */
+const byId = (a: { id: string }, b: { id: string }): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+/** A background list with the places `settle` named written in. */
+function renumbered(list: SpatialBackground[], places: Map<string, number>): SpatialBackground[] {
+  return list.map((b) => { const z = places.get(b.id); return z === undefined ? b : { ...b, z }; });
+}
+
 /**
  * A traced shape for a zone that does not exist yet: declare the tag AND give it the
  * outline, in ONE commit.
@@ -329,7 +346,12 @@ export async function createZone(
   const tag: Tag = { id: newId("v"), gameId };
   const templates = withPolygon(tag, polygon);
   if (templates !== undefined) tag.templates = templates;
+  const before = zoneStack(group);
   group.tags.push(tag);
+  // At the FRONT, as a new picture goes: the author is looking at what they drew.
+  // Placed by where it will be STORED, not where it was pushed: tags are written
+  // sorted by id, so its random id decides its place in the list once saved.
+  restackZones(group, settle(before, zoneStack({ ...group, tags: [...group.tags].sort(byId) }), tag.id));
   // The tags shard and nothing else: a new outline drawn over existing sites
   // takes nobody in (see `bindSitesToZones`).
   return commitMaking(session, "Draw a zone", freshKey(), [home.write()], { tagId: tag.id });
@@ -356,9 +378,14 @@ export async function setZonePolygon(
   const tag = group?.tags.find((t) => t.id === tagId);
   if (!home || !group || !tag) return gone("zone");
   if (polygon !== undefined && !finitePoints(polygon)) return refusedNumber;
+  const before = zoneStack(group);
+  const drawing = polygon !== undefined && polygonOf(tag) === undefined;
   const templates = withPolygon(tag, polygon);
   if (templates === undefined) delete tag.templates;
   else tag.templates = templates;
+  // A tag drawn for the first time joins the stack at the front; one whose
+  // outline is cleared leaves it. Either way the zones around it keep their places.
+  restackZones(group, settle(before, zoneStack(group), drawing ? tagId : undefined));
   // Keyed per zone, so dragging one shape's vertices coalesces into one step while
   // moving a different zone starts a new one.
   return commitMaking(session, polygon === undefined ? "Clear a zone" : "Shape a zone", `zone:${tagId}`, [home.write()], {});
@@ -384,9 +411,7 @@ export async function restackZone(
   if (!home || !group || !tag) return gone("zone");
 
   // Only DRAWN zones are in the stack: an undrawn tag has no place in a picture.
-  const drawn = group.tags.filter((t) => polygonOf(t) !== undefined)
-    .map((t) => { const z = zOf(t); return { id: t.id, ...(z !== undefined ? { z } : {}) }; });
-  const z = restack(drawn, tagId, move);
+  const z = restack(zoneStack(group), tagId, move);
   if (z === undefined) return { result: reload(session) };
 
   tag.templates = withZ(tag, z);
@@ -450,7 +475,9 @@ export async function addBackground(
   const natural = imageSize(source.bytes) ?? { width: 1000, height: 1000 };
   const rect = droppedRect(natural, place.view, place.scale, place.at);
   const entry: SpatialBackground = { id: newId("g"), file, ...rect };
-  group.templates = withBackgrounds(group, [...backgroundsOf(group), entry]);
+  const before = backgroundsOf(group);
+  const after = [...before, entry];
+  group.templates = withBackgrounds(group, renumbered(after, settle(before, after, entry.id)));
 
   return commitMaking(session, "Add a background", freshKey(), [home.write()], { file });
 }
@@ -546,7 +573,9 @@ export async function removeBackground(
   if (!home || !group) return gone("tag group");
   const current = backgroundsOf(group);
   if (!current.some((b) => b.id === backgroundId)) return gone("background");
-  group.templates = withBackgrounds(group, current.filter((b) => b.id !== backgroundId));
+  // The pictures left keep their places: see `settle`.
+  const after = current.filter((b) => b.id !== backgroundId);
+  group.templates = withBackgrounds(group, renumbered(after, settle(current, after)));
   return commit(session, "Remove a background", freshKey(), [home.write()]);
 }
 

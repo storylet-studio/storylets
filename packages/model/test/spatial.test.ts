@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import {
   centroid, isSpatial, labelPoint, pointInPolygon, polygonBounds, polygonOf, spatialOf,
-  withPolygon, withSpatialGroup, zoneAt, zonesAt, restack, stacked, zOf, withZ, backgroundsOf, withBackgrounds, droppedRect,
+  withPolygon, withSpatialGroup, zoneAt, zonesAt, restack, settle, stacked, zOf, withZ, backgroundsOf, withBackgrounds, droppedRect,
 } from "../src/spatial.js";
 import type { Polygon } from "../src/spatial.js";
 import type { Tag, TagGroup } from "../src/index.js";
@@ -327,6 +327,44 @@ describe("the stack", () => {
       if (z !== undefined) items = items.map((it) => (it.id === "a" ? { id: "a", z } : it));
     }
     expect(items.filter((i) => i.id !== "a").every((i) => i.z === undefined)).toBe(true);
+  });
+});
+
+describe("keeping places when the stack changes shape (#57)", () => {
+  type Item = { id: string; z?: number };
+  const ids = (items: Item[]): string[] => stacked(items).map((i) => i.id);
+  const apply = (items: Item[], places: Map<string, number>): Item[] =>
+    items.map((i) => (places.has(i.id) ? { ...i, z: places.get(i.id)! } : i));
+
+  it("numbers nothing in a list nobody has restacked", () => {
+    const before = [{ id: "a" }, { id: "b" }, { id: "c" }];
+    expect(settle(before, before.filter((i) => i.id !== "a")).size).toBe(0);
+    expect(settle(before, [...before, { id: "d" }], "d").size).toBe(0);
+  });
+
+  it("keeps the survivors' places when one is removed", () => {
+    // b was moved forward past c, to 2.5. Removing a would slide d from 3 to 2,
+    // behind b.
+    const before = [{ id: "a" }, { id: "c" }, { id: "b", z: 2.5 }, { id: "d" }];
+    const after = before.filter((i) => i.id !== "a");
+    expect(ids(after)).toEqual(["c", "d", "b"]);
+    expect(ids(apply(after, settle(before, after)))).toEqual(["c", "b", "d"]);
+  });
+
+  it("puts an arrival in front of a picture brought forward", () => {
+    // The report: a, brought to front, holds 2; c arrives at position 1.
+    const before = [{ id: "a", z: 2 }];
+    const after = [...before, { id: "c" }];
+    expect(ids(after)).toEqual(["c", "a"]);
+    expect(ids(apply(after, settle(before, after, "c")))).toEqual(["a", "c"]);
+  });
+
+  it("puts an arrival in the middle of the list in front, and moves nobody else", () => {
+    const before = [{ id: "a", z: 5 }, { id: "c" }];
+    const after = [{ id: "a", z: 5 }, { id: "new" }, { id: "c" }];
+    const places = settle(before, after, "new");
+    expect(places.get("c")).toBe(1);          // would otherwise slide to 2
+    expect(ids(apply(after, places))).toEqual(["c", "a", "new"]);
   });
 });
 
